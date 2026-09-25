@@ -19,6 +19,7 @@ Unlike Sessions 4 (growth models) and 5 (institutional economics), which largely
 
 <!-- slides: pending -->
 *The slides will be made available here after the lecture.*
+<!-- /slides -->
 
 ## 🎯 Interactive and follow-up exercises
 

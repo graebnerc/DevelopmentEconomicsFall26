@@ -103,6 +103,12 @@ The latest version of the syllabus will be made available here.
 | 12 | 11.12.      | Summary and Open Questions                                   | In-person |
 
 ::: {.callout-warning}
+### Take Home Examination
+- **Open:** October 23, 2026
+- **Due data:** November 1, 2026
+:::
+
+::: {.callout-warning}
 ### Exam Dates
 - **First Exam:** December 14, 2026, 9:00 - 11:30, room OSL 449
 - **Second Exam:** February 22, 12:30 - 15:00, room OSL 449

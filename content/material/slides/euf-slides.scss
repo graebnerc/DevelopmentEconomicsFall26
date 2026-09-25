@@ -29,6 +29,7 @@
     ::: {.keybox .lg} / {.xl}     → the same box, enlarged for emphasis
     ::: {.taskbox} … :::          → large, low-sitting box for exercise slides
     ::: {.arrow} … :::            → the fat-arrow conclusion line
+    ::: {.bigtable} … :::         → wraps a table, sets it at body-copy size
 -----------------------------------------------------------------------------*/
 
 /*-- scss:defaults --*/
@@ -87,9 +88,16 @@ $code-block-font-size: 0.55em;
 // Specificity note: Quarto's reveal stylesheet targets
 // `.reveal .slides section ul li`, so the list rules have to match that
 // depth or the generous spacing of the master is silently lost.
+//
+// Size note: level-1 bullets sit ABOVE the root size (1.2em -> ~31px on the
+// 26px root), because the room is deep and the bullets are the thing that is
+// actually read from the back. Titles, deks, sources and tables deliberately
+// stay on the root, so raising this does not push the headline around. Sub-
+// bullets keep their 0.84em *relative* step, so they grow with their parent.
 .reveal ul { margin-left: 0.3em; list-style-type: disc; }
 .reveal .slides section ul > li {
   color: $euf-blue;
+  font-size: 1.2em;
   margin-bottom: 1.15em;
 }
 .reveal .slides section ul ul {
@@ -252,13 +260,13 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
   display: block;
   color: $euf-blue;
   font-weight: 700;
-  font-size: 1.05em;
+  font-size: 1.22em;
   margin: 0 0 0.5em 0;
 }
 .reveal .cap p {
   margin: 0;
   color: $euf-gray;
-  font-size: 0.88em;
+  font-size: 1.08em;
   line-height: 1.4;
 }
 
@@ -268,16 +276,16 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .cap.lg,
 .reveal .grid2.lg .cap { padding: 1.35em 1.55em; }
 .reveal .cap.lg .caphead,
-.reveal .grid2.lg .cap .caphead { font-size: 1.2em; }
+.reveal .grid2.lg .cap .caphead { font-size: 1.3em; }
 .reveal .cap.lg p,
-.reveal .grid2.lg .cap p { font-size: 1.0em; }
+.reveal .grid2.lg .cap p { font-size: 1.12em; }
 
 .reveal .cap.xl,
 .reveal .grid2.xl .cap { padding: 1.55em 1.8em; }
 .reveal .cap.xl .caphead,
-.reveal .grid2.xl .cap .caphead { font-size: 1.35em; }
+.reveal .grid2.xl .cap .caphead { font-size: 1.45em; }
 .reveal .cap.xl p,
-.reveal .grid2.xl .cap p { font-size: 1.15em; }
+.reveal .grid2.xl .cap p { font-size: 1.28em; }
 
 // ---- two-column comparison -------------------------------------------------
 .reveal .columns {
@@ -293,7 +301,7 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .colhead {
   color: $euf-blue;
   font-weight: 700;
-  font-size: 0.84em;
+  font-size: 1.0em;
   margin: 0 0 0.75em 0;
 }
 
@@ -305,7 +313,7 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
   padding: 1.0em 1.4em;
   margin: 1.6em auto 0 auto;
   width: 82%;
-  font-size: 1.0em;
+  font-size: 1.25em;
   line-height: 1.45;
 }
 .reveal .keybox p { margin: 0; }
@@ -315,11 +323,11 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 // one-off tweak that does not deserve a class, an inline style also works:
 //   ::: {.keybox style="font-size: 1.45em;"}
 .reveal .keybox.lg {
-  font-size: 1.3em;
+  font-size: 1.45em;
   padding: 1.3em 1.7em;
 }
 .reveal .keybox.xl {
-  font-size: 1.6em;
+  font-size: 1.75em;
   padding: 1.5em 2.0em;
   width: 88%;
 }
@@ -331,9 +339,9 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
   color: $euf-blue;
   text-align: center;
   padding: 1.4em 1.8em;
-  margin: 3.0em auto 0 auto;
+  margin: 2.6em auto 0 auto;
   width: 80%;
-  font-size: 1.05em;
+  font-size: 1.35em;
   line-height: 1.55;
 }
 .reveal .taskbox p { margin: 0; }
@@ -341,7 +349,10 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .arrow {
   color: $euf-blue;
   font-weight: 700;
-  font-size: 0.9em;
+  // Deliberately a notch ABOVE body copy: the arrow is the conclusion of the
+  // slide and should read as louder than the bullets it follows (which are
+  // themselves at 1.2em, so this has to clear that).
+  font-size: 1.35em;
   margin-top: 1.2em;
 }
 .reveal .arrow p { margin: 0; }
@@ -354,11 +365,11 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 // Size variants, matching .keybox and .grid2/.cap:
 //   ::: {.arrow .lg}  /  ::: {.arrow .xl}
 .reveal .arrow.lg {
-  font-size: 1.05em;
+  font-size: 1.38em;
   margin-top: 1.4em;
 }
 .reveal .arrow.xl {
-  font-size: 1.2em;
+  font-size: 1.55em;
   margin-top: 1.6em;
   line-height: 1.4;
 }
@@ -387,6 +398,11 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
   vertical-align: top;
 }
 .reveal table tbody tr:last-child td { border-bottom: 1px solid $euf-rule !important; }
+// ::: {.bigtable} … ::: — a table that IS the slide, set at body-copy size
+// instead of the smaller default. Only for short tables; check for overflow.
+.reveal .bigtable table { font-size: 1em; }
+.reveal .bigtable table td,
+.reveal .bigtable table th { padding: 0.5em 0.6em; }
 // Third column carries the caveat — grey, like a sub-bullet.
 .reveal table.tasks td:last-child { color: $euf-gray; }
 

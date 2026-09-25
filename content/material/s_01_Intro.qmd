@@ -11,8 +11,8 @@ As we will see throughout this course, the fundamental ideas of these four appro
 
 ## 🖥️ Lecture Slides 
 
-<!-- slides: pending -->
-*The slides will be made available here after the lecture.*
+<!-- slides: DevEcon26_L01_MeaningDevelopment.pdf -->
+Click [here](slides/DevEcon26_L01_MeaningDevelopment.pdf) to download the slides.
 
 
 ## 📚 Follow-up Reading

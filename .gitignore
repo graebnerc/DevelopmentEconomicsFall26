@@ -10,6 +10,9 @@ content/material/slides/*.html
 # The rendered site is deployed straight to Netlify with `quarto publish
 # netlify` (see Update.command), so it is no longer kept in the repository.
 /_site/
+# Quarto drops a copy of the reveal.js/bootstrap libraries here while
+# rendering and removes it again afterwards — build output, like /_site/.
+/site_libs/
 .last-publish
 
 _freeze/

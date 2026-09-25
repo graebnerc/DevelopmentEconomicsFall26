@@ -8,19 +8,86 @@ date-modified: last-modified
 
 While the first session focused on the theory of development, this session focuses on its practice—or, more precisely, its measurement. We will discuss how the theoretical construct of "development" can be operationalized and measured. This includes a debate about the theory-ladenness of observations, i.e., the fact that every observation and every measurement is dependent on certain theories and theoretical commitments. Therefore, the topics of this session and the first session are inextricably linked: discussing the definition of development and its measurement must always go hand in hand.
 
-## 🖥️ Lecture Slides 
+## 🖥️ Lecture Slides
 
-There are no slides for this lecture.
+<!-- slides: pending -->
+*The slides will be made available here after the lecture.*
+<!-- /slides -->
 
 ## 📚 Mandatory Reading
 
-- Tutorial on [Important measures of development](../tutorials/MeasuringDevelopment/index.qmd)
+- The [Measuring Development](https://euf-methodology-hub.netlify.app/tracks/measuring-development)
+  track on *Method and Inquiry*. At minimum, read
+  [The Theory-Ladenness of Observation](https://euf-methodology-hub.netlify.app/resources/theory-ladenness-of-observation);
+  the remaining pages cover the individual indicator families and are the
+  reference you will want for the coursework.
 
 ### 🏆 Further readings
 
 - Chapter 2 in Todaro and Smith [-@todaro2020]
 
+## 🎯 In-class task: comparing development levels yourself
+
+We spend the second half of the session on this, working in **groups of three**.
+It is the same demonstration you saw for twelve countries in the lecture—only
+this time with your countries, your indicators and your ranking.
+
+1. Pick **three countries** whose comparison you find interesting.
+2. Collect **four indicators** for them, from **at least two different sources**.
+3. **Rank** your three countries separately under each indicator.
+4. Ask yourselves: **did the order change?** And which of your choices changed
+   it most?
+
+### Where to get the data
+
+All the data are free, and three sources cover almost everything:
+
+| Source | What you find there |
+|---|---|
+| [World Bank Open Data](https://data.worldbank.org) | GDP, GNI, Gini, poverty, health, education—the workhorse |
+| [UNDP Human Development Data Center](https://hdr.undp.org/data-center) | HDI, GDI, GII, MPI and their components |
+| [Our World in Data](https://ourworldindata.org) | Tidied and documented series; every chart also downloadable as a CSV |
+
+**No R is required.** Searching for the indicator on the World Bank site,
+selecting your countries and a year, and then reading the values off the chart
+(or downloading the CSV) is entirely sufficient.
+
+If you *do* want to use R, the `WDI` package queries the World Bank directly:
+
+```r
+library(WDI)
+WDI(country = c("BR", "VN", "ET"),
+    indicator = c(GDPpc = "NY.GDP.PCAP.PP.CD"),
+    start = 2020, end = 2023)
+```
+
+The indicator codes are given on each indicator's page on the World Bank site.
+A step-by-step introduction is in
+[Accessing Development Data in R](https://euf-methodology-hub.netlify.app/resources/accessing-development-data-in-r)
+[@methodhubwdi], which is part of the same *Method and Inquiry* track.
+
+### ⚠️ Three traps that await
+
+- **The missing year.** Surveys are not run annually, so not every country has a
+  value for every year. State the year you use, or average over a few.
+- **Not countries.** "Sub-Saharan Africa", "Low income", "World" and similar
+  aggregates sit in the same column as countries. Drop them—unless you really
+  mean them.
+- **The same indicator, two definitions.** PPP or market exchange rates? Income
+  or consumption? Pre- or post-tax? Two sources can disagree about a number that
+  carries the same name.
+
+Write every one of these decisions down: this is exactly what belongs in the
+methods section of a paper.
+
 ## ✍️ Coursework (optional)
 
-- Choose three countries and compare their level of development using 3 different measures discussed in the [tutorial](../tutorials/MeasuringDevelopment/index.qmd)
-- If you have questions or problems, please post them in the [Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917)  forum
+- **Write one page** documenting the task above: your countries, your four
+  indicators and their sources, the resulting rankings, and which choice changed
+  the ranking most.
+- If you have questions or problems, please post them in the [Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917) forum
+
+## References
+
+::: {#refs}
+:::

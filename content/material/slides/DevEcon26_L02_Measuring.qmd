@@ -1,0 +1,584 @@
+---
+title: "Measuring development"
+subtitle: "Development Economics, lecture 2"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-09-25"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+execute:
+  echo: false
+  warning: false
+  message: false
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+## Where we are {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+<!-- =========================================================================
+     DevEcon26 L02 — Measuring development. ~90 minutes, in person.
+
+     Shape of the session:
+       01  Where we are            ~5 min
+       02  Measurement is a choice ~25 min   <- the theory, the core of the deck
+       03  What is on the shelf    ~15 min   <- fast tour, NOT a catalogue
+       04  Your turn               ~35 min   <- the data-gathering lab
+       05  What we learned         ~10 min
+
+     Conventions from the modernised master (same as RM26):
+       - titles are assertions, not topics ("X is Y", not "About X")
+       - nuance goes in the .dek under the title, bodies stay at 3-4 bullets
+       - every empirical claim carries a .source line
+       - detail lives in the reading, never on a slide
+
+     The mandatory reading is now the Method and Inquiry track, not a local
+     tutorial:
+       https://euf-methodology-hub.netlify.app/tracks/measuring-development
+     The three slides from "Same twelve countries" to "The numbers are
+     theory-laden too" are the lecture version of the demonstration on the
+     Theory-Ladenness page; the lab in section 04 has the students redo it by
+     hand with their own countries. That parallel is the point of the session
+     — do not cut one without the other.
+
+     Figures are computed live from the World Bank API and cached in
+     slides/data/ on first render, so the deck builds offline afterwards.
+     Delete that folder to refresh the numbers.
+     ========================================================================= -->
+
+## Last week: debated on what development *is*
+
+- **Modernisation** — stages, catch-up *possible* → measure the *level* and its *change*
+
+- **Marxism** — accumulation, exploitation → measure *surplus distribution*
+
+- **Dependency** — core and periphery → measure the *position*
+
+::: {.arrow .fragment}
+Today: every practical operationalisation takes a side in this debate.
+:::
+
+## There is no "right indicator"
+
+- Where **theory enters** the measurement
+
+- What each **indicator family** shows — and hides
+
+- How to choose the one _for your task_ -- and defend it
+
+- How to **get the data** yourself
+
+::: {.keybox .fragment}
+Second half: choose your countries, questions and indicators yourself!
+:::
+
+## Measurement is a choice {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## "First observe, then interpret" does not work
+
+- The tidy view on empirics: theory enters only after the data
+
+- The promise: disagreement is about **interpretation**
+
+- The universal remedy: **go back to the data**
+
+::: {.arrow .fragment}
+But **collecting** data already presupposes theory.
+:::
+
+## All observation is theory-laden
+
+- Claim original due to Norwood Russell Hanson [-@hanson1958]
+
+- To say "Country A is more developed than B" you need a **number**
+
+- To get a number you need an **indicator**
+
+- To choose an indicator you must already have decided **what development is**
+
+::: {.keybox .fragment}
+The data cannot settle which conception is right — you need one *before* you
+can produce the data.
+:::
+
+## This is not the claim that data are bad
+
+::: {.dek}
+Theory-ladenness ≠ relativism
+:::
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+Not claimed
+:::
+
+- That all indicators are equally good
+
+- That measurement is pointless
+
+- That numbers can be ignored when inconvenient
+:::
+
+::: {.column width="50%"}
+::: {.colhead}
+Claimed
+:::
+
+- There is **no neutral vantage point**
+
+- So the choice is a **claim to be argued**
+:::
+:::
+
+## Theory enters at four points
+
+::: {.grid2}
+::: {.cap .fragment}
+[1 — Concept]{.caphead}
+
+"Development"? "Wellbeing"? "Sustainability"?
+:::
+
+::: {.cap .fragment}
+[2 — Conception]{.caphead}
+
+Output? Capabilities? Structural change?
+:::
+
+::: {.cap .fragment}
+[3 — Indicator]{.caphead}
+
+Which proxy for which dimension?
+:::
+
+::: {.cap .fragment}
+[4 — Aggregation]{.caphead}
+
+How are components rescaled, weighted, combined?
+:::
+:::
+
+## The HDI makes all four choices — and many users hide three
+
+- **Conception:** capabilities — but only **three** dimensions
+
+- **The three:** a long and healthy life · knowledge · a decent standard of
+  living — proxied by life expectancy, schooling and GNI per capita
+
+- **Why three?** Data exist for nearly every country — unlike freedom or
+  environment
+
+- **Aggregation:** geometric mean since 2010 — income cannot buy off dying young
+
+::: {.arrow .fragment}
+A data constraint became a definition — pragmatism is fine, hiding it is not.
+:::
+
+## Same twelve countries, four conceptions
+
+- Does the choice actually change anything? This can be checked!
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(WDI); library(dplyr); library(tidyr)
+  library(readr); library(ggplot2); library(ggrepel); library(knitr)
+})
+
+# Same caching pattern the students meet on the Method and Inquiry page:
+# download once, then read the committed copy. Keeps the deck reproducible
+# and renderable in a lecture room with no network.
+wdi_cached <- function(indicators, file, ...) {
+  dir.create("data", showWarnings = FALSE)
+  path <- file.path("data", file)
+  if (!file.exists(path)) {
+    write_csv(WDI(indicator = indicators, ...), path)
+  }
+  out <- read_csv(path, show_col_types = FALSE)
+  stopifnot(all(names(indicators) %in% names(out)))
+  out
+}
+
+indicators <- c(
+  GDPpc = "NY.GDP.PCAP.PP.CD",
+  Life  = "SP.DYN.LE00.IN",
+  Gini  = "SI.POV.GINI",
+  CO2pc = "EN.GHG.CO2.PC.CE.AR5"
+)
+
+ranking <- wdi_cached(
+  indicators, "wdi-ranking-comparison.csv",
+  country = c("QA", "US", "NO", "DE", "JP", "KR",
+              "CR", "BR", "ZA", "VN", "IN", "ET"),
+  start = 2015, end = 2023
+) |>
+  summarise(across(all_of(names(indicators)), \(x) mean(x, na.rm = TRUE)),
+            .by = country) |>
+  filter(if_all(all_of(names(indicators)), \(x) !is.nan(x))) |>
+  mutate(Output         = rank(-GDPpc),
+         Health         = rank(-Life),
+         Equity         = rank(Gini),
+         Sustainability = rank(CO2pc))
+```
+
+::: {.fragment}
+| Conception | Indicator |
+|---|---|
+| Development as **material output** | GDP per capita (PPP) |
+| Development as a **long and healthy life** | Life expectancy at birth |
+| Development as **equity** | Gini coefficient |
+| Development as **ecological sustainability** | CO₂ emissions per capita |
+:::
+
+
+## The ranking depends on the conception
+
+```{r}
+#| label: rankshift-plot
+#| fig-width: 13
+#| fig-height: 5.6
+#| fig-align: center
+ranking |>
+  select(country, Output, Health, Equity, Sustainability) |>
+  pivot_longer(-country, names_to = "conception", values_to = "rank") |>
+  mutate(conception = factor(
+    conception, levels = c("Output", "Health", "Equity", "Sustainability"))) |>
+  ggplot(aes(x = conception, y = rank, group = country, colour = country)) +
+  geom_line(linewidth = 1.1, alpha = 0.85) +
+  geom_point(size = 3.2) +
+  # Countries are named at BOTH ends instead of in a legend: reading the same
+  # name at a different height on the left and the right is the whole point of
+  # the slide. Labels are EUF blue rather than the line colour, because turbo
+  # runs through yellows that are fine for a 1.1pt line and illegible as text.
+  geom_text_repel(
+    data = \(d) filter(d, conception == "Output"),
+    aes(label = country),
+    colour = "#00395B", size = 5.4,
+    hjust = 1, direction = "y", nudge_x = -0.28,
+    box.padding = 0.18, point.padding = 0.25,
+    min.segment.length = 0, segment.size = 0.4,
+    segment.colour = "#6F6F6F", seed = 1) +
+  geom_text_repel(
+    data = \(d) filter(d, conception == "Sustainability"),
+    aes(label = country),
+    colour = "#00395B", size = 5.4,
+    hjust = 0, direction = "y", nudge_x = 0.28,
+    box.padding = 0.18, point.padding = 0.25,
+    min.segment.length = 0, segment.size = 0.4,
+    segment.colour = "#6F6F6F", seed = 1) +
+  scale_y_reverse(breaks = seq_len(nrow(ranking))) +
+  scale_x_discrete(expand = expansion(add = c(2.1, 2.1))) +
+  scale_colour_viridis_d(option = "H") +
+  labs(x = NULL, y = "Rank (1 = most developed)") +
+  theme_minimal(base_size = 19) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(),
+        legend.position = "none")
+```
+
+::: {.source}
+Own calculation. World Bank WDI, averages 2015–2023.
+:::
+
+## Output and sustainability point in opposite directions
+
+::: {.dek}
+Rank correlations: 1 = identical ordering.
+:::
+
+```{r}
+#| label: rankcor-table
+ranking |>
+  select(Output, Health, Equity, Sustainability) |>
+  cor(method = "spearman") |>
+  round(2) |>
+  kable()
+```
+
+- Output ≈ health — **but Costa Rica outlives the US on a third of the income**
+
+- Output and equity are **essentially unrelated**
+
+- Output vs. sustainability **strongly negative** — Ethiopia last on income,
+  **lowest** emissions; Qatar the reverse
+
+::: {.arrow .fragment}
+Under sustainability, the ranking nearly inverts.
+:::
+
+## The numbers are theory-laden too
+
+- India's World Bank Gini is about **25** — lower than Norway's
+
+- India: **consumption** survey. Norway: **income** data
+
+- The rich save $\rightarrow$ consumption always looks more equal
+
+::: {.keybox .fragment}
+Same column, same dataset, not comparable.
+:::
+
+## What is on the shelf {.divider background-color="#00395B"}
+
+::: {.secnum}
+03
+:::
+
+## Five families, five different questions
+
+::: {.bigtable}
+| Family | Answers the question | Watch out for |
+|---|---|---|
+| GDP / GNI per capita | How much is produced / earned? | Not a welfare measure |
+| HDI, GDI, GII | How long, healthy, educated? | Arbitrary equal weights |
+| Gini, top shares, Palma | How is it distributed? | Income vs. consumption vs. wealth |
+| Poverty lines, MPI | How many are deprived? | The line is a value judgement |
+| Economic complexity | What *can* this economy make? | Exported goods only |
+:::
+
+::: {.arrow .fragment}
+Your research question picks the family — never the other way round.
+:::
+
+## GDP and GNI come apart exactly where it matters
+
+::: {.dek}
+GDP: where production happens. GNI: who receives the income.
+:::
+
+- **Ireland, Luxembourg** — profits booked in, then repatriated
+  (Ireland publishes a corrected GNI\*)
+
+- **Qatar** — income flows out to migrant workers
+
+- **Philippines** — remittances flow in; GNI > GDP
+
+::: {.keybox .fragment}
+Interchangeable for most countries -- but not all. Always check!
+:::
+
+## An average cannot see a distribution
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+Economy A
+:::
+
+10 people × 100 EUR
+
+**GDP = 1,000 EUR**
+:::
+
+::: {.column width="50%"}
+::: {.colhead}
+Economy B
+:::
+
+1 person × 991 EUR, 9 × 1 EUR
+
+**GDP = 1,000 EUR**
+:::
+:::
+
+::: {.arrow .fragment}
+GDP cannot tell them apart — it was never built to.
+:::
+
+## GDP per capita is a plutocratic average
+
+- **Plutocratic** mean: total income / heads — the usual GDP per capita
+
+- **Democratic** mean: one person, one vote — tracks the typical household
+
+- Germany 1991–2021: **+0.7 %** p.a. plutocratic, **+0.25 %** democratic,
+  **-0.2 %** for the bottom quarter
+
+::: {.arrow .fragment}
+"The economy grew" can be true while most people got poorer.
+:::
+
+::: {.source}
+Schulte, J. [-@schulte2023]
+:::
+
+## The data are free, and you can get them today
+
+::: {.dek}
+Three sources cover almost everything.
+:::
+
+::: {.grid2}
+::: {.cap}
+[World Bank]{.caphead}
+
+`data.worldbank.org` — GDP, GNI, Gini, poverty, health, education. The workhorse.
+:::
+
+::: {.cap}
+[UNDP]{.caphead}
+
+`hdr.undp.org/data-center` — HDI, GDI, GII, MPI and their components.
+:::
+
+::: {.cap}
+[Our World in Data]{.caphead}
+
+`ourworldindata.org` — tidied, documented, every chart as CSV.
+:::
+
+::: {.cap}
+[In R]{.caphead}
+
+`WDI` queries the World Bank directly → @methodhubwdi
+:::
+:::
+
+## Your turn {.divider background-color="#00395B"}
+
+::: {.secnum}
+04
+:::
+
+## Comparing development levels yourself
+
+::: {.taskbox}
+1. Groups of three — pick **3 countries**
+
+2. Collect **4 indicators**, from **≥ 2 sources**
+
+3. Rank the countries under each
+
+4. **Did the order change? Which choice changed it most?**
+:::
+
+::: {.muted style="text-align: center; font-size: 0.82em; margin-top: 1.1em;"}
+Instructions, data sources and the three traps: **course website → session 2**
+— nobody has to copy this down.
+:::
+
+## How to actually do it
+
+::: {.dek}
+No R needed — but it offers a faster route.
+:::
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+Browser — everyone
+:::
+
+1. Search the indicator on `data.worldbank.org`
+
+2. Pick your countries, choose a year
+
+3. Read off the chart, or download the CSV
+
+4. Visualise with the tool of your choice
+:::
+
+::: {.column .fragment width="50%"}
+::: {.colhead}
+R — optional
+:::
+
+```r
+library(WDI)
+WDI(country = c("BR","VN","ET"),
+    indicator = c(
+      GDPpc = "NY.GDP.PCAP.PP.CD"),
+    start = 2020, end = 2023)
+```
+
+Codes are on each indicator's World Bank page.
+:::
+:::
+
+. . .
+
+**Three traps that await**
+
+- **Missing year.** Surveys are not annual — state the year, or average
+
+- **Not countries.** "Sub-Saharan Africa", "Low income" — drop them unless you
+  mean them
+
+- **The same indicator, two definitions.** PPP or market rates? Income or
+  consumption? Pre- or post-tax?
+
+::: {.arrow .fragment}
+Write each decision down — that belongs in your methods section.
+:::
+
+## What we learned {.divider background-color="#00395B"}
+
+::: {.secnum}
+05
+:::
+
+## What to take away
+
+
+- **No neutral measurement** — concept, conception, indicator, aggregation
+
+- **The choice is a claim** — put it in the argument accordingly
+
+- **Conceptions rank differently** — output vs. sustainability almost inversely
+
+- **Check robustness** — if it flips, that is a finding
+
+
+## Before next week
+
+- **Write one page** — countries, indicators, rankings, and which choice mattered
+
+- **Read** Amartya Sen's _Development as Capability Expansion_ [@sen1990]
+
+::: {.keybox .fragment}
+Next: where the HDI's three dimensions came from — and what was left out.
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::
+
+<!-- End of deck. 25 slides for ~90 minutes, of which ~35 are the lab, so the
+     lecturing load is deliberately light: sections 02 and 03 together are
+     about 40 minutes of talking.
+
+     If time runs short, the slide to cut is "GDP and GNI come apart" — it is
+     covered in the reading and is not load-bearing for the lab. Do NOT cut
+     the rank reversal figure, the India/Gini slide, or the plutocratic
+     average; the lab depends on the first two and the third carries the
+     distributional argument the A/B example only sets up.
+
+     The spoken layer that used to sit in the .dek lines now lives in
+     DevEcon26_L02_Script.md next to this file. -->
