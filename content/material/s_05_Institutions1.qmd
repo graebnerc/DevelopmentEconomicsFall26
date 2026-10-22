@@ -6,7 +6,7 @@ date-modified: last-modified
 
 ## Abstract
 
-This session explores the "development puzzle" - why countries with similar geography, resources, and colonial heritage can have vastly different development outcomes. Institutional economics pretents to have found the answer! We examine two competing paradigms in institutional economics: Original Institutional Economics (OIE), with its evolutionary and critical approach, and New Institutional Economics (NIE), which integrates institutions into mainstream economic theory.
+This session explores the "development puzzle" - why countries with similar geography, resources, and colonial heritage can have vastly different development outcomes. Institutional economics claims to have found the answer! We examine two competing paradigms in institutional economics: Original Institutional Economics (OIE), with its evolutionary and critical approach, and New Institutional Economics (NIE), which integrates institutions into mainstream economic theory.
 
 ## 🖥️ Lecture Slides
 
