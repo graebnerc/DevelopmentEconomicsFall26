@@ -1,0 +1,1051 @@
+---
+title: "Institutional Economics and Development II"
+subtitle: "A new institutionalist view on global inequality and an institutionalist critique — Development Economics, Lecture 6"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-10-30"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+filters:
+  - produnis/timer
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+## The Development Puzzle
+
+<!-- =========================================================================
+     DevEcon26 L06 — Institutional Economics and Development II.
+     Converted from the Keynote deck DevEcon25_L06_Institutions-II.key /
+     DevEcon26-L06_Institutions-II.pdf, October 2026, then revised along
+     L06-slide-review.md (second pass). Talking points that belong in your
+     voice rather than on the canvas are in DevEcon26_L06_Script.md.
+
+     Slides that need an exact build order give EVERY fragment an explicit
+     index (reveal sorts un-indexed fragments after indexed ones). The
+     critique slides carry a .critbar progress marker (see the SCSS).
+     ========================================================================= -->
+
+<!-- Build: Korea on entry, then Nogales, then the three lines one by one,
+     as in L05. -->
+
+::: {.imgrow}
+::: {.pic}
+![](assets/puzzle-korea-map.jpg){style="height: 280px;" fig-alt="Map of the Korean peninsula, North Korea highlighted"}
+:::
+
+::: {.pic}
+![](assets/puzzle-north-korea.jpg){style="height: 137px; width: 205px;" fig-alt="Rural scene in North Korea"}
+
+![](assets/puzzle-seoul.jpg){style="height: 137px; width: 244px; margin-top: 6px;" fig-alt="Seoul skyline at dusk"}
+:::
+
+::: {.pic .fragment fragment-index=1 style="margin-left: 1.4em;"}
+![](assets/puzzle-nogales.jpg){style="height: 185px; margin-top: 48px;" fig-alt="The border fence between Nogales, Arizona, and Nogales, Sonora"}
+:::
+
+::: {.pic .fragment fragment-index=1}
+![](assets/puzzle-nogales-map.jpg){style="height: 280px;" fig-alt="Map of the twin cities of Nogales across the US–Mexico border"}
+:::
+:::
+
+::: {style="text-align: center; margin-top: 1.4em;"}
+::: {.fragment fragment-index=2}
+Same geography, similar resources, identical culture and same colonial heritage…
+:::
+
+::: {.fragment fragment-index=3}
+…but vastly different living conditions. Why?
+:::
+
+&nbsp;
+
+::: {.fragment fragment-index=4}
+Institutional economics claims to have the answer….
+:::
+:::
+
+::: {.source}
+Nogales border fence: Sgt. 1st Class Gordon Hyde, US Army, public domain, via
+Wikimedia Commons. Other images: sources to be added.
+:::
+
+## Overview
+
+- New Institutional Economics and Development
+
+- A Critical Appraisal
+
+- Measuring and data
+
+- Summary and Outlook
+
+## NIE and Development {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+## A selective chronology of colonialism
+
+- 1492: Columbus' arrival in the Bahamas (the “discovery” of America)
+- 1498: Discovery of the sea route to the east coast of Africa by Vasco da Gama
+- 1519: Hernán Cortés' arrival in Mexico
+- 1532: Francisco Pizarro begins his war against the Incas
+- From 1880: “The Race for Africa”
+- 1999: Portugal hands Macau over to China, the last European colony in Asia
+
+## Immediate effects: The Latin American example {.dense}
+
+<!-- The map comes with "Through war…", so every fragment carries an index
+     (raw HTML lists). -->
+
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1"><strong>Genocide</strong> of the Aztecs (Mexico) and Incas (Peru)</li>
+  <li class="fragment" data-fragment-index="2">Numerous other indigenous peoples largely murdered</li>
+  <li class="fragment" data-fragment-index="3">Through war, later through enslavement</li>
+  <li class="fragment" data-fragment-index="4">Potosí (Bolivia): forced labour (<em>mita</em>) in the silver mines, high mortality; no reliable total death toll</li>
+</ul>
+```
+
+::: {.columns}
+::: {.column width="44%"}
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="5">Indigenous population of the Americas <strong>in 1492</strong>: ~60 million</li>
+  <li class="fragment" data-fragment-index="6"><strong>Around 1600</strong>: ~6 million (−90%)</li>
+  <li class="fragment" data-fragment-index="7"><strong>‘Resettlement’</strong>: ~6.2 million enslaved Africans (to 1866), ~1.25 million European migrants (to ~1820)</li>
+</ul>
+```
+:::
+
+::: {.column width="56%"}
+::: {.fragment fragment-index=3}
+![](assets/map-slave-trade.jpg){style="width: 68%; margin: 0;" fig-alt="Map of the slave trade from Africa to the Americas, 1650–1860, with the number of enslaved people shipped to each region"}
+:::
+:::
+:::
+
+::: {.source}
+Population: Koch et al. [-@koch2019, p. 13]. Enslaved Africans disembarked in
+Brazil and Spanish America, 1501–1866: SlaveVoyages [-@slavevoyages2026].
+European migrants to Iberian America: Eltis [-@eltis1983, p. 254]. Potosí: Bakewell
+[-@bakewell1984]; Cole [-@cole1985]. Map: source to be added.
+:::
+
+## Excursus: Slavery
+
+::: {.columns}
+::: {.column width="46%"}
+::: {style="height: 1.6em;"}
+:::
+
+- Abolition of slavery alarmingly late
+
+- Last legal basis abolished in Mauritania only in 1981
+
+- Extensive photographic documentation available
+:::
+
+::: {.column width="54%"}
+![](assets/slavery-brazil-field.jpg){style="width: 86%; margin: 0;" fig-alt="Historical photograph of enslaved people working a coffee field in Brazil"}
+
+::: {style="display: flex; gap: 0.6em; margin-top: 0.4em;"}
+![](assets/slavery-brazil-litter.jpg){style="height: 210px; margin: 0;" fig-alt="Historical photograph of a woman carried in a litter by two enslaved men in Brazil"}
+
+![](assets/slavery-scourged-back.jpg){style="height: 210px; margin: 0;" fig-alt="Photograph of a formerly enslaved man showing the scars of whipping on his back"}
+:::
+:::
+:::
+
+::: {.source style="text-align: right;"}
+Brazil: photographs reproduced in NPR, “Photos Reveal Harsh Detail Of Brazil's
+History With Slavery” (12 Nov 2013). “Gordon” (1863): McPherson & Oliver,
+public domain, via Wikimedia Commons.
+:::
+
+## Long-Term Effects of Colonialism {auto-animate="true"}
+
+<!-- auto-animate: the paper header (data-id ajr-paper) moves into the corner
+     of the next slide. -->
+
+::: {.subhead}
+The New Institutionalist Perspective
+:::
+
+::: {style="display: flex; align-items: center; justify-content: space-around; margin: -0.2em 0 0.6em 0;"}
+![](assets/ajr-paper-header.png){data-id="ajr-paper" style="width: 620px; max-height: none; margin: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.25);" fig-alt="Title block of Acemoglu, Johnson and Robinson (2001), The Colonial Origins of Comparative Development: An Empirical Investigation"}
+
+::: {style="text-align: center;"}
+![](assets/ajr-nobel-illustration.jpg){style="height: 255px; margin: 0;" fig-alt="Nobel Prize illustration of Daron Acemoglu, Simon Johnson and James A. Robinson, 'for studies of how institutions are formed and affect prosperity'"}
+
+[Nobel Prize 2024]{style="font-size: 0.6em; color: #6F6F6F;"}
+:::
+:::
+
+::: {.dense}
+- Explain today's global inequality through persistence of institutions
+  implemented during the colonial era
+- Argue that institutions *are the* determinant for long-term economic
+  development
+- Today: *the* mainstream explanation of long-term consequences of colonialism
+- Also: the most influential explanation of long-term growth
+:::
+
+::: {.source}
+Acemoglu et al. [-@acemoglu2001]. Illustration: Niklas Elmehed © Nobel Prize
+Outreach.
+:::
+
+## Key arguments {.dense auto-animate="true"}
+
+<!-- One slide for the two Keynote slides. Build: the general bullets, Spain,
+     the Marx/Engels quote, the UK; then the quote gives way to the colonies
+     (an r-stack: the quote is wrapped in a fade-in, its inner div fades out
+     at step 9). Raw HTML lists, because every fragment needs an index.
+     The paper header arrives from the previous slide (auto-animate). -->
+
+![](assets/ajr-paper-header.png){data-id="ajr-paper" style="position: absolute; top: -10px; right: 0; width: 470px; max-height: none; margin: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.25);" fig-alt="Title block of Acemoglu, Johnson and Robinson (2001)"}
+
+::: {.columns}
+::: {.column width="52%"}
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1"><strong>Colonisation has long-term effects</strong> on the colonies and the colonial states</li>
+  <li class="fragment" data-fragment-index="2">Effects are extremely <strong>heterogeneous</strong></li>
+  <li class="fragment" data-fragment-index="3">In the colonial states:
+    <ul>
+      <li class="fragment" data-fragment-index="4"><strong>Spain</strong>: Stabilisation of the monarchy</li>
+      <li class="fragment" data-fragment-index="5">No positive effects on the general Spanish population</li>
+      <li class="fragment" data-fragment-index="7"><strong>UK</strong>: catalyst for commercial revolt against monarchy</li>
+      <li class="fragment" data-fragment-index="8">Positive effect on industrialization and economic development</li>
+    </ul>
+  </li>
+</ul>
+```
+:::
+
+::: {.column width="48%"}
+::: {.r-stack style="margin-top: 4.4em;"}
+::: {.fragment fragment-index=6}
+::: {.fragment .fade-out fragment-index=9}
+::: {.iquote .mark style="max-width: 100%;"}
+The discovery of America, the rounding of the Cape, opened up fresh ground
+for the rising bourgeoisie.”
+[Marx and Engels in the Communist Manifesto [-@marx1848]]{.qby}
+:::
+:::
+:::
+
+```{=html}
+<ul style="width: 100%;">
+  <li class="fragment" data-fragment-index="9">In the colonies
+    <ul>
+      <li class="fragment" data-fragment-index="10"><strong>USA and Canada</strong> among richest countries in the world</li>
+      <li class="fragment" data-fragment-index="11"><strong>Congo and Zimbabwe</strong> plagued by conflicts and poverty</li>
+    </ul>
+  </li>
+  <li class="fragment" data-fragment-index="12">But: intentions of colonizers always the same</li>
+</ul>
+```
+:::
+:::
+:::
+
+## Key arguments
+
+::: {.subhead}
+The role of path dependency
+:::
+
+::: {.iquote .mark .right .wide style="max-width: 82%; margin-right: 8%; margin-top: 3.4em;"}
+To claim that [...] the institutions created by colonial powers all over the
+world, influence development today, is to make a claim about how colonialism
+influenced the political economy of these societies in a way which led these
+institutions to **either directly persist, or to leave a path dependent
+legacy**.”
+[Acemoglu & Robinson [-@acemoglu2017colonialism]]{.qby}
+:::
+
+## Two kinds of institutions (?) {.dense}
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.colhead style="text-align: center;"}
+Inclusive institutions
+:::
+
+- Replication of European institutions (“Neo-Europes”)
+- Emphasis on private property, rule of law, business freedom
+- Examples:
+  - US Patent System
+  - US Homestead Act
+  - Free incorporation without guilds
+- Country examples: 🇦🇺 Australia, 🇨🇦 Canada, 🇺🇸 USA
+:::
+
+::: {.column width="50%"}
+::: {.colhead style="text-align: center;"}
+Extractive institutions
+:::
+
+- Rapid and effective expropriation
+- Rights only for elites, arbitrary state power, elite capture of rents
+- Examples:
+  - Encomienda and Mita systems
+  - Royal monopolies (e.g. East India Company control of trade)
+  - Plantation oligarchies
+  - King Leopold’s Congo Free State
+- Country examples: 🇨🇩 Congo, 🇲🇽 Mexico, 🇵🇪 Peru
+:::
+:::
+
+## AJR’s institutional explanation of development {auto-animate="true"}
+
+<!-- Build: the bullet, the quote, then the chain link by link, then the note
+     together with the frame round the first two boxes (.fframe). All
+     fragments indexed. The last two boxes carry data-id: reveal's
+     auto-animate moves them into the endogeneity comparison on the next
+     slide. -->
+
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">Two <strong>colonization strategies</strong>: set up extractive or inclusive institutions</li>
+</ul>
+```
+
+::: {.iquote .mark .right .wide .fragment fragment-index=2 style="max-width: 88%; font-size: 1.0em; margin-right: 2%;"}
+The colonization strategy was **influenced by the feasibility of
+settlements**.
+
+In places where the disease environment was not favorable to European
+settlement, the **cards were stacked against the creation of Neo-Europes**,
+and the formation of the **extractive state was more likely.**”
+[Acemoglu et al. [-@acemoglu2001, p. 1370]]{.qby}
+:::
+
+::: {.flow style="margin-top: 0.8em;"}
+[[(Potential) settler mortality]{.fbox} [➡]{.farr} [Settlements]{.fbox} []{.fframe .fragment fragment-index=7}]{.fgroup .late-frame .fragment fragment-index=3}
+[[➡]{.farr} [Early institutions]{.fbox}]{.fragment fragment-index=4 style="display: inline-flex; align-items: center; gap: 0.45em;"}
+[[➡]{.farr} [Current institutions]{.fbox data-id="box-ci"}]{.fragment fragment-index=5 style="display: inline-flex; align-items: center; gap: 0.45em;"}
+[[➡]{.farr} [Current performance]{.fbox data-id="box-cp"}]{.fragment fragment-index=6 style="display: inline-flex; align-items: center; gap: 0.45em;"}
+:::
+
+::: {.fnote .fragment fragment-index=7 style="width: 34%; text-align: center;"}
+Important for methodological reasons → endogeneity problem
+:::
+
+## AJR’s institutional explanation of development {auto-animate="true"}
+
+<!-- On entry the two boxes slide in from the chain on the previous slide.
+     Then: the reversed pair, the countermeasure, and the IV diagram: X and Y
+     with causation running both ways (3); X greys out and Z enters (4);
+     Z ⊥ ε (5); the big arrow with the "no effect remains" bullet (6); the
+     conclusion (7). The grey X and the grey reverse arrow sit under blue
+     copies that fade out at step 4. All fragments indexed. -->
+
+::: {.subhead}
+The technical innovation
+:::
+
+::: {.nonincremental}
+- Methodological challenge: **endogeneity problem**
+:::
+
+```{=html}
+<div class="flow"><p>
+  <span class="fbox" data-id="box-ci">Current institutions</span>
+  <span class="farr">➡</span>
+  <span class="fbox" data-id="box-cp">Current performance</span>
+  <span class="fragment" data-fragment-index="1" style="display: inline-flex; align-items: center; gap: 0.45em;">
+    &emsp;&emsp;<strong>vs.</strong>&emsp;&emsp;
+    <span class="fbox">Current institutions</span>
+    <span class="farr">⬅</span>
+    <span class="fbox">Current performance</span>
+  </span>
+</p></div>
+<ul>
+  <li class="fragment" data-fragment-index="2">Countermeasure: <strong>instrumental variable estimation</strong></li>
+</ul>
+```
+
+::: {.columns}
+::: {.column width="44%"}
+```{=html}
+<svg viewBox="0 0 640 300" width="100%" style="display: block;" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Instrumental-variable diagram: institutional quality X and current performance Y affect each other; settler mortality Z affects X, and Z is uncorrelated with the error term.">
+  <defs>
+    <marker id="ivah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00395B"/>
+    </marker>
+    <marker id="ivahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D5D5D5"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
+    <g class="fragment" data-fragment-index="3">
+      <text x="328" y="80" fill="#00395B" font-size="24" text-anchor="middle">Current</text>
+      <text x="328" y="108" fill="#00395B" font-size="24" text-anchor="middle">performance</text>
+      <circle cx="168" cy="183" r="27" fill="#D5D5D5"/>
+      <circle class="fragment fade-out" data-fragment-index="4" cx="168" cy="183" r="27" fill="#00395B"/>
+      <text x="168" y="193" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">X</text>
+      <line x1="198" y1="173" x2="294" y2="173" stroke="#00395B" stroke-width="2" marker-end="url(#ivah)"/>
+      <line x1="298" y1="193" x2="202" y2="193" stroke="#D5D5D5" stroke-width="2" marker-end="url(#ivahg)"/>
+      <line class="fragment fade-out" data-fragment-index="4" x1="298" y1="193" x2="202" y2="193" stroke="#00395B" stroke-width="2" marker-end="url(#ivah)"/>
+      <circle cx="328" cy="183" r="27" fill="#00395B"/>
+      <text x="328" y="193" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">Y</text>
+      <text x="168" y="248" fill="#00395B" font-size="24" text-anchor="middle">Institutional</text>
+      <text x="168" y="276" fill="#00395B" font-size="24" text-anchor="middle">quality</text>
+    </g>
+    <g class="fragment" data-fragment-index="4">
+      <text x="20" y="62" fill="#00395B" font-size="24">Settler mortality</text>
+      <circle cx="70" cy="125" r="27" fill="#00395B"/>
+      <text x="70" y="135" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">Z</text>
+      <line x1="94" y1="140" x2="140" y2="168" stroke="#00395B" stroke-width="2" marker-end="url(#ivah)"/>
+    </g>
+    <g class="fragment" data-fragment-index="5">
+      <text x="155" y="125" fill="#00395B" font-size="28" font-weight="700">Z ⊥ ε</text>
+    </g>
+    <g class="fragment" data-fragment-index="6">
+      <path d="M 450 160 L 530 160 L 530 135 L 590 183 L 530 231 L 530 206 L 450 206 z" fill="#00395B"/>
+    </g>
+  </g>
+</svg>
+```
+:::
+
+::: {.column width="56%"}
+```{=html}
+<ul style="font-size: 0.88em;">
+  <li class="fragment" data-fragment-index="6">Control for institutions → <strong>no effect remains</strong> for (i) geography, (ii) culture, (iii) trade</li>
+  <li class="fragment" data-fragment-index="7"><strong>Conclusion</strong>: institutions as THE fundamental cause for long-run development
+    <ul>
+      <li>European settlement in 1900 alone explains ~<strong>30% of the variation in today's institutions</strong> (AJR 2001, p. 1384)</li>
+    </ul>
+  </li>
+</ul>
+```
+:::
+:::
+
+## Summary of key contributions
+
+- Inclusive vs. Extractive institutions
+- Use settler mortality as an instrument
+- Claim that institutions are *the* fundamental determinant of development
+- Policy implication: fix institutions → solve poverty
+
+## Your turn: what is your take on these claims?
+
+<!-- The claims of the previous slide stay in view during the task. -->
+
+::: {.nonincremental style="font-size: 0.85em;"}
+- Inclusive vs. Extractive institutions
+- Use settler mortality as an instrument
+- Claim that institutions are *the* fundamental determinant of development
+- Policy implication: fix institutions → solve poverty
+:::
+
+::: {.taskbox style="margin-top: 0.4em; padding: 0.7em 1.6em; font-size: 1.2em;"}
+1. **In pairs, 5 min** — which of these claims convinces you, which does
+   not? Why?
+
+2. **Plenary, 3 min** — one claim you accept, one you doubt
+:::
+
+<!-- starton="interaction": the timer waits for a click. -->
+
+::: {#claims-timer .timer seconds="300" starton="interaction"}
+:::
+
+## Critical debate {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## AJR: Successful, influential, controversial {.dense}
+
+::: {.columns}
+::: {.column width="60%"}
+- The mainstream explanation of growth and development
+- Among the most highly cited papers in development economics
+- Popular book version also highly successful
+- Shapes policies of World Bank, IMF, etc.
+- But their claims are also controversial:
+:::
+
+::: {.column width="40%"}
+![](assets/ajr-nobel-illustration.jpg){style="width: 330px; margin: 0;" fig-alt="Nobel Prize illustration of Daron Acemoglu, Simon Johnson and James A. Robinson"}
+![](assets/book-why-nations-fail-photo.jpg){style="width: 210px; margin: 6em 0 0 0.3em; vertical-align: top;" fig-alt="Photo of the book Why Nations Fail"}
+:::
+:::
+
+<!-- The five labels arrive together. They reappear as the .critbar progress
+     marker on each critique slide. -->
+
+::: {.fragment}
+::: {.grid5}
+::: {.cap}
+Methodological (see readings)
+:::
+
+::: {.cap}
+Definition of institutions
+:::
+
+::: {.cap}
+Context specificity of good institutions
+:::
+
+::: {.cap}
+Failure to consider power
+:::
+
+::: {.cap}
+Obscuring historical complexity
+:::
+:::
+:::
+
+## AJR's institutions: a narrow shortlist {.dense}
+
+<!-- Formerly “Critical appraisal of AJR: A narrow view on institutions”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span class="on">Definition</span><span>Context</span><span>Power</span><span>History</span></div>
+```
+
+<!-- One list level only: the lead-ins are bold, what AJR include is blue,
+     what they leave out grey. DOM order is build order. -->
+
+::: {.columns}
+::: {.column width="56%"}
+::: {.lead .fragment}
+**AJR focus on:**
+:::
+
+- Property rights protection
+- Contract enforcement
+- Entrepreneurial freedom
+- Political checks & balances
+:::
+
+::: {.column width="44%"}
+::: {.arrow .xl .fragment style="margin-top: 2.6em;"}
+Typical for New Institutional Economics
+:::
+:::
+:::
+
+::: {.columns style="margin-top: 0.4em;"}
+::: {.column width="56%"}
+::: {.lead .fragment}
+**What might be missing?**
+:::
+
+::: {.greyed}
+- Labor (unions, worker protection,…)
+- Welfare (insurance, redistribution,…)
+- Education (schooling, higher education,…)
+:::
+:::
+
+::: {.column width="44%"}
+::: {.arrow .xl .fragment style="margin-top: 2.2em;"}
+Liberal Anglo-centric view
+:::
+:::
+:::
+
+::: {.arrow .xl .fragment style="text-align: center; margin-top: 0.6em;"}
+Selection *by definition*, not *by argument*
+:::
+
+## The ‘good’ institutions are Western ones
+
+<!-- Formerly “Critical appraisal of AJR: Good institutions and Western Universalization Attempts”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span class="on">Definition</span><span>Context</span><span>Power</span><span>History</span></div>
+```
+
+- Narrow view on (good) institutions → **Global Standard Institutions**
+
+- Substantive critique from institutionalist scholars
+
+- Methodological critique from **post-colonial** scholars
+  - Example for Western desire to **universalize idea of development** →
+    Session 1
+
+- See Chang [-@chang2010] for a good summary
+
+## Historians tell a different story
+
+<!-- Formerly “Critical appraisal of AJR: Good institutions and historical complexity”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span>Definition</span><span>Context</span><span>Power</span><span class="on">History</span></div>
+```
+
+::: {.iquote .mark .right .wide style="max-width: 80%; font-size: 1.05em; margin-top: 2.6em;"}
+With Parliament supreme, absolutism was checked, and the economy boomed. So
+goes the economists’ history.
+
+However, as economists have been celebrating the superiority of English
+institutions, historians have been investigating how absolutist monarchy and
+Oriental despotism actually worked.
+
+The usual finding is that they promoted peace, order, and good government.
+[...] The greatest threat to prosperity was invasion by barbarians attracted
+to the civilization’s wealth – not expropriation or intervention by the
+emperor.”
+[Allen [-@allen2011, p. 14]]{.qby}
+:::
+
+## Britain grew without AJR's institutions {.dense}
+
+<!-- Formerly “Critical appraisal of AJR: Good institutions and historical complexity”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span>Definition</span><span>Context</span><span>Power</span><span class="on">History</span></div>
+```
+
+- **Anti-democratic institutions**: not always led to negative economic
+  results
+- **Democratic institutions**: not always led to positive economic results
+
+<!-- The example sits in a box so that it needs only two list levels. -->
+
+::: {.cap .fragment style="padding: 0.5em 1.1em; margin-top: 0.4em;"}
+[Example: British Constitution before the Industrial Revolution]{.caphead}
+
+- Parliament neither protected property nor reduced taxation
+- Taxes twice as high as in (absolutist) France
+- High expenditures on navy and army
+  - Army: suppressed protests against industrialisation and more democracy
+  - Navy: conquered colonies and expanded British Empire
+- Parliament could force landowners to accept productivity-enhancing
+  irrigation projects [@allen2011]
+- Compare France: excessive property rights prevented progress
+:::
+
+## The same institution works differently
+
+<!-- Formerly “Critical appraisal of AJR: The relevance of socio-historical specificity”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span>Definition</span><span class="on">Context</span><span>Power</span><span>History</span></div>
+```
+
+<!-- The text under the boxes is set at .spec size (0.95em), not .small; the
+     boxes are lower to make room. -->
+
+
+- NIE explanations with **universalist bias**: the same institution assumed
+  to have the same effect everywhere and every time
+
+<!-- Each column (box + example) builds on its own click. -->
+
+::: {.grid3 style="gap: 0.4em 1.6em;"}
+::: {.fragment}
+::: {.cap .fill .c-blue style="min-height: 150px; padding: 0.6em 0.8em; display: flex; flex-direction: column; justify-content: center;"}
+Same institutions, different ‘intensity’
+
+[⬇]{style="font-size: 1.4em; color: #00395B; line-height: 1.1;"}
+
+Different implications
+:::
+
+::: {.spec .nonincremental}
+**Intellectual property rights (IPR)**
+
+- **Moderate** protection of property requirement for investments
+- **Too strong** protection harmful:
+  - Artificial monopolies
+  - Aggravated technology diffusion
+:::
+:::
+
+::: {.fragment}
+::: {.cap .fill .c-green style="min-height: 150px; padding: 0.6em 0.8em; display: flex; flex-direction: column; justify-content: center;"}
+Same institutions, same ‘intensity’, different place
+
+[⬇]{style="font-size: 1.4em; color: #00395B; line-height: 1.1;"}
+
+Different implications
+:::
+
+::: {.spec .nonincremental}
+**IPR in rich and poor countries**
+
+- **Rich countries:** Stricter IPR tend to foster innovation
+- **Poor countries:** Stricter IPR tend to block technology transfer and
+  raise costs (medicines, seeds, …)
+:::
+:::
+
+::: {.fragment}
+::: {.cap .fill .c-red style="min-height: 150px; padding: 0.6em 0.8em; display: flex; flex-direction: column; justify-content: center;"}
+Same institutions, ‘intensity’, place, different time
+
+[⬇]{style="font-size: 1.4em; color: #00395B; line-height: 1.1;"}
+
+Different implications
+:::
+
+::: {.spec .nonincremental}
+**Land tenure in Japan**
+
+- Pre-WWII: concentrated ownership → investment & productivity growth
+- Post-WWII: same institution hinders development
+- Post-WWII land reform: redistribution → productivity growth
+:::
+:::
+:::
+
+## Haiti: inclusive institutions, kept poor {.dense}
+
+<!-- Formerly “Critical appraisal of AJR: Monocausality problematic: the example of Haiti”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span>Definition</span><span>Context</span><span class="on">Power</span><span>History</span></div>
+```
+
+- Spanish from 1492, French from 1697: brutal (‘extractive’) plantation rule
+- 1804: Successful slave rebellion → Independent Republic (inclusive
+  institution)
+- France requires exorbitant 150 million Francs of ‘compensation’ (~270% of
+  GDP)
+  - Embargo by many nations until debt is paid
+- 1825-1947: Haiti repays debt after borrowing from French and US banks
+  - Extreme interest rates → in the 1910s **debt service above 80% of
+    government revenue**, artificially deflated export prices
+- Perpetual poverty despite independence and ‘inclusive’ institutions
+- Strong claim regarding institutions → potential blindness to other factors
+
+::: {.source style="text-align: right;"}
+Oosterlinck et al. [-@oosterlinck2022, pp. 340, 362] on the debt; Graeber
+[-@graeber2011] and Porter et al. [-@porter2022] for more details; see Chang
+[-@chang2010] for many examples.
+:::
+
+## Nogales: one border, two readings {.dense}
+
+<!-- Formerly “Critical appraisal of AJR: Monocausality problematic: two readings of Nogales”. -->
+
+```{=html}
+<div class="critbar"><span>Methodological</span><span>Definition</span><span>Context</span><span>Power</span><span class="on">History</span></div>
+```
+
+<!-- New slide (review B25). Build: the two readings, the facts, the
+     question. Talking points and the critique of Spithoven: script. -->
+
+::: {.columns}
+::: {.column width="46%"}
+::: {.colhead}
+NIE: Acemoglu & Robinson [-@acemoglu2012, ch. 1]
+:::
+
+- Same geography, same culture, same people in 🇺🇸 Nogales, Arizona and
+  🇲🇽 Nogales, Sonora
+- The border separates two sets of institutions and incentives
+
+::: {.lead .fragment}
+→ Institutions alone explain the gap
+:::
+:::
+
+::: {.column width="54%"}
+::: {.colhead}
+OIE: Spithoven [-@spithoven2026]
+:::
+
+- **Geography differs:** different hinterlands (copper, land use); the
+  border itself changed geography (railway; the 1918 fence floods 🇲🇽 Nogales,
+  Sonora)
+- **Culture differs:** the two populations settled only after 1855
+- **Power:** 🇲🇽 Sonora's dependence on 🇺🇸 US capital (mines, railways,
+  maquiladoras)
+
+::: {.lead .fragment}
+→ Interaction rather than causation
+:::
+:::
+:::
+
+::: {.fragment}
+::: {.grid3 .facts style="width: 92%; margin: 0.6em auto 0;"}
+::: {.cap}
+[Poverty rate]{.caphead}
+
+🇲🇽 Sonora 27.1% (2020)<br>🇺🇸 Arizona 26.1% (2023)
+:::
+
+::: {.cap}
+[Gini]{.caphead}
+
+🇲🇽 Sonora 0.33<br>🇺🇸 Arizona 0.49
+:::
+
+::: {.cap}
+[Population]{.caphead}
+
+🇲🇽 Sonora ~275,000<br>🇺🇸 Arizona ~20,000
+:::
+:::
+:::
+
+::: {.keybox .fragment style="margin-top: 0.6em; padding: 0.4em 1.2em; font-size: 1.05em;"}
+Which reading convinces you, and what evidence would settle it?
+:::
+
+## Technical rigour, historical shortcuts
+
+<!-- Formerly “Critical appraisal of AJR: Technical sophistication instead of historical accuracy?”. -->
+
+```{=html}
+<div class="critbar"><span class="on">Methodological</span><span>Definition</span><span>Context</span><span>Power</span><span>History</span></div>
+```
+
+<!-- No .dense here: the bullets at full body size. -->
+
+- Technical sophistication might obscure substantive ambiguities
+  - Oversimplified historical narratives (see Britain’s Constitution)
+  - Cherry-picked examples and ignorance of confounding factors
+  - Contemporary neocolonial practices and actions?
+- Charmingly summarized by Elster [-@elster2015] as *Hard Obscurantism*
+
+::: {.iquote .right .wide .fragment style="max-width: 86%; font-size: 0.95em;"}
+“In academic debates, a more common term for obscurantism is ‘bullshit’,
+first identified as an intellectual pathology by Frankfurt (1988); later
+discussions include Cohen (2002) and Gjelsvik (2006). I shall not enter into
+the conceptual debate concerning the fine grain of bullshit. [...] **The term
+“hard” is vague, but points in the direction of quantitative, mathematical,
+computer-based, or formal analyses.”**
+[Elster [-@elster2015, pp. 2159–2160]]{.qby}
+:::
+
+## Institutions are not the only story {.dense}
+
+<!-- Formerly “Critical appraisal of AJR: A glimpse of the broader debate”. -->
+
+```{=html}
+<div class="critbar"><span class="on">Methodological</span><span class="on">Definition</span><span class="on">Context</span><span class="on">Power</span><span class="on">History</span></div>
+```
+
+::: {.grid2 style="gap: 0.6em 2.4em; width: 94%;"}
+::: {.cap .line .c-green .dense .fragment style="display: flex; gap: 0.8em; padding: 0.5em 0.8em;"}
+::: {.small .nonincremental style="flex: 1;"}
+[Geography & environment]{.caphead}
+
+- Climate, disease, and agricultural potential
+- Distance from equator ~ development
+- Tropical diseases burden poor countries
+:::
+
+![](assets/book-guns-germs-steel.jpg){style="height: 175px; margin: 0; align-self: center;" fig-alt="Cover of Guns, Germs, and Steel by Jared Diamond"}
+:::
+
+::: {.cap .line .c-red .dense .fragment style="display: flex; gap: 0.8em; padding: 0.5em 0.8em;"}
+::: {.small .nonincremental style="flex: 1;"}
+[Culture]{.caphead}
+
+- Work ethic, trust, and social norms
+- Religious values shape savings and entrepreneurship
+- ‘Developmental culture’
+:::
+
+![](assets/book-weber-protestant-ethic.jpg){style="height: 175px; margin: 0; align-self: center;" fig-alt="Cover of The Protestant Ethic and the Spirit of Capitalism by Max Weber"}
+:::
+
+::: {.cap .line .c-gray .dense .fragment style="display: flex; gap: 0.8em; padding: 0.5em 0.8em;"}
+::: {.small .nonincremental style="flex: 1;"}
+[Trade and integration]{.caphead}
+
+- Trade openness and market access
+- Foreign investment and technology transfer
+- “Export-led growth” strategies
+:::
+
+![](assets/book-bhagwati-globalization.jpg){style="height: 175px; margin: 0; align-self: center;" fig-alt="Cover of In Defense of Globalization by Jagdish Bhagwati"}
+:::
+
+::: {.cap .dense .fragment style="display: flex; gap: 0.8em; padding: 0.5em 0.8em;"}
+::: {.small .nonincremental style="flex: 1;"}
+[Institutions]{.caphead}
+
+- Property rights, rule of law, political accountability
+- Inclusive vs. extractive institutions
+- Colonial institutional legacies persist
+:::
+
+![](assets/book-why-nations-fail.jpg){style="height: 175px; margin: 0; align-self: center;" fig-alt="Cover of Why Nations Fail by Daron Acemoglu and James A. Robinson"}
+:::
+:::
+
+- AJR claim: Institutions **trump everything else**
+  - Alternative view: All of them interact in context-specific ways
+
+## Measuring and data {.divider background-color="#00395B"}
+
+::: {.secnum}
+03
+:::
+
+## Measuring institutions? {.dense}
+
+- Measuring institutions is notoriously **difficult**
+  - Always involves theory about what institutions are → **theory-ladenness
+    of observation**
+- **Example:** World Bank Worldwide Governance Indicators (WGI)
+  - Based on surveys, expert assessments, and other indicators
+  - Scale: -2.5 (weak governance) to +2.5 (strong governance)
+
+::: {.grid3 .sm style="width: 86%; margin: 0 auto;"}
+::: {.cap .fragment}
+[Voice & Accountability]{.caphead}
+
+Political participation, free expression, free media
+:::
+
+::: {.cap .fragment}
+[Political Stability and Absence of Violence]{.caphead}
+
+Likelihood of violent conflict, terrorism
+:::
+
+::: {.cap .fragment}
+[Government Effectiveness]{.caphead}
+
+Quality of public services, bureaucracy, policy implementation
+:::
+
+::: {.cap .fragment}
+[Regulatory Quality]{.caphead}
+
+Ability to formulate sound policies for private sector
+:::
+
+::: {.cap .fragment}
+[Rule of Law]{.caphead}
+
+Contract enforcement, property rights, police, courts
+:::
+
+::: {.cap .fragment}
+[Control of Corruption]{.caphead}
+
+Extent to which public power is exercised for private gain
+:::
+:::
+
+::: {.fragment style="text-align: center; margin-top: 0.5em;"}
+[[Tutorial on *Method and Inquiry*: Measuring Institutions with the WGI](https://euf-methodology-hub.netlify.app/resources/measuring-institutions-wgi)]{.fbox style="font-size: 0.66em; padding: 0.2em 0.8em;"}
+:::
+
+::: {.source}
+WGI: Kaufmann et al. [-@kaufmann2011]. Tutorial: Gräbner-Radkowitsch
+[-@graebner2026-measuring-institutions-wgi].
+:::
+
+## Synthesis and outlook {.divider background-color="#00395B"}
+
+::: {.secnum}
+04
+:::
+
+## Summary {.dense}
+
+<!-- Old slides 28 (critical summary) and 32 (summary) merged, review B21 and
+     B23. The long versions of the five critique points are in the script. -->
+
+- **Institutions clearly matter** for development
+  - But: ‘institutions’ as a broad and contested concept
+- **Two traditions** with different insights:
+  - OIE: Institutional change, power, path dependence, inefficiency
+  - NIE: Transaction costs, property rights, efficiency (eventually)
+- **Example:** Acemoglu et al. on colonial history shaping current development
+  - Shows potential and blind spots of new institutionalist approach:
+    **too narrow**, **ahistorical and selective**, **context-blind**,
+    **monocausal**, **ideological and Eurocentric**
+- **Measurement matters** but cannot be neutral
+  - Indicators reflect theoretical assumptions
+- Question is: **Which institutions, in what contexts, and how?**
+
+## Relation to other sessions {.dense}
+
+::: {.subhead}
+The past
+:::
+
+- Session 1: Grand theories of development
+  - Global Standard Institutions as prime example for modernization
+    hypothesis
+- Session 2: How to measure development
+  - Institutions are important but difficult to measure
+- Session 3: Capabilities approach emphasized freedoms
+  - Institutions enable or constrain capabilities
+  - NIE misses much of capability approach
+- Session 4: Simple growth models assumed institutions away
+  - Today: Institutions are endogenous and path-dependent
+
+## Relation to other sessions {.dense}
+
+::: {.subhead}
+The future
+:::
+
+- Session 7: Marxist theories of development
+  - Alternative or complementary explanation?
+  - Focus on power relations, not transaction costs
+- Session 8: The global political economy of development
+  - Global capitalism, not domestic institutions at centre stage
+  - Dependency: development and underdevelopment as one process
+- Session 9: Technology gaps, innovation systems, and economic complexity
+  - Focus on Neo-Schumpeterian Evolutionary Economics
+  - Institutions in National Systems of Innovation
+- Session 10: Sustainable development, degrowth
+  - What institutions are consistent with planetary boundaries?
+  - Which institutions prevent necessary changes?
+
+## Before next week
+
+- **Read** Chang [-@chang2010] and do the WGI tutorial — the mandatory
+  readings for this session
+
+- **Optional exercises** on AJR and the development puzzle — course
+  website → session 6
+
+- **Next week:** Marxist theories of development — readings on the session 7
+  page
+
+::: {.keybox .fragment}
+Next: Marxist theories of development. Power relations instead of
+transaction costs.
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::
+
+<!-- End of deck. -->

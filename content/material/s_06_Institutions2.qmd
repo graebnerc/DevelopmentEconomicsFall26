@@ -16,12 +16,22 @@ The session builds upon the previous theoretical introduction to institutional e
 ## 📚 Mandatory Reading
 
 - Chang [-@chang2010]
-- [Tutorial](../tutorials/WGI/index.qmd) on using the World Government Indicators as a measure of institutional quality
+- [Measuring Institutions with the Worldwide Governance Indicators](https://euf-methodology-hub.netlify.app/resources/measuring-institutions-wgi)
+  [@graebner2026-measuring-institutions-wgi] — the tutorial on using the WGI
+  as a measure of institutional quality, on *Method and Inquiry*
+- Spithoven [-@spithoven2026] — please read **before** the session; we discuss
+  it in class. Reading question: *Which factors do Acemoglu and Robinson treat
+  as fixed in Nogales, and which does Spithoven say changed after 1855?* The
+  article is open access: <https://doi.org/10.1080/00213624.2026.2657235>.
 
 ## 🏆 Further Readings
 
 - Acemoglu et al. [-@acemoglu2001]
   - Seminal paper on the colonial origins of comparative development, demonstrating how early institutions shaped long-term economic outcomes
+- [SlaveVoyages: Trans-Atlantic Slave Trade Estimates](https://www.slavevoyages.org/assessment/estimates) [@slavevoyages2026]
+  - The standard database of the transatlantic slave trade: how many enslaved people were taken from which African regions to which parts of the Americas, 1501–1866
+- Oosterlinck et al. [-@oosterlinck2022]
+  - The Haitian independence debt of 1825 and its long shadow: Haiti's debt-to-GDP ratio from 1825 to 2020, and what the debt meant for the economy
   
 
 
