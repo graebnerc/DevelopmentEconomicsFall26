@@ -105,7 +105,7 @@ The latest version of the syllabus will be made available here.
 ::: {.callout-warning}
 ### Take Home Examination
 - **Open:** October 23, 2026
-- **Due data:** November 1, 2026
+- **Due data:** November 4, 2026, 16:00 CET
 :::
 
 ::: {.callout-warning}
@@ -127,7 +127,7 @@ The course evaluation is based on a final exam at the end of the semester.
 ### Admission Requirements
 
 - To be admitted to the final exam, students must **pass the essay take home** assigned during the semester.
-- The essay take home is a 1000 words essay that must be completed at home independenly, and will be graded pass or fail
+- The essay take home is a 1000–1200 words essay that must be completed at home independenly, and will be graded pass or fail
 
 ::: {.callout-tip}
 #### Study Recommendations
