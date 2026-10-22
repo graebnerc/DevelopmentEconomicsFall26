@@ -12,7 +12,7 @@
     hairline        #D5D5D5
     section divider full-bleed #00395B, section number #68859A, white title,
                     name bottom-left and "EUF · ICAE" bottom-right
-    content footer  hairline, EUF logo bottom-left, bold grey number right
+    content footer  hairline above EUF logo bottom-left and bold grey number right
 
   Layout vocabulary this file provides:
     ## Assertion title            → title; dash rule is added automatically
@@ -63,6 +63,21 @@ $font-family-monospace: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 // master exactly. 26px sits deliberately above it, for legibility from the
 // back of the room. Re-run the overflow check after raising this: the task
 // table and the two-column comparison slides are the first to break.
+// ---- mermaid diagrams ------------------------------------------------------
+// Quarto derives its mermaid palette from these variables. Set here rather
+// than per deck with a %%{init}%% directive, which Quarto's own theme layer
+// partly overrides anyway.
+$mermaid-bg-color:        #FFFFFF;
+$mermaid-fg-color:        $euf-blue;
+$mermaid-fg-color--lighter: $euf-gray;
+$mermaid-fg-color--lightest: $euf-rule;
+$mermaid-edge-color:      $euf-blue;
+$mermaid-node-fg-color:   $euf-blue;
+$mermaid-node-bg-color:   #FFFFFF;
+$mermaid-label-fg-color:  $euf-blue;
+$mermaid-label-bg-color:  #FFFFFF;
+$mermaid-font-family:     $font-family-sans-serif;
+
 $presentation-font-size-root:      26px;
 $presentation-heading-font:         $font-family-sans-serif;
 $presentation-heading-color:        $euf-blue;
@@ -158,6 +173,28 @@ $code-block-font-size: 0.55em;
 }
 .reveal .source p { margin: 0; }
 
+// ---- portraits -------------------------------------------------------------
+// Square, greyscale headshots at one fixed size, so the thinkers read as a
+// matched pair wherever they appear. Prepared with a square crop and converted
+// to greyscale at build time, not here — see the review file. Licence and
+// photographer belong in the slide's .source line, every time.
+.reveal img.portrait {
+  display: block;
+  width: 310px;
+  height: 310px;
+  object-fit: cover;
+  margin: 0 0 0.7em 0;
+  border: 1px solid $euf-rule;
+}
+
+// The version that sits beside a bullet list rather than above a column head.
+.reveal img.portrait.right {
+  float: right;
+  width: 260px;
+  height: 260px;
+  margin: 0 0 1em 1.8em;
+}
+
 // ---- section dividers ------------------------------------------------------
 // ## Title {.divider background-color="#00395B"}
 .reveal section.divider {
@@ -249,6 +286,14 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
   grid-template-columns: 1fr 1fr;
   gap: 1.1em 1.6em;
 }
+// Three across, for a slide whose concept really has three parts and should
+// not be padded out to four just to fill .grid2.
+.reveal .grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1em 1.3em;
+}
+.reveal .grid3 .cap { padding: 1.05em 1.1em; }
 .reveal .cap {
   border: 1.5px solid $euf-blue;
   padding: 1.15em 1.35em;
@@ -301,9 +346,16 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .colhead {
   color: $euf-blue;
   font-weight: 700;
-  font-size: 1.0em;
-  margin: 0 0 0.75em 0;
+  // Above the 1.2em of the bullets below it: it is a heading, and at the old
+  // 1.0em it read as smaller than the list it introduced.
+  font-size: 1.38em;
+  margin: 0 0 0.6em 0;
 }
+
+// B5: body copy inside a comparison set at bullet size rather than root size.
+// Only for short columns — ::: {.columns .divided .big} — since the taller
+// comparisons (agency, the GII pair) overflow at this size.
+.reveal .columns.big > .column > p { font-size: 1.2em; }
 
 // ---- bordered takeaway box + fat-arrow line --------------------------------
 .reveal .keybox {
@@ -406,12 +458,40 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 // Third column carries the caveat — grey, like a sub-bullet.
 .reveal table.tasks td:last-child { color: $euf-gray; }
 
+// ---- countdown timer (produnis/timer) --------------------------------------
+// The extension ships a green ring on a grey track with black figures, 300px
+// square. Recoloured to the palette: EUF-blue ring, white disc behind it, grey
+// figures. The last-10s warning is kept — that is the point of a countdown —
+// but in the house red rather than orange. Selectors carry .reveal so they
+// outrank the extension's own timer.css whichever order the two are loaded in.
+.reveal .base-timer {
+  // 220 rather than the extension's 300: on a 900-high canvas, under a
+  // .taskbox and its note, 300 runs into the bottom chrome.
+  width: 220px;
+  height: 220px;
+  margin: 0.8em auto 0 auto;
+}
+.reveal .base-timer svg circle.base-timer__path-elapsed {
+  fill: #FFFFFF;
+  stroke: $euf-rule;
+  stroke-width: 7px;
+}
+.reveal .base-timer svg path.base-timer__path-remaining { color: $euf-blue; }
+.reveal .base-timer svg path.base-timer__path-remaining.lvl0,
+.reveal .base-timer svg path.base-timer__path-remaining.lvl1 { color: $euf-red; }
+.reveal .base-timer svg text {
+  fill: $euf-gray;
+  font-family: $font-family-sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
 // ---- footer chrome on content slides ---------------------------------------
 .reveal .footer {
   border-top: 1px solid $euf-rule;
   width: 92% !important;
   left: 4% !important;
-  bottom: 16px !important;
+  bottom: 58px !important;   // above the logo and the slide number
   height: 0;
   padding: 0;
   text-align: center;
@@ -454,3 +534,320 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
   transition: opacity 0.15s ease;
 }
 .reveal .slide-menu-button a:hover { opacity: 1; }
+
+// ---- added for L05/L06 (institutions) --------------------------------------
+// The two institutions decks are converted faithfully from Keynote, so they
+// keep the master's topic title + bold subtitle pairs and a few layouts the
+// earlier decks did not need: rows of portraits, box-and-arrow chains, inline
+// quotations, coloured concept boxes. All deck-agnostic; nothing below
+// changes how L02 or L03 render.
+
+// Subtitle under a topic title, as in the Keynote master ("What are
+// institutions?" / "Influential definitions"). Replaces the dash rule.
+.reveal .subhead {
+  color: $euf-blue;
+  font-weight: 700;
+  font-size: 1.12em;
+  line-height: 1.2;
+  margin: -0.45em 0 1.0em 0;
+}
+.reveal .subhead p { margin: 0; }
+.reveal section:has(.subhead) > h2::after { display: none; }
+
+// Inline quotation. Left-set by default; .right pushes it to the right
+// margin, so that a slide of three quotes can stagger them as the master did.
+// .mark adds the oversized opening mark of the master's quote slides.
+.reveal .iquote {
+  font-size: 1.15em;
+  line-height: 1.4;
+  max-width: 64%;
+  margin: 0.6em 0 0.9em 0;
+  position: relative;
+}
+.reveal .iquote.wide { max-width: 92%; }
+.reveal .iquote.right { margin-left: auto; text-align: right; }
+.reveal .iquote p { margin: 0 0 0.5em 0; }
+.reveal .iquote .qby {
+  display: block;
+  color: $euf-gray;
+  font-size: 0.62em;
+  text-align: right;
+  margin-top: 0.4em;
+}
+.reveal .iquote.mark { padding-left: 1.6em; }
+.reveal .iquote.mark::before {
+  content: "\201C";
+  position: absolute;
+  left: 0;
+  top: -0.3em;
+  font-size: 2.8em;
+  line-height: 1;
+  font-weight: 700;
+  color: $euf-quotemark;
+}
+
+// A row of pictures, each with an optional caption underneath.
+//   ::: {.imgrow}
+//   ::: {.pic}
+//   ![](assets/x.jpg){fig-alt="…"}
+//
+//   Caption
+//   :::
+//   :::
+// Pictures share one height; .sq crops a picture to a square of that height.
+.reveal .imgrow {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.1em;
+  margin: 0.6em 0;
+}
+.reveal .imgrow .pic { text-align: center; }
+.reveal .imgrow .pic p { margin: 0; }
+.reveal .imgrow .pic img {
+  height: 190px;
+  width: auto;
+  max-width: none;
+  object-fit: cover;
+  margin: 0;
+}
+.reveal .imgrow .pic.sq img { width: 190px; }
+.reveal .imgrow .pic.wd img { width: 285px; }
+.reveal .imgrow .pic > * + p {
+  margin-top: 0.35em;
+  font-size: 0.8em;
+  line-height: 1.25;
+  color: $euf-blue;
+}
+.reveal .imgrow.sm .pic img { height: 140px; }
+.reveal .imgrow.sm .pic.sq img { width: 140px; }
+.reveal .imgrow.lg .pic img { height: 240px; }
+.reveal .imgrow.lg .pic.sq img { width: 240px; }
+.reveal .imgrow.lg .pic.wd img { width: 360px; }
+
+// A single captioned picture beside a list: ::: {.sidepic} … :::
+.reveal .sidepic { text-align: center; }
+.reveal .sidepic img { margin: 0 auto; }
+.reveal .sidepic p { margin: 0; }
+.reveal .sidepic p + p {
+  margin-top: 0.4em;
+  color: $euf-gray;
+  font-size: 0.6em;
+  line-height: 1.3;
+}
+
+// Box-and-arrow chain: ::: {.flow} with [Box]{.fbox} [➡]{.farr} spans in one
+// paragraph. .fgroup draws the extra frame the master puts round the first
+// two links of the AJR chain.
+.reveal .flow p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin: 0.4em 0;
+}
+.reveal .fbox {
+  display: inline-block;
+  border: 1.5px solid $euf-blue;
+  padding: 0.45em 0.65em;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.2;
+  font-size: 0.95em;
+}
+.reveal .farr { color: $euf-blue; font-size: 1.3em; line-height: 1; }
+.reveal .fgroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 1.5px solid $euf-blue;
+  padding: 0.35em;
+}
+.reveal .fnote {
+  color: $euf-gray;
+  font-size: 0.62em;
+  line-height: 1.3;
+  margin-top: 0.3em;
+}
+.reveal .fnote p { margin: 0; }
+
+// Four-box cycle, read clockwise from the top left. Each arrow sits inside
+// the box it points to (.carr is positioned into the gap), so that a box and
+// its incoming arrow build as one fragment:
+//   ::: {.cbox .c-tr .fragment}  ::: {.carr .to-right} <svg…> :::  text  :::
+// Place the boxes with .c-tl / .c-tr / .c-br / .c-bl; DOM order is build order.
+.reveal .cycle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px 90px;
+  margin-top: 1.0em;
+}
+.reveal .cycle .c-tl { grid-area: 1 / 1; }
+.reveal .cycle .c-tr { grid-area: 1 / 2; }
+.reveal .cycle .c-br { grid-area: 2 / 2; }
+.reveal .cycle .c-bl { grid-area: 2 / 1; }
+.reveal .cycle .cbox {
+  position: relative;
+  border: 1.5px solid $euf-blue;
+  padding: 0.6em 0.8em;
+  text-align: center;
+  line-height: 1.3;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reveal .cycle .cbox p { margin: 0; }
+// One 50 x 30 px SVG arrow (pointing right) for all three, rotated into
+// place and centred in the 90 px / 80 px gaps, so all arrows are one size.
+.reveal .cycle .carr { position: absolute; width: 50px; height: 30px; line-height: 0; }
+.reveal .cycle .carr p { margin: 0; }
+.reveal .cycle .carr svg { display: block; }
+.reveal .cycle .carr.to-right { left: -70px; top: 50%; transform: translateY(-50%); }
+.reveal .cycle .carr.to-down  { top: -55px; left: 50%; transform: translateX(-50%) rotate(90deg); }
+.reveal .cycle .carr.to-left  { right: -70px; top: 50%; transform: translateY(-50%) rotate(180deg); }
+
+// A grid item that spans every column: the centre label between two rows of
+// .cap boxes.
+.reveal .gridspan {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.reveal .gridspan p { margin: 0; }
+
+// Five across, for a row of short labels.
+.reveal .grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6em;
+}
+.reveal .grid5 .cap { padding: 0.55em 0.4em; text-align: center; }
+.reveal .grid5 .cap p { font-size: 0.78em; line-height: 1.25; margin: 0; }
+
+// Compact boxes: ::: {.grid3 .sm} for six small labelled boxes.
+.reveal .grid3.sm { gap: 0.6em 1.0em; }
+.reveal .grid3.sm .cap { padding: 0.5em 0.6em; text-align: center; }
+.reveal .grid3.sm .cap .caphead { font-size: 0.92em; margin-bottom: 0.15em; }
+.reveal .grid3.sm .cap p { font-size: 0.76em; line-height: 1.25; margin: 0; }
+
+// Dense text inside a box (the four foci of NIE).
+.reveal .cap.dense { text-align: left; }
+.reveal .cap.dense .caphead { text-align: center; }
+.reveal .cap.dense p { font-size: 1.0em; line-height: 1.3; margin: 0.15em 0 0 0; }
+
+// Coloured boxes, filled (.fill) or outlined (.line), in the four accents of
+// the master. Colour names, not meanings, because the decks use them as a
+// plain categorical set.
+.reveal .cap.fill { border: none; color: #FFFFFF; text-align: center; }
+.reveal .cap.fill p { color: #FFFFFF; }
+.reveal .cap.fill.c-blue  { background: #5E9FCB; }
+.reveal .cap.fill.c-green { background: #5DB660; }
+.reveal .cap.fill.c-red   { background: $euf-red; }
+.reveal .cap.line.c-green { border-color: #5DB660; color: #3E8E41; }
+.reveal .cap.line.c-red   { border-color: $euf-red; color: $euf-red; }
+.reveal .cap.line.c-gray  { border-color: $euf-gray; color: $euf-gray; }
+.reveal .cap.line.c-green .caphead { color: #3E8E41; }
+.reveal .cap.line.c-red .caphead   { color: $euf-red; }
+.reveal .cap.line.c-gray .caphead  { color: $euf-gray; }
+
+// Small grey text under a box, column, or slide body.
+.reveal .small { font-size: 0.8em; line-height: 1.3; }
+.reveal .slides section .small ul > li { font-size: 1em; margin-bottom: 0.35em; }
+.reveal .slides section .small ul ul { margin-top: 0.3em; }
+.reveal .slides section .small ul ul > li { font-size: 0.92em; margin-bottom: 0.25em; }
+
+// Text-heavy slides carried over from Keynote, whose bullet count the house
+// spacing cannot hold: ## Title {.dense}. A flag, not a style to reach for —
+// each slide that needs it is listed in the review file as a candidate to cut.
+.reveal .slides section.dense ul > li { font-size: 1.1em; margin-bottom: 0.7em; }
+.reveal .slides section.dense ul ul { margin-top: 0.5em; }
+.reveal .slides section.dense ul ul > li { font-size: 0.86em; margin-bottom: 0.45em; }
+
+// Two-step build inside a box: the development case under a .cap's text.
+.reveal .cap .case {
+  margin-top: 0.45em;
+  padding-top: 0.35em;
+  border-top: 1px solid $euf-rule;
+  color: $euf-gray;
+  font-size: 0.8em;
+  line-height: 1.3;
+}
+.reveal .cap .case p { margin: 0; font-size: 1em; }
+
+// Example under a bullet, set apart from the argument it illustrates.
+// - Argument
+//   - [Example: …]{.ex}
+.reveal .ex { color: $euf-gray; }
+
+// The table that builds cell by cell (the two paradigms).
+.reveal .bigtable td.fragment { transition: opacity 0.2s; }
+
+// Lines that draw themselves when their fragment appears:
+//   <g class="fragment draw"><path pathLength="1" d="…"/><path class="head" d="…"/></g>
+// pathLength="1" lets one dash length fit every path. Arrowheads are separate
+// .head paths that fade in once the line has arrived. Give labels that belong
+// to a line .late, so they appear after it is drawn.
+.reveal .draw path:not(.head) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s ease-in-out;
+}
+.reveal .draw.visible path:not(.head) { stroke-dashoffset: 0; }
+.reveal .draw .head { opacity: 0; transition: opacity 0.15s; }
+.reveal .draw.visible .head { opacity: 1; transition-delay: 0.6s; }
+.reveal .slides section .fragment.late.visible { transition-delay: 0.6s; }
+
+// Progress marker for a run of critique slides: the five critique labels in
+// the top-right corner, the current one highlighted (L06).
+//   <div class="critbar"><span>…</span><span class="on">…</span>…</div>
+.reveal .critbar {
+  position: absolute;
+  top: 0.35em;
+  right: 0;
+  display: flex;
+  gap: 0.35em;
+  font-size: 0.8em;
+  line-height: 1.2;
+  z-index: 2;
+}
+.reveal .critbar span {
+  border: 1px solid $euf-rule;
+  color: $euf-gray;
+  padding: 0.25em 0.55em;
+}
+.reveal .critbar span.on {
+  border-color: $euf-blue;
+  background: $euf-blue;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+// A .fgroup whose frame builds later than its boxes: give the group
+// .late-frame and put an empty [ ]{.fframe .fragment} inside it (L06, AJR).
+.reveal .fgroup.late-frame { position: relative; border-color: transparent; }
+.reveal .fgroup .fframe {
+  position: absolute;
+  inset: -1.5px;
+  border: 1.5px solid $euf-blue;
+  pointer-events: none;
+}
+
+// Text under a row of boxes, a notch below body size but well above .small
+// (L06, socio-historical specificity).
+.reveal .spec { font-size: 0.95em; line-height: 1.3; margin-top: 0.4em; }
+.reveal .slides section .spec ul > li { font-size: 1em; margin-bottom: 0.3em; }
+.reveal .slides section .spec ul ul > li { font-size: 0.9em; margin-bottom: 0.2em; }
+
+// Three fact boxes at near-body size (L06, Nogales).
+.reveal .grid3.facts { gap: 0.6em 1.2em; }
+.reveal .grid3.facts .cap { padding: 0.45em 0.8em; text-align: center; }
+.reveal .grid3.facts .cap .caphead { margin-bottom: 0.1em; }
+.reveal .grid3.facts .cap p { font-size: 0.95em; line-height: 1.3; margin: 0; }
+
+// List items in grey: what a slide sets against the blue items above it.
+.reveal .slides section .greyed li { color: $euf-gray; }
+// A lead-in line or a conclusion line at bullet size.
+.reveal .slides section .lead p { font-size: 1.2em; margin: 0.2em 0; }
+.reveal .slides section.dense .lead p { font-size: 1.1em; }
