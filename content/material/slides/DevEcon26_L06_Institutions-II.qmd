@@ -87,6 +87,86 @@ Nogales border fence: Sgt. 1st Class Gordon Hyde, US Army, public domain, via
 Wikimedia Commons. Other images: sources to be added.
 :::
 
+## Last week: NIE explains institutions by the costs they save
+
+<!-- Recap added after the first run of L05 (23 Oct 2026): the NIE core
+     had not landed. One case per focus, each column (box + rule / how /
+     effect) on one click, and the AJR question (formerly L05's outlook
+     slide) as the bridge into today. Talking points: script. -->
+
+::: {.lead}
+**Institutions** = the rules of the game [@north1990] — rational actors
+choose rules that make exchange cheaper
+:::
+
+::: {.recap4}
+::: {.fragment}
+::: {.cap}
+[Transaction costs]{.caphead}
+
+Kenya: mobile money
+:::
+
+::: {.recap-list .nonincremental}
+- **Institution:** money transfers by text message (M-Pesa)
+- **How:** no bus trip or courier needed, sending money gets cheap
+- **Effect:** households hit by a shock get help from further away; consumption holds up
+:::
+:::
+
+::: {.fragment}
+::: {.cap}
+[Property rights]{.caphead}
+
+Peru: land titles
+:::
+
+::: {.recap-list .nonincremental}
+- **Institution:** formal titles for urban squatters
+- **How:** the title protects the plot, nobody has to stay home to guard it
+- **Effect:** adults work more outside the home, less child labour
+:::
+:::
+
+::: {.fragment}
+::: {.cap}
+[Incomplete contracts]{.caphead}
+
+Kenya: roses for Europe
+:::
+
+::: {.recap-list .nonincremental}
+- **Institution:** a long-term relationship with a buyer, not a contract a court could enforce
+- **How:** both sides keep their word because they want to keep trading
+- **Effect:** in the 2008 unrest, farms still delivered to regular buyers, though the auction paid more
+:::
+:::
+
+::: {.fragment}
+::: {.cap}
+[Principal–agent]{.caphead}
+
+India: teachers
+:::
+
+::: {.recap-list .nonincremental}
+- **Institution:** daily photo with the class, pay per day present
+- **How:** effort becomes visible and pays
+- **Effect:** teacher absence halved, test scores rose
+:::
+:::
+:::
+
+::: {.arrow .fragment style="margin-top: 1.0em;"}
+Today: NIE applied to colonialism. Why are some former colonies rich and
+others poor? Acemoglu, Johnson & Robinson [-@acemoglu2001]
+:::
+
+::: {.source}
+Jack and Suri [-@jack2014]; Field [-@field2007]; Macchiavello and Morjaria
+[-@macchiavello2015]; Duflo et al. [-@duflo2012].
+:::
+
 ## Overview
 
 - New Institutional Economics and Development

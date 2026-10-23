@@ -167,7 +167,5 @@ The B-numbers refer to `L05-slide-review.md`.
 > End on the puzzle. Ask for a quick show of hands: geography, culture or
 > institutions? Next week starts with the same pictures.
 
-**Outlook: institutions and global inequality**
-
-> One sentence per box of the chain, no more. Next week takes the chain
-> apart.
+*The outlook slide was removed after the first run (23 Oct 2026); its
+question now bridges into L06 on the recap slide.*

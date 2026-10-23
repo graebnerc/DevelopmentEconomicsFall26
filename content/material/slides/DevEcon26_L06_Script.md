@@ -18,6 +18,24 @@ Not part of the website; a lecturer's file.
 > NIE answer (AJR), then the critique, and Nogales comes back near the end of
 > the critique.
 
+**Last week: NIE explains institutions by the costs they save** (new, after
+the first run of L05)
+
+> In the first run (23 Oct 2026) the NIE core did not land: too theoretical,
+> hard to apply. So repeat it here in five minutes, case first:
+>
+> - Start from the one-sentence definition: rules of the game, chosen by
+>   rational actors because they make exchange cheaper.
+> - Each column (box plus *institution / how / effect*) comes on one click.
+>   Before reading the bullets, ask the room *what cost does this rule
+>   save?* Kenya: the cost of sending money. Peru: the cost of guarding a
+>   plot. Roses: the cost of an unenforceable contract. Cameras: the cost of
+>   not seeing whether teachers come. Longer versions of the four cases: L05
+>   script, "NIE asks one question four times".
+> - Then the arrow: if institutions are about saving costs, which colonies
+>   got the cost-saving institutions, and why? That is AJR's question, and
+>   the rest of the session.
+
 ---
 
 ## 01 — NIE and Development

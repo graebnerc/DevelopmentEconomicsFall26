@@ -23,6 +23,13 @@ to one.
 
 ---
 
+## After the first run, 23 Oct 2026
+
+| Item | Status |
+|---|---|
+| Outlook slide | Removed (skipped in class). Its question now closes the new NIE recap at the start of L06 |
+| Take-aways | Recorded in `NOTES/takeaways-next-iteration.md` |
+
 ## Second pass, 21 Oct 2026: status
 
 All rows with an answer are applied. The deck now has 24 slides instead of

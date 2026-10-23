@@ -851,3 +851,19 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 // A lead-in line or a conclusion line at bullet size.
 .reveal .slides section .lead p { font-size: 1.2em; margin: 0.2em 0; }
 .reveal .slides section.dense .lead p { font-size: 1.1em; }
+
+// Four recap columns in one row: a box with the case, then a short list
+// (L06 recap of NIE).
+.reveal .recap4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.0em;
+  margin-top: 1.0em;
+}
+.reveal .recap4 .cap { padding: 0.7em 0.8em; text-align: center; }
+.reveal .recap4 .cap .caphead { margin-bottom: 0.3em; }
+.reveal .recap4 .cap p { font-size: 0.9em; line-height: 1.3; margin: 0; }
+// Rule / how / effect under each recap box.
+.reveal .recap-list { font-size: 0.8em; line-height: 1.3; margin-top: 0.5em; }
+.reveal .slides section .recap-list ul { margin: 0; padding-left: 1.0em; }
+.reveal .slides section .recap-list ul > li { font-size: 1em; margin-bottom: 0.4em; }

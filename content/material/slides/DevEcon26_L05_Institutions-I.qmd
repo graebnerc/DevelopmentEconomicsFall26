@@ -706,36 +706,6 @@ India: cameras plus pay per day of attendance roughly halved teacher absence
 - **Back to the puzzle:** how would OIE and NIE explain Nogales and the two
   Koreas?
 
-## Outlook: institutions and global inequality
-
-<!-- G3 of the review: next week's core argument, as a teaser. The chain is
-     the one L06 develops on "Key arguments". -->
-
-::: {.columns}
-::: {.column width="62%"}
-- Acemoglu, Johnson & Robinson [-@acemoglu2001]: why are some former
-  colonies rich and others poor?
-
-- Their answer in one chain:
-
-::: {.flow .fragment style="font-size: 0.78em;"}
-[Settler mortality]{.fbox} [➡]{.farr} [Settlements]{.fbox} [➡]{.farr}
-[Early institutions]{.fbox} [➡]{.farr} [Current institutions]{.fbox}
-[➡]{.farr} [Current performance]{.fbox}
-:::
-
-- Next week: the argument, its evidence, and an OIE critique
-:::
-
-::: {.column width="38%"}
-![](assets/ajr-nobel-illustration.jpg){style="width: 100%; margin: 0.6em 0 0 0;" fig-alt="Nobel Prize illustration of Daron Acemoglu, Simon Johnson and James A. Robinson"}
-:::
-:::
-
-::: {.source}
-Illustration: Niklas Elmehed © Nobel Prize Outreach
-:::
-
 ## Before next week
 
 - **Read** Hodgson [-@hodgson18] — the mandatory reading for this session
