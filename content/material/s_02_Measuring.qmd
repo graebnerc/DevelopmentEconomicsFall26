@@ -10,17 +10,53 @@ While the first session focused on the theory of development, this session focus
 
 ## 🖥️ Lecture Slides
 
-<!-- slides: pending -->
-*The slides will be made available here after the lecture.*
+<!-- slides: DevEcon26_L02_Measuring.html -->
+```{=html}
+<div class="container" style="position: relative;overflow: hidden;width: 100%;padding-top: 56.25%;">
+<iframe src="slides/DevEcon26_L02_Measuring.html" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;" allowfullscreen loading="lazy"></iframe>
+</div>
+```
+
+[Open the slides in a separate tab](slides/DevEcon26_L02_Measuring.html){.btn .btn-primary target="_blank"}
+
+::: {.callout-tip collapse="true"}
+## Would you rather have a PDF?
+Open the slides, click the ☰ button in the **top right** corner, and choose
+**Tools → PDF Export Mode**. Then print the page (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>P</kbd>)
+and save it as a PDF.
+:::
 <!-- /slides -->
 
 ## 📚 Mandatory Reading
 
-- The [Measuring Development](https://euf-methodology-hub.netlify.app/tracks/measuring-development)
-  track on *Method and Inquiry*. At minimum, read
-  [The Theory-Ladenness of Observation](https://euf-methodology-hub.netlify.app/resources/theory-ladenness-of-observation);
-  the remaining pages cover the individual indicator families and are the
-  reference you will want for the coursework.
+The whole learning track
+[Measuring Development](https://euf-methodology-hub.netlify.app/tracks/measuring-development)
+on *Method and Inquiry* [@graebner2026-measuring-development] belongs to this
+session. Its resources are the reference you will keep coming back to for the
+coursework, so it is worth reading them in the order given there.
+
+**In advance, at minimum:**
+
+- [The Theory-Ladenness of Observation](https://euf-methodology-hub.netlify.app/resources/theory-ladenness-of-observation)
+  [@graebner2026-theory-ladenness] — the conceptual argument the lecture builds on
+
+**After the lecture at the latest** — the individual indicator families:
+
+- [Income, Output, and Complexity Indicators](https://euf-methodology-hub.netlify.app/resources/income-output-and-complexity-indicators)
+  [@graebner2026-income-output]
+- [Measuring Inequality and Poverty](https://euf-methodology-hub.netlify.app/resources/measuring-inequality-and-poverty)
+  [@graebner2026-inequality-poverty]
+- [Human Development and Social Indicators](https://euf-methodology-hub.netlify.app/resources/human-development-and-social-indicators)
+  [@graebner2026-human-development]
+
+Reading these before the lecture is useful as well; what you should not do is
+leave them until the coursework is due.
+
+**Only if you want to work in R:**
+
+- [Accessing Development Data in R](https://euf-methodology-hub.netlify.app/resources/accessing-development-data-in-r)
+  [@graebner2026-data-in-r] — how to pull the same data straight from the World
+  Bank instead of clicking through the website
 
 ### 🏆 Further readings
 
@@ -61,10 +97,9 @@ WDI(country = c("BR", "VN", "ET"),
     start = 2020, end = 2023)
 ```
 
-The indicator codes are given on each indicator's page on the World Bank site.
-A step-by-step introduction is in
+The indicator codes are given on each indicator's page on the World Bank site;
 [Accessing Development Data in R](https://euf-methodology-hub.netlify.app/resources/accessing-development-data-in-r)
-[@methodhubwdi], which is part of the same *Method and Inquiry* track.
+[@graebner2026-data-in-r] walks through the whole procedure.
 
 ### ⚠️ Three traps that await
 
@@ -82,10 +117,9 @@ methods section of a paper.
 
 ## ✍️ Coursework (optional)
 
-- **Write one page** documenting the task above: your countries, your four
-  indicators and their sources, the resulting rankings, and which choice changed
-  the ranking most.
-- If you have questions or problems, please post them in the [Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917) forum
+- Complete the exercise and **write one page** documenting : your countries, your
+  indicators and their sources, the resulting rankings, and which choice changed the ranking most; also mention the key challenges you have faced.
+- If you have questions or problems, please post them in the [Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917) forum; I can pick them up later and give you advice on how to address them in the future
 
 ## References
 

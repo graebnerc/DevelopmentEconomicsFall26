@@ -1,16 +1,58 @@
 ---
 title: "Tutorials"
-listing: 
-  contents: 
-    - tutorials
-  type: table # or `grid` or `default` or `table`; each type has its own set of yaml options to include
-  sort: "name asc"
-  categories: false # allows you to sort posts by assigned categories
-  sort-ui: false
-  filter-ui: false
-  table-striped: true
-  table-hover: true
-  fields: [title]
 ---
 
-Here I provide short tutorials or descriptions of relevant topics.
+The tutorials for this course are not kept on this website. They live on
+**[Method and Inquiry](https://euf-methodology-hub.netlify.app)**
+[@graebner2026-methodinquiry], an open collection of methodological resources. Everything you need for the
+empirical side of Development Economics is there, and it is maintained in one
+place rather than duplicated per course.
+
+## What is relevant for this course
+
+### Measuring development
+
+The learning track
+**[Measuring Development](https://euf-methodology-hub.netlify.app/tracks/measuring-development)**
+[@graebner2026-measuring-development] is the key complement to
+[Session 2](/content/material/s_02_Measuring.qmd). It is a sequence, not a catalogue,
+and is best read in order:
+
+| # | Resource | What it is for |
+|---|---|---|
+| 2.1 | [The Theory-Ladenness of Observation](https://euf-methodology-hub.netlify.app/resources/theory-ladenness-of-observation) [@graebner2026-theory-ladenness] | Why no indicator is neutral — the conceptual basis of the session |
+| 2.2 | [Accessing Development Data in R](https://euf-methodology-hub.netlify.app/resources/accessing-development-data-in-r) [@graebner2026-data-in-r] | Getting the data yourself; only needed if you work in R |
+| 2.3 | [Income, Output, and Complexity Indicators](https://euf-methodology-hub.netlify.app/resources/income-output-and-complexity-indicators) [@graebner2026-income-output] | GDP, GNI and the Economic Complexity Index |
+| 2.4 | [Measuring Inequality and Poverty](https://euf-methodology-hub.netlify.app/resources/measuring-inequality-and-poverty) [@graebner2026-inequality-poverty] | Lorenz curves, Gini, poverty lines |
+| 2.5 | [Human Development and Social Indicators](https://euf-methodology-hub.netlify.app/resources/human-development-and-social-indicators) [@graebner2026-human-development] | The HDI, its components, GDI and GII |
+
+The reading expected of you for Session 2, and when, is set out on the
+[session page](/content/material/s_02_Measuring.qmd) itself.
+
+### Measuring institutions
+
+A post on **measuring institutions with the Worldwide Governance Indicators**
+complements [Session 6](/content/material/s_06_Institutions2.qmd). It is being added to
+the *Measuring Development* track and will be linked here once it is online.
+
+### Statistics and R
+
+- The learning track
+  [Statistics Recap](https://euf-methodology-hub.netlify.app/tracks/statistics-recap)
+  [@graebner2026-statistics-recap], if you want to refresh undergraduate
+  statistics
+- *Method and Inquiry* also collects a fair number of resources on learning and
+  using R, which is genuinely helpful when working with development data — but
+  nothing in this course requires it
+
+## Feedback
+
+*Method and Inquiry* is a living resource, and feedback on it is very welcome —
+whether something is unclear, wrong, or missing. Please use the
+[Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917)
+forum.
+
+## References
+
+::: {#refs}
+:::

@@ -456,7 +456,7 @@ Three sources cover almost everything.
 ::: {.cap}
 [In R]{.caphead}
 
-`WDI` queries the World Bank directly → @methodhubwdi
+`WDI` queries the World Bank directly → @graebner2026-data-in-r
 :::
 :::
 
@@ -557,7 +557,13 @@ Write each decision down — that belongs in your methods section.
 
 ## Before next week
 
+- Write up open questions you have had with the exercise and post them into Moodle
+
 - **Write one page** — countries, indicators, rankings, and which choice mattered
+
+- Catch up with the mandatory reading — the indicator families on the
+  *Measuring Development* track [@graebner2026-income-output;
+  @graebner2026-inequality-poverty; @graebner2026-human-development]
 
 - **Read** Amartya Sen's _Development as Capability Expansion_ [@sen1990]
 
