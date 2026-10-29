@@ -25,8 +25,9 @@ The four videos are shown below. Alternatively, you can access them via this [pl
 
 ## 🖥️ Lecture Slides
 
-<!-- slides: pending -->
-*The slides will be made available here after the lecture.*
+<!-- slides: DevEcon26_L04_GrowthModels.pdf -->
+Click [here](slides/DevEcon26_L04_GrowthModels.pdf) to download the slides.
+<!-- /slides -->
 
 ## 🎯 Exercise
 
@@ -36,7 +37,8 @@ The four videos are shown below. Alternatively, you can access them via this [pl
 
 ## 📚 Mandatory Reading
 
-- World Bank [-@worldbank2024] ([Download PDF](https://openknowledge.worldbank.org/entities/publication/7c5cd962-11ae-4101-8f3f-e15b86135f0e))
+- The **Overview** of World Bank [-@worldbank2024] ([Download PDF](https://openknowledge.worldbank.org/entities/publication/7c5cd962-11ae-4101-8f3f-e15b86135f0e))
+  - The Overview alone is enough; the rest of the report is there if a chapter catches your interest
 
 ## 🏆 Further Readings
 
@@ -46,6 +48,8 @@ The four videos are shown below. Alternatively, you can access them via this [pl
   - The original article on Solow's empirical growth accounting
 - Acemoglu [-@acemoglu2017]
   - While many expositios are technically very advanced, they give a good overview about the current state of the art of the mainstream approach; chapters 2 and 3 cover the Solow-Swan model in a lot of detail 
+- World Bank [-@worldbank2026]
+  - The most recent World Development Report, on what artificial intelligence as a general-purpose technology means for low- and middle-income countries
 
 -------
 
