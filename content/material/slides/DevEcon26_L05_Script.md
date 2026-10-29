@@ -149,12 +149,15 @@ run)
 > source of cost that this creates. The institution is explained by the cost
 > it saves. Say that once, then let each case show it.
 >
-> - **Transaction costs, Kenya (Jack and Suri 2014).** Before M-Pesa, sending
->   money from Nairobi to the village meant a bus trip or a courier. Phone
->   transfers made it cheap. When a household was hit by a shock (illness,
->   harvest failure), M-Pesa users received transfers from a wider network
->   of relatives, and their consumption did not fall. Non-users' consumption
->   did. *Cheaper exchange, more exchange, better insurance.*
+> - **Transaction costs, Mexico (Bruhn 2011).** Registering a low-risk
+>   firm used to take about 30 days and several offices. The SARE reform
+>   (from 2002) cut this to under two days in one office. In the
+>   municipalities that adopted it, registered businesses rose by about 5%
+>   and wage employment by about 2.2%. The new owners were mostly former
+>   wage earners, not informal firms going formal. Prices fell slightly and
+>   incumbents earned less: more competition. *Cheaper rules, more firms,
+>   more exchange.* Why not M-Pesa: it lowered transaction costs, but it is
+>   a technology; the institution would be the rules around it.
 > - **Property rights, Peru (Field 2007).** In the 1990s, Peru gave formal
 >   titles to squatter households in Lima. Without a title, someone had to
 >   stay at home to defend the plot. With a title, adults worked more hours

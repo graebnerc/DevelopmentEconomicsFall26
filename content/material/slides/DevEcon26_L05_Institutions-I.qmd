@@ -699,8 +699,8 @@ sources to be added.
 – Institutions reduce these costs
 
 ::: {.case .fragment}
-Kenya: mobile money cut the cost of sending money, so households could
-share risk over long distances [@jack2014]
+Mexico: one office, one or two days to register a firm instead of weeks;
+5% more registered firms, more wage jobs [@bruhn2011]
 :::
 :::
 

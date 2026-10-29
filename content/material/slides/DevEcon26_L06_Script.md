@@ -26,12 +26,22 @@ the first run of L05)
 >
 > - Start from the one-sentence definition: rules of the game, chosen by
 >   rational actors because they make exchange cheaper.
-> - Each column (box plus *institution / how / effect*) comes on one click.
->   Before reading the bullets, ask the room *what cost does this rule
->   save?* Kenya: the cost of sending money. Peru: the cost of guarding a
+> - Each box comes on one click, its *institution / how / effect* on the
+>   next. Before the bullets come in, ask the room *what cost does this rule
+>   save?* Mexico: the cost of registering a firm. Peru: the cost of guarding a
 >   plot. Roses: the cost of an unenforceable contract. Cameras: the cost of
->   not seeing whether teachers come. Longer versions of the four cases: L05
->   script, "NIE asks one question four times".
+>   not seeing whether teachers come. Longer versions of the four
+>   cases: L05 script, "NIE asks one question four times".
+> - Mexico replaced the M-Pesa example of the first run of L05 (a new
+>   technology rather than a new rule), so the room may not know it yet.
+>   Bruhn (2011): the SARE reform (from 2002) cut registering a low-risk
+>   firm from about 30 days to under two, in one office. In the
+>   municipalities that adopted it, registered businesses rose by about 5%
+>   and wage employment by about 2.2%; the new owners were mostly former
+>   wage earners, not informal firms going formal. Prices fell slightly,
+>   incumbents earned less: more competition. If someone asks about M-Pesa:
+>   it lowered transaction costs, but the institution would be the rules
+>   around it (e.g. Kenya letting a telecom operator run payments).
 > - Then the arrow: if institutions are about saving costs, which colonies
 >   got the cost-saving institutions, and why? That is AJR's question, and
 >   the rest of the session.
@@ -87,14 +97,6 @@ the first run of L05)
 >   draft took roughly 13,000–14,000 men a year, about a third working at a
 >   time. Severe mortality and the flight of whole communities, but no
 >   reliable total death toll.
-
-**Excursus: Slavery** (B6)
-
-> The slavery-index bullet moved here. Today's number is the ILO, Walk Free
-> and IOM *Global Estimates of Modern Slavery* (2022): about 50 million
-> people in modern slavery in 2021, of them about 28 million in forced labour
-> and 22 million in forced marriage. The Global Slavery Index 2023 builds on
-> these estimates.
 
 **Key arguments** (B8)
 
