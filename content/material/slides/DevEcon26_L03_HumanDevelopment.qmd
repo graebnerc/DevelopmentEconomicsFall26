@@ -1,0 +1,961 @@
+---
+title: "Human development and the capabilities approach"
+subtitle: "Development Economics, lecture 3"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-10-02"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+execute:
+  echo: false
+  warning: false
+  message: false
+filters:
+  - produnis/timer
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+## Where we are {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+<!-- =========================================================================
+     DevEcon26 L03 — Human development and the capabilities approach.
+     ~90 minutes, in person. Converted from the Keynote deck
+     DevEcon25_L03_HumanDevelopment.key / DevEcon26_L03_HumanDevelopment.pdf.
+
+     Shape of the session:
+       01  Where we are             ~5 min
+       02  From income to capabilities  ~28 min  <- the conceptual core
+       03  Your turn                ~15 min  <- the capabilities-list exercise
+       04  The Sen-Nussbaum debate  ~15 min
+       05  The HDI                  ~20 min
+       06  What we learned          ~5 min
+
+     Conventions inherited from L02:
+       - titles are assertions, not topics ("X is Y", not "About X")
+       - nuance the lecturer speaks goes in DevEcon26_L03_Script.md, not on
+         the canvas; a .dek only survives where it defines a term or fixes a
+         scale the bullets cannot carry
+       - the exception is reference material wanted *during* delivery, which
+         sits in a ::: {.notes} block and shows up in reveal's speaker view
+         (press S); the script file keeps a pointer wherever that happens
+       - bodies stay at 3-4 bullets; every empirical claim carries a .source
+       - detail lives in the reading, never on a slide
+
+     The exercise in section 03 deliberately runs BEFORE Nussbaum's list is
+     shown. Students write their own list first, and only then meet the
+     canonical one — the surprise of the overlap is the teaching device, and
+     the ExercFollowUp worksheet depends on it. Do not reorder 03 and 04.
+
+     All HDI numbers are computed live from the UNDP HDR 2025 statistical
+     annex that already sits in content/tutorials/MeasuringDevelopment/. The
+     tidy extract is cached in slides/data/hdr25-hdi.csv on first render, so
+     the deck builds afterwards even if that workbook moves. Delete that CSV
+     to re-parse.
+     ========================================================================= -->
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(readxl); library(dplyr); library(tibble)
+  library(readr); library(ggplot2); library(ggrepel); library(knitr)
+})
+
+# Same caching pattern as L02: parse once, then read the committed copy, so
+# the deck is reproducible and renderable in a lecture room with no network
+# and without the (large) source workbook.
+hdr_csv <- "data/hdr25-hdi.csv"
+annex   <- "../../tutorials/MeasuringDevelopment/HDR25_Statistical_Annex_HDI_Table.xlsx"
+
+if (!file.exists(hdr_csv)) {
+  dir.create("data", showWarnings = FALSE)
+  raw <- as.data.frame(
+    read_excel(annex, sheet = 1, col_names = FALSE, .name_repair = "minimal"))
+  num <- function(v) suppressWarnings(as.numeric(v))
+  # Column positions of Table 1 of the annex; the spacer columns carry the
+  # footnote markers. Aggregates ("Very high human development", regions)
+  # have no numeric HDI rank and drop out with the filter.
+  tibble(
+    rank_hdi = num(raw[[1]]),
+    country  = as.character(raw[[2]]),
+    hdi      = num(raw[[3]]),
+    life     = num(raw[[5]]),
+    eys      = num(raw[[7]]),
+    mys      = num(raw[[9]]),
+    gnipc    = num(raw[[11]]),
+    rank_gap = num(raw[[13]])
+  ) |>
+    filter(!is.na(rank_hdi), !is.na(hdi), !is.na(gnipc)) |>
+    write_csv(hdr_csv)
+}
+
+hdr <- read_csv(hdr_csv, show_col_types = FALSE)
+
+euf_blue <- "#00395B"
+euf_teal <- "#1C7F7B"
+euf_red  <- "#DF5541"
+euf_gray <- "#6F6F6F"
+```
+
+## Last week: the theory-ladenness of observation
+
+- Measurement involves **choices** — concept, conception, indicator, aggregation
+
+- The **HDI** as a prominent illustration
+
+- Today: **whose** conception is that — and how does the theory relate to the
+  indicator?
+
+::: {.arrow .fragment}
+The capability approach is the theory behind the HDI — and it illustrates its achievements and drawbacks as an operationalization.
+:::
+
+## Income is a means. Today is about the end
+
+- Why income is the wrong **yardstick** — but far from being unimportant
+
+- **Functionings, capabilities, agency** — three concepts you will reuse a lot
+
+- Whether a **universal list** of capabilities is possible — or dangerous
+
+- What the **HDI** makes of all this, and what it drops on the way
+
+::: {.keybox .fragment}
+Halfway through you write your own list of capabilities — and compare against
+Nussbaum's.
+:::
+
+## From income to capabilities {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## Same income, different lives
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+Person A
+:::
+
+30,000 EUR a year
+
+Healthy, lives in a city with good public transport
+:::
+
+::: {.column width="50%"}
+::: {.colhead}
+Person B
+:::
+
+30,000 EUR a year
+
+Mobility impairment, lives in a rural area with no accessible transport
+:::
+:::
+
+::: {.arrow .fragment}
+Same income, different situation → it matters not what you *have* but what
+you can *do*.
+:::
+
+## The approach was built against the income view
+
+::: {.columns .divided}
+::: {.column width="50%"}
+![](assets/portrait-sen.jpg){.portrait fig-alt="Portrait of Amartya Sen"}
+
+::: {.colhead}
+Amartya Sen (\*1933)
+:::
+
+The central concepts: freedom, functionings, plurality, democracy.
+Nobel Prize 1998.
+:::
+
+::: {.column width="50%"}
+![](assets/portrait-nussbaum.jpg){.portrait fig-alt="Portrait of Martha Nussbaum"}
+
+::: {.colhead}
+Martha Nussbaum (\*1947)
+:::
+
+A fuller account of justice based on dignity, thresholds, and central capabilities. 
+:::
+:::
+
+::: {.arrow .fragment}
+Both writing against the post-war consensus: development **=** growth of income.
+:::
+
+::: {.source}
+Sen [-@sen1990]; Nussbaum [-@nussbaum2013]. Photos: Elke Wetzig (Elya) and
+Robin Holland, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0),
+via Wikimedia Commons; cropped and converted to greyscale.
+:::
+
+## Resources are means, never ends
+
+- **Resources:** income and wealth · food, goods, land · access to public
+  services and networks
+
+- They are an **input** to a life, never the point of one
+
+- What a resource *yields* depends on the person and the place
+
+::: {.arrow .fragment}
+Two people with the same basket can end up with entirely different lives.
+:::
+
+## Conversion factors decide what a resource is worth to you
+
+::: {.grid3}
+::: {.cap .fragment}
+[Personal]{.caphead}
+
+Metabolism, disability, literacy, age
+:::
+
+::: {.cap .fragment}
+[Social]{.caphead}
+
+Public services, discrimination, social norms
+:::
+
+::: {.cap .fragment}
+[Environmental]{.caphead}
+
+Climate, geography, infrastructure
+:::
+:::
+
+::: {.keybox .fragment}
+A bicycle is mobility — unless you cannot ride, may not go out alone, or there
+is no road.
+:::
+
+## Functionings are what you actually are and do
+
+- **Functionings:** the beings and doings a person achieves
+
+- Being well-nourished · being educated · being healthy · taking part in
+  community life · being mobile
+
+- They are **achievements** — ends in themselves, not instruments
+
+::: {.arrow .fragment}
+The list is open. Which functionings count is already a value judgement.
+:::
+
+## Capabilities are the functionings you could have chosen
+
+- **Capability:** the real freedom to achieve a functioning
+
+- **Capability set:** every combination of functionings open to you
+
+::: {.columns .divided .big}
+::: {.column .fragment fragment-index=1 width="50%"}
+::: {.colhead}
+Person A fasts
+:::
+
+Chooses not to eat
+:::
+
+::: {.column .fragment fragment-index=1 width="50%"}
+::: {.colhead}
+Person B starves
+:::
+
+Cannot eat
+:::
+:::
+
+::: {.keybox .fragment}
+Identical functioning, distinct capability sets — freedom to choose is
+valuable in itself.
+:::
+
+::: {.source}
+The same distinction separates frugality by choice from frugality as a social
+condition — Muradian [-@muradian2019]
+:::
+
+## Agency: development cannot be done *to* people
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+Done to people
+:::
+
+- Patients **receive** medicine
+
+- Students **are taught**
+
+- The poor **receive** charity
+:::
+
+::: {.column .fragment width="50%"}
+::: {.colhead}
+Done by people
+:::
+
+- **Agency:** people choose which functionings to pursue
+
+- Participants, not recipients
+
+- Change lasts when people want it
+:::
+:::
+
+::: {.arrow .fragment}
+The outcomes can be identical. The process is not — and the process is part of
+the outcome.
+:::
+
+## The whole framework in one picture
+
+<!-- Hand-written SVG rather than mermaid: mermaid centres its edge labels on
+     the line and offers no offset, so "conversion factors" and "agency" sat
+     across the arrows, and it sized its own canvas far below the body type.
+     Here the labels sit clear above the arrows, the bypass label below, and
+     the type is set at deck sizes. -->
+
+```{=html}
+<svg viewBox="0 0 1400 470" width="100%" style="max-width:1400px;display:block;margin:0.2em auto 0;"
+     xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Resources become a capability set through conversion factors; agency turns the capability set into achieved functionings, which produce well-being; the capability set also contributes to well-being directly.">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00395B"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6F6F6F"/>
+    </marker>
+  </defs>
+  <!-- Seven build steps. reveal's fragment machinery works on SVG elements:
+       .fragment is matched by querySelectorAll, classList works on SVG, and
+       the opacity/visibility the fragment CSS sets are valid SVG properties.
+       Regroup by changing data-fragment-index, nothing else. -->
+  <g font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif" text-anchor="middle">
+
+    <!-- 1 — Resources -->
+    <g class="fragment" data-fragment-index="1">
+      <rect x="2" y="150" width="298" height="130" fill="none" stroke="#00395B" stroke-width="2"/>
+      <text x="150" y="196" fill="#00395B" font-size="24" font-weight="700">Resources</text>
+      <text x="150" y="230" fill="#6F6F6F" font-size="21">income, goods,</text>
+      <text x="150" y="259" fill="#6F6F6F" font-size="21">public services</text>
+    </g>
+
+    <!-- 2 — the first arrow, and the capability set it produces -->
+    <g class="fragment" data-fragment-index="2">
+      <line x1="304" y1="215" x2="359" y2="215" stroke="#00395B" stroke-width="2.5" marker-end="url(#ah)"/>
+      <rect x="367" y="150" width="300" height="130" fill="none" stroke="#00395B" stroke-width="2"/>
+      <text x="517" y="196" fill="#00395B" font-size="24" font-weight="700">Capability set</text>
+      <text x="517" y="230" fill="#6F6F6F" font-size="21">what you <tspan font-style="italic">could</tspan></text>
+      <text x="517" y="259" fill="#6F6F6F" font-size="21">be and do</text>
+    </g>
+
+    <!-- 3 — what the first arrow actually is -->
+    <g class="fragment" data-fragment-index="3">
+      <text x="333" y="88" fill="#00395B" font-size="23" font-weight="700">conversion factors</text>
+      <text x="333" y="118" fill="#6F6F6F" font-size="21">personal · social · environmental</text>
+    </g>
+
+    <!-- 4 — what the second arrow will be, named before it is drawn -->
+    <g class="fragment" data-fragment-index="4">
+      <text x="700" y="110" fill="#00395B" font-size="23" font-weight="700">agency: you choose</text>
+    </g>
+
+    <!-- 5 — the second arrow and what it produces -->
+    <g class="fragment" data-fragment-index="5">
+      <line x1="671" y1="215" x2="725" y2="215" stroke="#00395B" stroke-width="2.5" marker-end="url(#ah)"/>
+      <rect x="733" y="150" width="300" height="130" fill="none" stroke="#00395B" stroke-width="2"/>
+      <text x="883" y="196" fill="#00395B" font-size="24" font-weight="700">Achieved functionings</text>
+      <text x="883" y="230" fill="#6F6F6F" font-size="21">what you <tspan font-style="italic">are</tspan></text>
+      <text x="883" y="259" fill="#6F6F6F" font-size="21">and do</text>
+    </g>
+
+    <!-- 6 — well-being -->
+    <g class="fragment" data-fragment-index="6">
+      <line x1="1037" y1="215" x2="1092" y2="215" stroke="#00395B" stroke-width="2.5" marker-end="url(#ah)"/>
+      <rect x="1100" y="150" width="298" height="130" fill="none" stroke="#00395B" stroke-width="2"/>
+      <text x="1250" y="224" fill="#00395B" font-size="24" font-weight="700">Well-being</text>
+    </g>
+
+    <!-- 7 — the bypass: the freedom counts whether or not you use it -->
+    <g class="fragment" data-fragment-index="7">
+      <path d="M 517 284 C 560 420, 1150 420, 1243 290" fill="none"
+            stroke="#6F6F6F" stroke-width="2" stroke-dasharray="7 7"
+            marker-end="url(#ahg)"/>
+      <text x="882" y="440" fill="#6F6F6F" font-size="21">the freedom itself counts</text>
+    </g>
+  </g>
+</svg>
+```
+
+::: {.arrow .fragment fragment-index=8}
+Income enters on the far left. Everything that makes it matter happens to its
+right.
+:::
+
+## Your turn {.divider background-color="#00395B"}
+
+::: {.secnum}
+03
+:::
+
+## Advise the UN: which capabilities are essential?
+
+::: {.taskbox}
+1. **Alone, 5 min** — list **5–7** capabilities every person should have
+
+2. Mark each one: a **universal right**, or **culturally specific**?
+
+3. **Groups of 3–4, 5 min** — where do you agree? Where not?
+
+4. **Plenary, 5 min** — one capability, one disagreement, your position
+:::
+
+::: {.muted style="text-align: center; font-size: 0.82em; margin-top: 1.1em;"}
+Worksheet: **course website → session 3**. Write your own list before you read
+any further — that is the whole point of doing it now.
+:::
+
+<!-- Five minutes for step 1. starton="interaction" means it waits for a click,
+     so it does not start running while you are still reading the task out. -->
+
+::: {#task-timer .timer seconds="300" starton="interaction"}
+:::
+
+## The Sen–Nussbaum debate {.divider background-color="#00395B"}
+
+::: {.secnum}
+04
+:::
+
+## Nussbaum: without a list, dignity has no teeth
+
+![](assets/portrait-nussbaum.jpg){.portrait .right fig-alt="Portrait of Martha Nussbaum"}
+
+- **Vagueness protects the powerful** — no list, no accountability
+
+- Human **dignity** is universal, so the capabilities it requires must be too
+
+- Without **thresholds**, deprivation goes unnoticed and unmeasured
+
+::: {.arrow .fragment}
+A list is what turns a philosophical commitment into a constitutional claim.
+:::
+
+::: {.source}
+Nussbaum [-@nussbaum2013]. Photo: Robin Holland,
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0); cropped, greyscale.
+:::
+
+## Nussbaum's ten central capabilities
+
+::: {.columns .divided}
+::: {.column width="50%"}
+1. **Life** — a normal lifespan
+2. **Bodily health** — nourishment, shelter
+3. **Bodily integrity** — movement, security,
+   reproductive choice
+4. **Senses, imagination, thought** —
+   education, expression
+5. **Emotions** — to love, to grieve
+:::
+
+::: {.column width="50%"}
+6. **Practical reason** — to form a conception
+   of the good life
+7. **Affiliation** — to live with others, with
+   social respect
+8. **Other species** — concern for nature
+9. **Play** — recreation, enjoyment
+10. **Control over one's environment** —
+    political and material
+:::
+:::
+
+::: {.keybox .fragment}
+Each is a **threshold**, not a quantity to be maximised — and none may be
+traded against another.
+:::
+
+## Sen: a fixed list is exactly the danger
+
+![](assets/portrait-sen.jpg){.portrait .right fig-alt="Portrait of Amartya Sen"}
+
+- Societies face **different problems** and hold different values
+
+- A list written elsewhere is **paternalism** — historically, cultural
+  imperialism
+
+- Reasonable people disagree; the selection belongs to **public reasoning**
+
+::: {.arrow .fragment}
+Sen offers a method where Nussbaum offers a list — which is also the objection
+to it.
+:::
+
+::: {.source}
+Photo: Elke Wetzig (Elya),
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0); cropped, greyscale.
+:::
+
+## Sen still names five instrumental freedoms
+
+::: {.dek}
+Not a definition of the good life — the freedoms that make the others attainable.
+:::
+
+::: {.bigtable}
+| Freedom | Content |
+|---|---|
+| Political freedoms | Civil rights, free speech, elections |
+| Economic facilities | Market access, employment, credit |
+| Social opportunities | Education, healthcare, social services |
+| Transparency guarantees | Information, accountability |
+| Protective security | Safety nets, disaster relief |
+:::
+
+::: {.arrow .fragment}
+They are **mutually reinforcing**: each one makes the others easier to secure.
+:::
+
+::: {.source}
+Sen [-@sen2000], chapter 2
+:::
+
+## The debate decides what agencies actually do
+
+- Can you write policy, or fund a programme, **without** a target list?
+
+- Can you defend human rights **without** imposing values?
+
+- Who is accountable when the list is only a **method**?
+
+::: {.arrow .fragment}
+The HDI is what this compromise looks like once it has to be published every
+year.
+:::
+
+## Capabilities in practice: the HDI {.divider background-color="#00395B"}
+
+::: {.secnum}
+05
+:::
+
+## The HDI was built to beat GDP in the newspaper
+
+- Created by **Mahbub ul Haq** with Sen; first Human Development Report 1990
+
+- The goal was **political**: an alternative to GDP simple enough to be quoted
+
+- Sen's own objection: any single number is **crude**. He helped build it anyway
+
+- The task: one number out of an irreducibly plural theory
+
+::: {.arrow .fragment}
+Three dimensions — chosen where data exist for nearly every country.
+:::
+
+## Three dimensions, four indicators, one number
+
+::: {.bigtable}
+| Dimension | Indicator | Goalposts |
+|---|---|---|
+| A long and healthy life | Life expectancy at birth | 20 – 85 years |
+| Knowledge | Expected years of schooling | 0 – 18 years |
+| | Mean years of schooling | 0 – 15 years |
+| A decent standard of living | GNI per capita (PPP \$) | 100 – 75,000 |
+:::
+
+- Income enters as a **logarithm** — diminishing returns, by construction
+
+::: {.arrow .fragment}
+The goalposts are conventions. Change them and every country's score moves.
+:::
+
+## The geometric mean says capabilities cannot substitute
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+Country A
+:::
+
+Health 0.70 · Education 0.70 · Income 0.70
+
+Arithmetic: $\frac{0.70+0.70+0.70}{3} = 0.700$
+
+Geometric: $\sqrt[3]{0.70 \cdot 0.70 \cdot 0.70} = \mathbf{0.700}$
+:::
+
+::: {.column width="50%"}
+::: {.colhead}
+Country B
+:::
+
+Health 0.95 · Education 0.95 · Income 0.20
+
+Arithmetic: $\frac{0.95+0.95+0.20}{3} = 0.700$
+
+Geometric: $\sqrt[3]{0.95 \cdot 0.95 \cdot 0.20} = \mathbf{0.565}$
+:::
+:::
+
+::: {.arrow .fragment}
+Same arithmetic mean, **0.135** apart on the geometric one — income cannot
+buy off dying young.
+:::
+
+## The computation in practice
+
+::: {.dek}
+Benin — a country of about 14 million on the West African coast, HDI rank
+`r filter(hdr, country == "Benin")$rank_hdi` of `r nrow(hdr)` — for 2023.
+:::
+
+::: {.bigtable}
+```{r}
+#| label: benin-table
+b <- filter(hdr, country == "Benin")
+
+i_health <- (b$life - 20) / (85 - 20)
+i_eys    <- b$eys / 18
+i_mys    <- b$mys / 15
+i_edu    <- (i_eys + i_mys) / 2
+i_inc    <- (log(b$gnipc) - log(100)) / (log(75000) - log(100))
+i_hdi    <- (i_health * i_edu * i_inc)^(1 / 3)
+
+tibble(
+  Dimension = c("Health", "Education", "Education", "Standard of living"),
+  Indicator = c("Life expectancy at birth (years)",
+                "Expected years of schooling",
+                "Mean years of schooling",
+                "GNI per capita (2021 PPP $)"),
+  Value = c(sprintf("%.1f", b$life), sprintf("%.1f", b$eys),
+            sprintf("%.1f", b$mys), format(round(b$gnipc), big.mark = ",")),
+  Index = c(sprintf("%.3f", i_health), sprintf("%.3f", i_eys),
+            sprintf("%.3f", i_mys), sprintf("%.3f", i_inc))
+) |>
+  kable(align = "llrr")
+```
+:::
+
+- Each indicator is first rescaled to $[0,1]$ against the goalposts on the
+  previous slide
+
+- The two schooling indices are then **averaged**:
+  $(`r sprintf("%.3f", i_eys)` + `r sprintf("%.3f", i_mys)`)/2 = `r sprintf("%.3f", i_edu)`$
+
+::: {.fragment}
+$$\text{HDI} = \sqrt[3]{`r sprintf("%.3f", i_health)` \cdot `r sprintf("%.3f", i_edu)` \cdot `r sprintf("%.3f", i_inc)`} = `r sprintf("%.3f", i_hdi)`$$
+:::
+
+::: {.source}
+Own calculation from UNDP, Human Development Report 2025, statistical annex,
+table 1 [-@undp2025].
+:::
+
+## Income predicts human development — with diminishing returns
+
+```{r}
+#| label: hdi-income
+#| fig-width: 13
+#| fig-height: 4.3
+#| fig-align: center
+named <- c("Cuba", "Sri Lanka", "Costa Rica", "Viet Nam", "Georgia",
+           "Qatar", "Equatorial Guinea", "Guyana", "Ireland", "Germany")
+
+ggplot(hdr, aes(gnipc, hdi)) +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE,
+              colour = euf_red, linewidth = 1.1) +
+  geom_point(colour = euf_blue, alpha = 0.45, size = 2.4) +
+  geom_point(data = \(d) filter(d, country %in% named),
+             colour = euf_teal, size = 3.4) +
+  geom_text_repel(data = \(d) filter(d, country %in% named),
+                  aes(label = country), colour = euf_blue, size = 5,
+                  box.padding = 0.35, min.segment.length = 0,
+                  segment.colour = euf_gray, seed = 3) +
+  scale_x_log10(breaks = c(1000, 3000, 10000, 30000, 100000),
+                labels = c("1k", "3k", "10k", "30k", "100k")) +
+  labs(x = "GNI per capita (2021 PPP $, log scale)",
+       y = "Human Development Index", 
+       caption = "UNDP, Human Development Report 2025, statistical annex, 193 countries, 2023") +
+  theme_minimal(base_size = 19) +
+  theme(panel.grid.minor = element_blank())
+```
+
+- GDP = (important) means, not measure of capabilities
+- Same GDP can hide capability losses: distribution, public provision, conversion
+- Growth-oriented policies can shrink capabilities 
+  - Less leave, rest, care, time autonomy,... (e.g. holidays, children’s sick days)
+
+## The same countries, ranked twice, do not agree
+
+```{r}
+#| label: rank-gap
+#| fig-width: 13
+#| fig-height: 5.2
+#| fig-align: center
+gap <- bind_rows(slice_max(hdr, rank_gap, n = 7),
+                 slice_min(hdr, rank_gap, n = 7)) |>
+  mutate(country = reorder(country, rank_gap),
+         side = if_else(rank_gap > 0,
+                        "Better on HDI than on income",
+                        "Better on income than on HDI"))
+
+ggplot(gap, aes(rank_gap, country, fill = side)) +
+  geom_col(width = 0.68) +
+  geom_vline(xintercept = 0, colour = euf_gray, linewidth = 0.5) +
+  scale_fill_manual(values = c("Better on HDI than on income" = euf_teal,
+                               "Better on income than on HDI" = euf_red)) +
+  labs(x = "GNI per capita rank minus HDI rank", y = NULL, fill = NULL) +
+  theme_minimal(base_size = 19) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(),
+        legend.position = "top")
+```
+
+::: {.source}
+UNDP, Human Development Report 2025, statistical annex, table 1 [-@undp2025].
+:::
+
+## What that gap is actually telling you
+
+- **Cuba** ranks `r filter(hdr, country == "Cuba")$rank_gap` places higher on
+  HDI than on income
+- **Qatar** `r abs(filter(hdr, country == "Qatar")$rank_gap)` places lower
+
+- Same countries, same year — **two orderings**
+
+- Theory-ladenness with a number attached
+
+::: {.arrow .fragment}
+The gap is not measurement error: capability conception ≠ income conception.
+:::
+
+## The standard criticisms stick
+
+- **Equal weights** on the three dimensions are a value judgement dressed as
+  arithmetic
+
+- **Ravallion** [-@ravallion2012]: the implied **trade-offs** are indefensible —
+  the HDI prices a year of life far lower in poor countries
+
+- The **goalposts** are conventions, and the country set changes when they move
+
+::: {.arrow .fragment}
+Conventions presented as measurement. Pragmatism is fine; leaving it implicit
+is not.
+:::
+
+## The UNDP's own answer is a dashboard
+
+::: {.grid2}
+::: {.cap .fragment}
+[IHDI]{.caphead}
+
+Discounts each dimension by its inequality
+:::
+
+::: {.cap .fragment}
+[GDI · GII]{.caphead}
+
+Female vs. male HDI; reproductive health, empowerment, labour
+:::
+
+::: {.cap .fragment}
+[MPI]{.caphead}
+
+Overlapping deprivations, measured on households
+:::
+
+::: {.cap .fragment}
+[PHDI]{.caphead}
+
+HDI discounted by CO₂ and material footprint per capita
+:::
+:::
+
+::: {.arrow .fragment}
+Every addition is an admission about the original.
+:::
+
+::: {.arrow .fragment}
+Example for where good theory facilitated new and better measurement
+:::
+
+::: {.notes}
+Expand every abbreviation out loud. The boxes carry the acronym only, and this
+is the slide where the room quietly loses the thread.
+
+::: {.nonincremental}
+- **IHDI** — Inequality-adjusted HDI (2010). Each of the three dimension
+  indices is discounted by how unequally that dimension is distributed
+  *within* the country. With no inequality IHDI = HDI, so the gap between the
+  two is the price of the inequality.
+- **GDI** — Gender Development Index. The female HDI divided by the male HDI:
+  the same three dimensions, computed twice. 1.000 is parity.
+- **GII** — Gender Inequality Index. Neither a ratio nor on the HDI scale: a
+  composite of maternal mortality and adolescent births (reproductive health),
+  parliamentary seats and secondary education (empowerment), and labour-force
+  participation. 0 is no inequality, 1 is maximal.
+- **MPI** — Multidimensional Poverty Index, built with OPHI in Oxford. Ten
+  indicators across health, education and living standards, counted **per
+  household** in survey microdata. You count as poor if deprived in at least a
+  third of them, weighted.
+- **PHDI** — Planetary pressures-adjusted HDI (2020). The HDI discounted by
+  CO₂ emissions and material footprint per capita.
+:::
+
+What distinguishes them — the part worth drilling, and the part the exam
+catches people on:
+
+::: {.nonincremental}
+- **Direction and scale.** IHDI and PHDI sit on the HDI scale and collapse
+  back onto the HDI once the problem disappears; GDI is a ratio around 1. For
+  all three, higher is better. GII and MPI are their own scales on which
+  **higher is worse**. So most of these numbers cannot be compared with each
+  other at all — only with the HDI they were derived from.
+- **GDI against GII is the trap.** Same subject, incompatible construction.
+  GDI asks: one index, how do the two groups score on it? GII asks: how much
+  is lost to gender inequality — and builds that from indicators with no male
+  counterpart, since nobody has a male maternal mortality ratio. A country can
+  therefore look respectable on one and poor on the other, and that is not an
+  error in the data.
+- **MPI is the only one built from household microdata.** The other four are
+  assembled from country aggregates, so the MPI alone can see two deprivations
+  landing on the *same person*. That is what "overlapping" means, and it is
+  the thing an average can never recover.
+- **PHDI is the odd one out.** The other four ask who got the development.
+  PHDI asks what producing it cost — which is why it, and not the others,
+  comes back in session 10.
+:::
+:::
+
+## Gender is where the capability approach bites hardest
+
+::: {.columns .divided}
+::: {.column width="50%"}
+::: {.colhead}
+What the approach sees
+:::
+
+- **Adaptive preferences** — internalised subordination is not a preference
+
+- **Intrahousehold inequality** — household income hides who eats
+
+- **Reproductive autonomy** — control over one's body as a capability
+
+- **Care work** — unpaid work costs capabilities elsewhere
+:::
+
+::: {.column .fragment width="50%"}
+::: {.colhead}
+What the GII measures
+:::
+
+- **Reproductive health** — maternal mortality, adolescent births
+
+- **Empowerment** — parliamentary seats, secondary education
+
+- **Economic status** — labour force participation
+:::
+:::
+
+::: {.arrow .fragment}
+Three of the four concerns on the left have no column on the right.
+:::
+
+## What we learned {.divider background-color="#00395B"}
+
+::: {.secnum}
+06
+:::
+
+## Where capability thinking already sits
+
+- The **SDGs** — multidimensional by construction
+
+- **Social protection** and **impact evaluation** — participatory designs ask
+  what people value
+
+- **Constitutional rights** — South Africa and India use capability language
+
+- Far more influential **internationally** than in German domestic policy
+
+::: {.arrow .fragment}
+You will meet the vocabulary again in many development documents you read.
+:::
+
+## What to take away
+
+- **Resources are means** — conversion factors decide what they are worth
+
+- **Capability, not functioning** — the freedom, not only the outcome
+
+- **Agency** — development that is done to people is not development
+
+- **The HDI is a compromise** — useful, incomplete, and honest about neither
+  unless you make it so
+
+## Before next week
+
+- **Do the exercises** for this session — course website → session 3
+
+- **Read** the *Overview* of the World Bank's World Development Report
+  [-@worldbank2024] — the mandatory reading for session 4
+
+::: {.keybox .fragment}
+Next: growth models. Income is not the end of development — but it is
+still important and at the centre of many theories.
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::
+
+<!-- End of deck. 36 slides for ~90 minutes, of which ~15 minutes are the
+     exercise.
+
+     If time runs short, cut "Where capability thinking already sits" — it is
+     a list of examples and carries no argument the summary needs. ("Two
+     freedoms, and development needs both" was the other candidate and has
+     already been cut; the agency slide now carries that argument alone.)
+
+     Do NOT cut: the fasting/starving comparison (the whole capability idea
+     turns on it), the rank-gap figure (it is the bridge from L02's
+     theory-ladenness and it seeds the optional coursework), or the Benin
+     worked example (students ask every year how the number is actually made).
+
+     The spoken layer lives in DevEcon26_L03_Script.md next to this file. -->
