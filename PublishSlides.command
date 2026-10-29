@@ -134,9 +134,9 @@ write_block() {
 
 [Open the slides in a separate tab](slides/$what){.btn .btn-primary target="_blank"}
 
-::: {.callout-tip}
+::: {.callout-tip collapse="true"}
 ## Would you rather have a PDF?
-Open the slides, click the ☰ button in the lower right corner, and choose
+Open the slides, click the ☰ button in the **top right** corner, and choose
 **Tools → PDF Export Mode**. Then print the page (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>P</kbd>)
 and save it as a PDF.
 :::

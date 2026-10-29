@@ -1,4 +1,4 @@
 - source: project
   netlify:
-    - id: '17910eef-7175-4269-957f-e8ffe0dc5537'
-      url: 'https://developmenteconomics-fall26.netlify.app/'
+    - id: 17910eef-7175-4269-957f-e8ffe0dc5537
+      url: https://developmenteconomics-fall26.netlify.app
