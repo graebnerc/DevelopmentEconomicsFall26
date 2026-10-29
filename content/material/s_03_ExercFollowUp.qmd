@@ -12,7 +12,7 @@ header-includes:
 
 # Post-Lecture Reflection
 
-Now that you've learned about **Amartya Sen's** and **Martha Nussbaum's** approaches to capabilities, reflect on the exercise we did at the beginning of class.
+Now that you've learned about **Amartya Sen's** and **Martha Nussbaum's** approaches to capabilities, reflect on the exercise from earlier in the session.
 
 ---
 
@@ -99,21 +99,9 @@ Which philosopher's approach resonates more with you?
 
 # Question 4: Critical Reflection
 
-**What are potential problems or limitations with the approach you chose?**
+**What are the problems or limitations of the position you chose — and did the discussion in class move you towards the other one?**
 
 \ \ 
-
-\ \ 
-
-\ \ 
-
-\ \ 
-
----
-
-# Question 5: The Exercise Experience
-
-**Did your thinking about universal versus context-specific approaches change during the class discussion? If so, how?**
 
 \ \ 
 
@@ -125,10 +113,4 @@ Which philosopher's approach resonates more with you?
 
 ---
 
-# Additional resources and readings
-
-*See the course website*
-
----
-
-**Optional:** Submit your reflections to the Moodle forum or keep them for your own study notes.
+You *can* post your reflections in the Moodle forum if you would like feedback or a discussion, but this is not required.

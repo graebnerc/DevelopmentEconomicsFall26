@@ -1,5 +1,5 @@
 ---
-title: "Interactive Exercise: Building Your Capabilities List"
+title: "Advise the UN: your own list of capabilities"
 subtitle: "Session 3: Human Development and the Capabilities Approach"
 format:
   html: default
@@ -22,15 +22,9 @@ Your challenge: **Create a list of 5-7 capabilities or freedoms that you believe
 
 ## Instructions
 
-Think carefully about what makes a life truly human and dignified. What should every person be able to do or be?
-
-As you create your list, consider:
-
-- What does every person need to be able to do or be?
-- Which capabilities are most fundamental to you?
-- Are some capabilities more important than others?
-
-For each capability you list, also indicate: Do you think this should be guaranteed everywhere as a universal right, or should different societies/cultures decide differently about this?
+What should every person be able to do or be? For each capability you list,
+also decide: should this be guaranteed everywhere as a universal right, or
+should different societies decide it for themselves?
 
 ### Your Capabilities List
 
@@ -116,7 +110,7 @@ Be prepared to share with the class:
 
 ---
 
-# Background: What are Capabilities?
+# Reminder: functionings and capabilities
 
 **Capabilities** are the real freedoms or opportunities people have to achieve the lives they value.
 
@@ -130,14 +124,6 @@ Be prepared to share with the class:
 - Person A chooses to fast for religious reasons (has the capability to eat)
 - Person B cannot afford food (lacks the capability to eat)
 
-Development, according to the capabilities approach, is about expanding people's real freedoms to achieve the functionings they value.
-
 ---
 
-# Additional resources and readings
-
-*See the course website*
-
----
-
-**Note:** This exercise is designed to help you engage with the central debate in capabilities theory before we introduce the formal frameworks. There are no "right" or "wrong" answers - the goal is to think critically about what constitutes human development.
+**Note:** There are no right or wrong answers here. The point is that you commit to a position of your own, so that you enter the debate between Sen and Nussbaum about which capabilities — if any — are central already holding one.
