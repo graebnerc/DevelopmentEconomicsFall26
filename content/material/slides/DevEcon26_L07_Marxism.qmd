@@ -1,0 +1,602 @@
+---
+title: "Marxism and development"
+subtitle: "A critical view on development and power — Development Economics, Lecture 7"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-11-06"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+filters:
+  - produnis/timer
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+## The Development Puzzle - Revisited
+
+<!-- =========================================================================
+     DevEcon26 L07 — Marxism and development.
+     Converted from the Keynote deck DevEcon26_L07_Marxism.key /
+     DevEcon26_L07_Marxism.pdf, October 2026, then revised along
+     L07-slide-review.md (second pass). Talking points that belong in your
+     voice rather than on the canvas are in DevEcon26_L07_Script.md.
+
+     Builds follow document order. Raw HTML only where markdown cannot
+     place things (the stage diagram on the two "modes of production" slides). Two SCSS helpers keep
+     the rest in markdown: .rowbuild (a table row appears with its first
+     cell) and .cue1/.oncue1 (an element appears with a list item).
+     Explicit fragment indices only in the stage diagram: reveal sorts un-indexed
+     fragments after indexed ones, so never mix the two on one slide.
+     ========================================================================= -->
+
+<!-- Build: the pictures on entry (last weeks' puzzle), then the NIE
+     question, the three Marxist questions one by one, and the two boxes. -->
+
+::: {.columns}
+::: {.column width="47%"}
+::: {style="display: flex; gap: 10px; align-items: flex-start; margin-top: 0.2em;"}
+![](assets/puzzle-korea-map.jpg){style="height: 250px; margin: 0;" fig-alt="Map of the Korean peninsula, North Korea highlighted"}
+
+::: {style="display: flex; flex-direction: column; gap: 8px;"}
+![](assets/puzzle-north-korea.jpg){style="height: 121px; width: 182px; object-fit: cover; margin: 0;" fig-alt="Rural scene in North Korea"}
+
+![](assets/puzzle-seoul.jpg){style="height: 121px; width: 182px; object-fit: cover; margin: 0;" fig-alt="Seoul skyline at dusk"}
+:::
+:::
+
+![](assets/puzzle-mumbai.jpg){style="width: 575px; height: 250px; object-fit: cover; margin: 12px 0 0 0;" fig-alt="High-rise skyline behind an informal settlement, Mumbai"}
+:::
+
+::: {.column width="53%"}
+::: {style="text-align: center; font-size: 0.92em; padding-left: 1em;"}
+::: {.fragment}
+**(New) Institutional Economics:**<br>Some countries have good (inclusive)
+institutions, others have bad (extractive) institutions. How can we change
+this?
+:::
+
+<!-- "Marxism:" comes with the first question (.oncue1 / .cue1). -->
+
+::: {.oncue1 style="margin-top: 0.9em;"}
+**Marxism:**
+:::
+
+::: {.qlist}
+- **Who benefits** from particular institutional arrangements?[]{.cue1}
+- How are **development and underdevelopment** connected?
+- What **power structures** perpetuate inequality?
+:::
+
+::: {.grid2 style="gap: 0 1em; margin-top: 0.5em;"}
+::: {.cap .fill .c-green .fragment style="padding: 0.4em 0.6em;"}
+[Agreement]{.caphead}
+
+Institutions matter
+:::
+
+::: {.cap .fill .c-red .fragment style="padding: 0.4em 0.6em;"}
+[Key tension]{.caphead}
+
+Development is relational
+:::
+:::
+:::
+:::
+:::
+
+::: {.source}
+Images: sources to be added.
+:::
+
+## Learning objectives
+
+- Understand **core Marxist concepts**:
+  - Modes of production, primitive accumulation, class relations,…
+
+- Understand the difference between the **two levels of ‘development’**:
+  - Pre-Capitalism → Capitalism → Post-Capitalism
+  - Development ‘within’ capitalism: contradictions, counteracting
+    tendencies, and the turn to imperialism
+
+## Outline
+
+- Part I (today): Marxism 101 - fundamentals of Marxist economics
+  - Historical materialism and the mode of production
+  - Crisis tendencies, and how capital tries to escape them
+  - Counteracting tendencies
+  - Outlook: Lenin on how capitalism goes global
+
+- Part II (next week): The global political economy of development
+
+## Marxism 101 {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+## The mode of production {auto-animate="true" data-auto-animate-id="mop"}
+
+<!-- Build: the three bullets, then the two component boxes one by one.
+     auto-animate: the boxes move to the top of the next slide. No data-ids:
+     reveal already pairs the two box paragraphs by their identical text,
+     and data-ids on the boxes as well would move them twice. -->
+
+- The system that defines how society (re-)produces material existence
+  - **Historical Materialism**: Shapes also its social, political, and
+    intellectual life
+- Always contains two components:
+
+::: {.flow .spread style="margin: 1.2em 0 0 0;"}
+[Forces of production[(Technology, tools, labor,…)]{.fsub}]{.fbox .solid .lg .fragment}
+[Relations of production[(Classes, ownership,…)]{.fsub}]{.fbox .solid .lg .fragment}
+:::
+
+## The mode of production {auto-animate="true" data-auto-animate-id="mop"}
+
+<!-- On entry the two boxes arrive from the previous slide. The table
+     builds row by row: row label with the feudal cell, then the capitalist
+     cell (.rowbuild in the SCSS). The "Relations of production" group row
+     has no cells of its own and arrives with "Who owns?". -->
+
+::: {.flow .spread style="margin: -0.2em 0 0.6em 0;"}
+[Forces of production[(Technology, tools, labor,…)]{.fsub}]{.fbox .solid .lg}
+[Relations of production[(Classes, ownership,…)]{.fsub}]{.fbox .solid .lg}
+:::
+
+::: {.bigtable .rowbuild .headlate style="width: 92%; margin: 0 auto; font-size: 0.9em;"}
+|                              |                      Feudalism                       |                      Capitalism                       |
+|:-------------|:------------------:|:------------------:|
+| **Forces of production**     | [Simple technology, little machinery or div. of labor]{.fragment} | [Advanced technology, complex div. of labor, innovation]{.fragment} |
+| **Relations of production:** |                                                      |                                                       |
+| &emsp;Who owns?              | [Lords own land]{.fragment}                          | [Capitalists own means of production]{.fragment}      |
+| &emsp;Who works?             | [Peasants farm the land]{.fragment}                  | [Workers work at factories]{.fragment}                |
+| &emsp;Who gets surplus?      | [Lords extract surplus through rent, force, taxes]{.fragment} | [Capitalists appropriate surplus value as profit]{.fragment} |
+:::
+
+## Changes in the mode of production {auto-animate="true" data-auto-animate-id="stages"}
+
+<!-- Build: the mainstream chain link by link (saving → investment →
+     accumulation), then the grey cross strikes it out (it draws itself)
+     and names the story: Marx's "previous accumulation" (script, B5).
+     Then the Marxist sequence of modes: on each click the label appears at
+     once, the arrow draws itself just after (.delayed), and the next stage
+     follows the arrow (.later). The stage boxes, arrows and labels carry
+     data-ids: auto-animate lifts them to the top of the next slide. -->
+
+```{=html}
+<div class="stages" style="height: 560px;">
+  <svg viewBox="0 0 1400 560" width="1400" height="560" style="position: absolute; left: 0; top: 0; pointer-events: none;" aria-hidden="true">
+    <g class="fragment draw" data-fragment-index="4" fill="none" stroke="#9E9E9E" stroke-width="44" opacity="0.75">
+      <path pathLength="1" d="M190 15 L1210 155"/>
+      <path pathLength="1" d="M190 155 L1210 15"/>
+    </g>
+  </svg>
+  <div class="sbox fragment" data-fragment-index="1" style="left: 90px; top: 30px; width: 330px; height: 110px;">Gradual saving</div>
+  <div class="fragment" data-fragment-index="2">
+    <div class="sfat" style="left: 438px; top: 66px;">➡</div>
+    <div class="sbox" style="left: 535px; top: 30px; width: 330px; height: 110px;">Investment</div>
+  </div>
+  <div class="fragment" data-fragment-index="3">
+    <div class="sfat" style="left: 883px; top: 66px;">➡</div>
+    <div class="sbox" style="left: 980px; top: 30px; width: 330px; height: 110px;">Capital accumulation</div>
+  </div>
+  <div class="fragment later" data-fragment-index="4" style="position: absolute; left: 90px; top: 185px; width: 1220px; text-align: center; color: #6F6F6F; font-size: 0.8em;">The myth of ‘previous accumulation’ (Marx, <em>Capital</em> I, ch. 26)</div>
+
+  <div class="sbox stage fragment" data-fragment-index="5" data-id="st-pre" style="left: 0; top: 370px;">Pre-Capitalism<em>Feudalism, Slavery</em></div>
+  <div class="fragment draw delayed" data-fragment-index="6" data-id="st-a1" style="position: absolute; left: 345px; top: 440px; width: 180px; height: 20px;">
+    <svg viewBox="0 0 180 20" width="180" height="20" aria-hidden="true"><path pathLength="1" d="M0 10 H170" stroke="#000" stroke-width="2" fill="none"/><path class="head" d="M168 4 L180 10 L168 16 Z" fill="#000"/></svg>
+  </div>
+  <div class="slabel fragment" data-fragment-index="6" data-id="st-l1" style="left: 335px; top: 372px;">Primitive<br>Accumulation</div>
+  <div class="sbox stage fragment later" data-fragment-index="6" data-id="st-cap" style="left: 535px; top: 370px;">Capitalism<em>Wage labor</em></div>
+  <div class="fragment draw delayed" data-fragment-index="7" data-id="st-a2" style="position: absolute; left: 880px; top: 440px; width: 180px; height: 20px;">
+    <svg viewBox="0 0 180 20" width="180" height="20" aria-hidden="true"><path pathLength="1" d="M0 10 H170" stroke="#000" stroke-width="2" fill="none"/><path class="head" d="M168 4 L180 10 L168 16 Z" fill="#000"/></svg>
+  </div>
+  <div class="slabel fragment" data-fragment-index="7" data-id="st-l2" style="left: 870px; top: 372px;">Internal<br>Contradictions</div>
+  <div class="sbox stage fragment later" data-fragment-index="7" data-id="st-post" style="left: 1070px; top: 370px;">Post-Capitalism<em>Socialism (?)</em></div>
+</div>
+```
+
+## Two kinds of ‘development’ {.dense auto-animate="true" data-auto-animate-id="stages"}
+
+<!-- On entry the sequence of modes arrives from the previous slide. Build:
+     the bullets; with the primitive-accumulation bullet the arrow label
+     turns blue (.cue1 / .oncue1); then the box. -->
+
+```{=html}
+<div class="stages" style="height: 160px;">
+  <div class="sbox stage" data-id="st-pre" style="left: 0; top: 0;">Pre-Capitalism<em>Feudalism, Slavery</em></div>
+  <div data-id="st-a1" style="position: absolute; left: 345px; top: 70px; width: 180px; height: 20px;">
+    <svg viewBox="0 0 180 20" width="180" height="20" aria-hidden="true"><path d="M0 10 H170" stroke="#000" stroke-width="2" fill="none"/><path d="M168 4 L180 10 L168 16 Z" fill="#000"/></svg>
+  </div>
+  <div class="slabel" data-id="st-l1" style="left: 335px; top: 2px;">Primitive<br>Accumulation<span class="slabel-on oncue1">Primitive<br>Accumulation</span></div>
+  <div class="sbox stage" data-id="st-cap" style="left: 535px; top: 0;">Capitalism<em>Wage labor</em></div>
+  <div data-id="st-a2" style="position: absolute; left: 880px; top: 70px; width: 180px; height: 20px;">
+    <svg viewBox="0 0 180 20" width="180" height="20" aria-hidden="true"><path d="M0 10 H170" stroke="#000" stroke-width="2" fill="none"/><path d="M168 4 L180 10 L168 16 Z" fill="#000"/></svg>
+  </div>
+  <div class="slabel" data-id="st-l2" style="left: 870px; top: 2px;">Internal<br>Contradictions</div>
+  <div class="sbox stage" data-id="st-post" style="left: 1070px; top: 0;">Post-Capitalism<em>Socialism (?)</em></div>
+</div>
+```
+
+- This stage-development is **not universal** (Africa, Asia,…)
+- Primitive accumulation as **prerequisite** for capitalist mode of
+  production:\*[]{.cue1}
+  - **Separation** of producers from means of production
+  - **Violent expropriation** (enclosures, colonialism, …)
+
+::: {.keybox .fragment style="width: 62%; margin-top: 0.4em; padding: 0.4em 1em; font-size: 1.05em;"}
+How does ‘development’ between stages work?<br>≠<br>How does
+‘development’ work in a capitalist world?
+:::
+
+::: {.source style="text-align: right;"}
+\* Newer reinterpretations see this as an ongoing process, also in Europe.
+See Harvey [-@harvey2003].
+:::
+
+## Production and control of surplus
+
+<!-- The circuit builds link by link inside its bullet (DOM order). -->
+
+- Workers separated from means of production → sell their labor
+  - **Double freedom** → wage relation appears voluntary
+
+- The circuit of capital: $M$ [$\rightarrow C$]{.fragment}
+  [$\rightarrow M'$]{.fragment}
+  - $M, M'$: money capital, with $M' > M$
+  - $C$: Commodities
+
+- Key features:
+  - “Coercive laws of competition” (Marx [-@marx1976, p. 433]):
+    Capitalists forced to reinvest surplus $M' - M$
+  - Requirement of continuous accumulation is **structural, not
+    individual**
+  - This creates instability through **internal contradictions**
+
+## Crisis tendencies, and how capital tries to escape them
+
+<!-- Restructured after an external review (23 Oct 2026): the old list of
+     "four contradictions" mixed crisis phenomena, mechanisms, financial
+     categories and responses. Left: tendencies that build up inside
+     accumulation. Right: escape routes, which lead into the counteracting
+     tendencies and Lenin. "Escape routes" arrives with its first item
+     (.cue1 / .oncue1). Background and the debates: script. -->
+
+::: {.columns}
+::: {.column width="56%"}
+::: {.subhead}
+Crisis tendencies
+:::
+
+- **Overproduction and realization**
+  - Output expands, but profitable sale and investment are not guaranteed
+- **Credit and fictitious capital**
+  - Tradable claims on future income, priced apart from productive capital
+- **Falling rate of profit**
+  - Labor-saving accumulation pushes $r$ down
+:::
+
+::: {.column width="44%"}
+::: {.subhead .oncue1}
+Escape routes
+:::
+
+- **Expansion**[]{.cue1}
+  - Dispossession, capital export
+- **Spatial fix**
+  - Surplus capital into new places and infrastructure
+:::
+:::
+
+::: {.source}
+Overproduction, credit, fictitious capital, the falling rate: Marx
+[-@marx1981, chs. 13–15, 27, 29]. Expansion: Marx [-@marx1976, ch. 26];
+Luxemburg [-@luxemburg1913]; Lenin [-@lenin1916]. Spatial fix: Harvey
+[-@harvey2001]. Today’s financialization debate: Lapavitsas
+[-@lapavitsas2013].
+:::
+
+## Competition pushes the profit rate down {.dense}
+
+<!-- Build: the first bullet with the formula and its legend, the causal
+     chain link by link, then the remaining bullets (DOM order). -->
+
+::: {.subhead}
+The falling rate of profit
+:::
+
+- A **tendency** of the profit rate $r$ to fall:
+
+::: {.columns .fragment style="align-items: center; margin: -0.6em 0 0.2em 0;"}
+::: {.column width="52%"}
+::: {style="text-align: center; font-size: 1.15em;"}
+$r = \dfrac{s}{c+v}$ &nbsp; or &nbsp; $r = \dfrac{s/v}{c/v + 1}$
+:::
+:::
+
+::: {.column width="48%"}
+::: {style="color: #6F6F6F; font-size: 0.72em; line-height: 1.45;"}
+$s$: surplus value (profit)<br>
+$c$: constant capital (means of production)<br>
+$v$: variable capital (wages)<br>
+$s/v$: rate of exploitation (surplus per wage)<br>
+$c/v$: capital-intensity (organic composition)
+:::
+:::
+:::
+
+::: {.flow}
+[Competition]{.fbox .fragment} [[➡]{.farr} [Mechanization, Automation]{.fbox}]{.fragment style="display: inline-flex; align-items: center; gap: 0.45em;"} [[➡]{.farr} [$c/v$ ↑]{.fbox style="min-width: 7em;"}]{.fragment style="display: inline-flex; align-items: center; gap: 0.45em;"} [[➡]{.farr} [$r = \frac{s}{c+v}$ ↓]{.fbox style="min-width: 7em;"}]{.fragment style="display: inline-flex; align-items: center; gap: 0.45em;"}
+:::
+
+- Only workers create new value → the **rate** of profit falls despite
+  more exploitation
+
+- Foundation: **Labor theory of value**
+  - Value = socially necessary labor time in a commodity
+  - Machines transfer value, workers create new value
+
+::: {.source}
+A contested tendency: Okishio [-@okishio1961]; Heinrich [-@heinrich2013] and
+replies, e.g. Kliman et al. [-@kliman2013].
+:::
+
+## Digression: The Labor Theory of Value {.dense}
+
+<!-- Build: the definition, then the two example columns one by one, then
+     the automation paradox (DOM order). -->
+
+- Value = Socially necessary labor time embodied in a commodity
+
+::: {.columns style="margin: -0.4em 0 0.4em 0;"}
+::: {.column .fragment width="50%"}
+::: {.small .nonincremental style="padding-right: 1em;"}
+[**Machinery transfers value**]{style="display: block; text-align: center; margin-bottom: 0.3em;"}
+
+- 10,000 EUR machine took 100 hours of social labor at 100 EUR to produce
+- Transfers value gradually when used in production
+- Example: produces 1000 units before wearing out → each unit gets 10 EUR
+  of value
+:::
+:::
+
+::: {.column .fragment width="50%"}
+::: {.small .nonincremental style="padding-left: 1em;"}
+[**Workers create value**]{style="display: block; text-align: center; margin-bottom: 0.3em;"}
+
+- Worker paid 20 EUR/hour (value of labor power = cost to reproduce
+  worker)
+- Example: Worker produces 40 EUR/hour worth of value
+- 20 EUR difference → surplus value
+:::
+:::
+:::
+
+- **Automation paradox:**
+  - Replace 10 workers with machine: $c/v$ ↑
+  - Machine transfers existing value, doesn't create new value
+  - Source of surplus ($v$) reduced
+  - Even if more exploitation ($s/v$ ↑ ): total surplus $s$ falls relative
+    to capital
+
+## Quick check
+
+<!-- G2 (b): the first interaction of the deck, after eight theory slides.
+     Talking points: script. -->
+
+::: {.taskbox}
+**In pairs, 2 min:** Why can a single capitalist not simply stop
+reinvesting?
+:::
+
+::: {#check-timer .timer seconds="120" starton="interaction"}
+:::
+
+## The falling rate of profit
+
+::: {.subhead}
+Counteracting tendencies
+:::
+
+::: {style="text-align: center; font-size: 1.15em; margin: -0.4em 0 0.3em 0;"}
+$r = \dfrac{s}{c+v}$ &nbsp; or &nbsp; $r = \dfrac{s/v}{c/v + 1}$
+:::
+
+- Increase exploitation: $s/v$ ↑ (or even unsustainable
+  ‘super-exploitation’)
+
+- Cheapening constant capital: $c$ ↓
+
+- Destruction of capital through crises: $c$ ↓
+
+- Foreign trade and imperialism
+  - Export capital to periphery regions with lower $c/v$ (and higher
+    $s/v$) → $r$ ↑
+  - But: periphery must not develop to keep advantage
+  - Core-periphery hierarchy maintains profit opportunities
+
+::: {.source}
+‘Super-exploitation’: Marini [-@marini1973; English: -@marini2022].
+:::
+
+## Exercise: The Bangladesh Garment Industry
+
+<!-- A task slide as in L06: the instructions in a .taskbox, the picture
+     beside it with a 10-minute timer below that waits for a click. -->
+
+::: {.columns style="align-items: center;"}
+::: {.column width="58%"}
+::: {.taskbox .nonincremental style="margin: 0.6em 0 0 0; width: 100%; padding: 0.6em 1.2em; font-size: 0.95em; text-align: left;"}
+- Read the background info on the Bangladeshi textile industry on the
+  [course webpage](../s_07_Exercise1.html)
+- Analyze this situation through two different theoretical lenses:
+  - New Institutional Economics (NIE)
+  - Marxist Development Theory
+- How would each framework explain what happened and why?
+  - Details given via the [webpage](../s_07_Exercise1.html)
+:::
+:::
+
+::: {.column width="42%"}
+::: {.sidepic}
+![](assets/rana-plaza.jpg){style="width: 400px; margin: 0 auto;" fig-alt="Aerial view of the collapsed Rana Plaza building in Savar, Bangladesh, surrounded by crowds of rescuers"}
+
+The Rana Plaza building in Bangladesh<br>April 24, 2013
+:::
+
+::: {#rana-timer .timer seconds="600" starton="interaction"}
+:::
+:::
+:::
+
+::: {.source}
+Photo: source to be added.
+:::
+
+## From Marx to Lenin: How capitalism goes global {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## Capitalism going Global
+
+<!-- Build: the bullets, then the two stages: the left box, then the arrow
+     with the right box. -->
+
+::: {.subhead}
+From Marx to Lenin: Imperialism as structural necessity
+:::
+
+::: {.columns}
+::: {.column width="74%"}
+- Marx’s focus: **competitive capitalism** (19^th^ century UK)
+  - Primitive accumulation as a one-time transformation
+
+- The 20^th^ century **puzzle**: capitalism did not collapse & workers
+  supported World War I instead of uniting
+
+- Lenin [-@lenin1916]: **capitalism evolved** into new stage<br>→ addresses
+  internal contradictions by **expanding outwards**
+:::
+
+::: {.column width="26%"}
+::: {.sidepic}
+![](assets/portrait-lenin.jpg){.portrait fig-alt="Vladimir Ilyich Lenin"}
+
+Vladimir Ilyich Lenin<br>(1870-1924)
+:::
+:::
+:::
+
+::: {.flow style="margin-top: 0.2em;"}
+[Competitive capitalism[Marx – 19th century UK]{.fsub .grey}]{.fbox .wide .fragment} [[➡]{.farr style="font-size: 2em;"} [Monopoly capitalism / Imperialism[Lenin – 20th century global economy]{.fsub .grey}]{.fbox .wide}]{.fragment style="display: inline-flex; align-items: center; gap: 0.8em;"}
+:::
+
+::: {.source}
+Photo: source to be added.
+:::
+
+## Monopoly capitalism and the engine of imperialism
+
+<!-- The table builds row by row: label with Marx's cell, then Lenin's cell. -->
+
+::: {.bigtable .rowbuild style="margin-top: 0.4em; font-size: 1.12em;"}
+|                            |    Marx’s Competitive Capitalism    |     Lenin’s Monopoly Capitalism      |
+|:---------|:---------------:|:---------------:|
+| **Market structure**       | [Many competing firms]{.fragment}   | [Concentration & Centralization → Cartels, trusts, oligopolies]{.fragment} |
+| **Dominant capital**       | [Industrial capital]{.fragment}     | [Finance capital (‘bank-industry fusion’)]{.fragment} |
+| **International exchange** | [Commodity export]{.fragment}       | [Capital export]{.fragment}          |
+| **Role of the state**      | [Referee of competition]{.fragment} | [Active agent of capital expansion]{.fragment} |
+| **Class conflict**         | [National: Capital vs. Labor]{.fragment} | [Also Global: Imperialists vs. Colonized nations]{.fragment} |
+| **Tendency**               | [Towards crises and revolution]{.fragment} | [Towards colonial division]{.fragment} |
+| **Stage in history**       | [Dynamic, expanding]{.fragment}     | [Parasitic, moribund, transitional]{.fragment} |
+:::
+
+::: {.source}
+Lenin [-@lenin1916], ch. VII.
+:::
+
+## The labor aristocracy & the geographic shift
+
+<!-- Build: the bullets, then Core, then Periphery (DOM order). -->
+
+- Why no revolution in capitalist centers?
+  - **Superprofits** from colonized regions → capitalists bribe a
+    privileged stratum of domestic workers as the **labor aristocracy**
+  - Class struggle **displaced geographically** → explains focus on
+    anti-colonial struggles in contemporary Marxism
+
+- Lenin shifted the main unit of analysis: **nation state** → **global
+  system**
+
+::: {.flow style="margin-top: 1.2em; font-size: 1.3em;"}
+[Core[Oppressor]{.fsub .grey}]{.fbox .wide .fragment} [&emsp;&emsp;&emsp;&emsp;]{} [Periphery[Oppressed]{.fsub .grey}]{.fbox .wide .fragment}
+:::
+
+::: {.source}
+Lenin [-@lenin1916], ch. VIII.
+:::
+
+## Summary and conclusion {.divider background-color="#00395B"}
+
+::: {.secnum}
+03
+:::
+
+## Summary and outlook
+
+- New Institutionalism: inclusive and extractive institutions
+
+- Marxism: historical materialism and institutions of **exploitation**
+  - Modes of production, primitive accumulation, class relations,…
+
+- Distinguishes **two levels of ‘development’**:
+  - Pre-Capitalism → Capitalism → Post-Capitalism
+  - Development ‘within’ capitalism: contradictions & counteracting
+    tendencies
+
+- Lenin focuses on how **capitalism goes global**
+  - Key inspiration for concepts covered in next session: World Systems
+    Theory, Unequal Exchange, Colonialism, and Dependency theory
+
+## Before next week
+
+- **Read** Marx [-@marx1976], ch. 26; Federici [-@federici2004],
+  Introduction or ch. 2; Lenin [-@lenin1916], ch. VII — the mandatory
+  readings for this session
+
+- **Exercise 1** (Marxism vs. NIE): follow-up questions and a possible
+  solution — course website → session 7
+
+- **Next week:** The global political economy of development — readings on
+  the session 8 page
+
+::: {.keybox .fragment}
+Next: world systems, unequal exchange, and dependency theory. How the
+core–periphery hierarchy is produced and reproduced.
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::
+
+<!-- End of deck. -->
