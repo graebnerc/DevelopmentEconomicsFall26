@@ -407,55 +407,120 @@ Examples for methodological elements
 
 ## Upward and downward effects
 
-<!-- Seven build steps: individuals, upward arrow (drawn), its example,
-     institutions, downward arrow (drawn), its example, the takeaway. The
-     arrows are an SVG underlay (.draw in the SCSS animates them); labels are
-     .late, so they appear once the arrow has arrived. Every fragment on this
-     slide carries an explicit index. -->
+<!-- Revised after the first run (23 Oct 2026), to follow how the story is
+     told: both boxes on entry, then the downward effect and its example,
+     then the upward effect and its example, then the takeaway. The arrows
+     are an SVG underlay (.draw in the SCSS animates them); labels are .late,
+     so they appear once the arrow has arrived. All fragments indexed. -->
 
 ```{=html}
 <div style="position: relative; width: 1400px; height: 520px; margin: 0.2em auto 0; line-height: 1.3; color: #00395B;">
   <svg viewBox="0 0 1400 520" width="1400" height="520" style="position: absolute; left: 0; top: 0;" aria-hidden="true">
-    <g class="fragment draw" data-fragment-index="2" fill="none" stroke="#00395B" stroke-width="7">
-      <path pathLength="1" d="M590 400 V150"/>
-      <path class="head" d="M572 152 L608 152 L590 122 Z" fill="#00395B" stroke="none"/>
-    </g>
-    <g class="fragment draw" data-fragment-index="5" fill="none" stroke="#00395B" stroke-width="7">
+    <g class="fragment draw" data-fragment-index="1" fill="none" stroke="#00395B" stroke-width="7">
       <path pathLength="1" d="M810 120 V370"/>
       <path class="head" d="M792 368 L828 368 L810 398 Z" fill="#00395B" stroke="none"/>
     </g>
+    <g class="fragment draw" data-fragment-index="3" fill="none" stroke="#00395B" stroke-width="7">
+      <path pathLength="1" d="M590 400 V150"/>
+      <path class="head" d="M572 152 L608 152 L590 122 Z" fill="#00395B" stroke="none"/>
+    </g>
   </svg>
-  <div class="fragment" data-fragment-index="4" style="position: absolute; left: 450px; top: 0; width: 500px; height: 110px; border: 1.5px solid #00395B; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+  <div style="position: absolute; left: 450px; top: 0; width: 500px; height: 110px; border: 1.5px solid #00395B; display: flex; flex-direction: column; justify-content: center; text-align: center;">
     <div style="font-weight: 700; font-size: 1.15em;">Institutions</div>
     <div style="font-size: 0.8em; color: #6F6F6F;">rules, norms, habits of thought</div>
   </div>
-  <div class="fragment" data-fragment-index="1" style="position: absolute; left: 450px; top: 410px; width: 500px; height: 110px; border: 1.5px solid #00395B; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+  <div style="position: absolute; left: 450px; top: 410px; width: 500px; height: 110px; border: 1.5px solid #00395B; display: flex; flex-direction: column; justify-content: center; text-align: center;">
     <div style="font-weight: 700; font-size: 1.15em;">Individuals</div>
     <div style="font-size: 0.8em; color: #6F6F6F;">habits, preferences, actions</div>
   </div>
-  <div class="fragment late" data-fragment-index="2" style="position: absolute; left: 60px; top: 170px; width: 500px; text-align: right;">
-    <div style="font-weight: 700;">Upward effects</div>
-    <div style="font-size: 0.85em;">Individuals create, reproduce and change institutions</div>
-  </div>
-  <div class="fragment" data-fragment-index="3" style="position: absolute; left: 60px; top: 290px; width: 500px; text-align: right; font-size: 0.75em; color: #6F6F6F;">
-    e.g. every family that keeps its daughter out of paid work confirms the norm
-  </div>
-  <div class="fragment late" data-fragment-index="5" style="position: absolute; left: 840px; top: 170px; width: 500px;">
+  <div class="fragment late" data-fragment-index="1" style="position: absolute; left: 840px; top: 170px; width: 500px;">
     <div style="font-weight: 700;">Downward effects</div>
     <div style="font-size: 0.85em;">Institutions shape habits, preferences and expectations</div>
   </div>
-  <div class="fragment" data-fragment-index="6" style="position: absolute; left: 840px; top: 290px; width: 500px; font-size: 0.75em; color: #6F6F6F;">
-    e.g. the norm shapes how much girls study and what they aspire to
+  <div class="fragment" data-fragment-index="2" style="position: absolute; left: 840px; top: 290px; width: 500px; font-size: 0.75em; color: #6F6F6F;">
+    e.g. the norm that a woman's place is at home shapes how much girls study and what they aspire to
+  </div>
+  <div class="fragment late" data-fragment-index="3" style="position: absolute; left: 60px; top: 170px; width: 500px; text-align: right;">
+    <div style="font-weight: 700;">Upward effects</div>
+    <div style="font-size: 0.85em;">Individuals create, reproduce and change institutions</div>
+  </div>
+  <div class="fragment" data-fragment-index="4" style="position: absolute; left: 60px; top: 290px; width: 500px; text-align: right; font-size: 0.75em; color: #6F6F6F;">
+    e.g. as parents, these girls keep their own daughters out of paid work, and so confirm the norm
   </div>
 </div>
 ```
 
-::: {.arrow .fragment fragment-index=7 style="text-align: center; margin-top: 0.4em;"}
+::: {.arrow .fragment fragment-index=5 style="text-align: center; margin-top: 0.4em;"}
 Neither level comes first: a **systemist**, not an individualist or holist view
 :::
 
 ::: {.source}
 Example: gender norms and women's work, see Jayachandran [-@jayachandran2015]
+:::
+
+## Breaking the cycle: new routines enter and spread
+
+<!-- New after the first run (23 Oct 2026). On entry the cycle of the
+     previous slide in grey: it reproduces itself. Then (1) a new routine
+     enters the population, (2) it spreads upward (blue arrow drawn over the
+     grey one), (3) the changed institution works downward on the next
+     generation, (4) the takeaway. Example: Heath and Mobarak (2015). -->
+
+```{=html}
+<div style="position: relative; width: 1400px; height: 520px; margin: 0.2em auto 0; line-height: 1.3; color: #00395B;">
+  <svg viewBox="0 0 1400 520" width="1400" height="520" style="position: absolute; left: 0; top: 0;" aria-hidden="true">
+    <g fill="none" stroke="#D5D5D5" stroke-width="7">
+      <path d="M810 120 V370"/>
+      <path class="head" d="M792 368 L828 368 L810 398 Z" fill="#D5D5D5" stroke="none"/>
+      <path d="M590 400 V150"/>
+      <path class="head" d="M572 152 L608 152 L590 122 Z" fill="#D5D5D5" stroke="none"/>
+    </g>
+    <g class="fragment draw" data-fragment-index="1" fill="none" stroke="#00395B" stroke-width="7">
+      <path pathLength="1" d="M330 465 H425"/>
+      <path class="head" d="M423 447 L423 483 L453 465 Z" fill="#00395B" stroke="none"/>
+    </g>
+    <g class="fragment draw" data-fragment-index="2" fill="none" stroke="#00395B" stroke-width="7">
+      <path pathLength="1" d="M590 400 V150"/>
+      <path class="head" d="M572 152 L608 152 L590 122 Z" fill="#00395B" stroke="none"/>
+    </g>
+    <g class="fragment draw" data-fragment-index="3" fill="none" stroke="#00395B" stroke-width="7">
+      <path pathLength="1" d="M810 120 V370"/>
+      <path class="head" d="M792 368 L828 368 L810 398 Z" fill="#00395B" stroke="none"/>
+    </g>
+  </svg>
+  <div style="position: absolute; left: 450px; top: 0; width: 500px; height: 110px; border: 1.5px solid #00395B; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+    <div style="font-weight: 700; font-size: 1.15em;">Institutions</div>
+    <div style="font-size: 0.8em; color: #6F6F6F;">rules, norms, habits of thought</div>
+  </div>
+  <div style="position: absolute; left: 450px; top: 410px; width: 500px; height: 110px; border: 1.5px solid #00395B; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+    <div style="font-weight: 700; font-size: 1.15em;">Individuals</div>
+    <div style="font-size: 0.8em; color: #6F6F6F;">habits, preferences, actions</div>
+  </div>
+  <div style="position: absolute; left: 60px; top: 200px; width: 500px; text-align: right; color: #6F6F6F; font-size: 0.85em;">reproduce</div>
+  <div style="position: absolute; left: 840px; top: 200px; width: 500px; color: #6F6F6F; font-size: 0.85em;">shape</div>
+  <div class="fragment" data-fragment-index="1" style="position: absolute; left: 0; top: 410px; width: 320px; height: 110px; background: #00395B; color: #FFFFFF; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 0 0.4em; box-sizing: border-box;">
+    <div style="font-weight: 700;">A new routine enters</div>
+    <div style="font-size: 0.72em;">e.g. garment factories hire young women</div>
+  </div>
+  <div class="fragment" data-fragment-index="2" style="position: absolute; left: 60px; top: 150px; width: 500px; height: 220px; background: #FFFFFF; text-align: right;">
+    <div style="font-weight: 700;">It spreads</div>
+    <div style="font-size: 0.85em;">copied, selected, scaled up</div>
+    <div style="font-size: 0.75em; color: #6F6F6F; margin-top: 0.5em;">e.g. more factories hire women; families see daughters earn</div>
+  </div>
+  <div class="fragment" data-fragment-index="3" style="position: absolute; left: 840px; top: 150px; width: 500px; height: 220px; background: #FFFFFF;">
+    <div style="font-weight: 700;">The institution shifts</div>
+    <div style="font-size: 0.85em;">and shapes the next generation differently</div>
+    <div style="font-size: 0.75em; color: #6F6F6F; margin-top: 0.5em;">e.g. near the factories, girls stay in school longer and marry later</div>
+  </div>
+</div>
+```
+
+::: {.arrow .fragment fragment-index=4 style="text-align: center; margin-top: 0.4em;"}
+Change from within: **variation**, **selection**, **retention** [@nelson1982]
+:::
+
+::: {.source}
+Example: Bangladesh's garment industry, Heath and Mobarak [-@heath2015]
 :::
 
 ## Institutions and their life cycle

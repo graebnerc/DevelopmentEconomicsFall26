@@ -28,6 +28,8 @@ to one.
 | Item | Status |
 |---|---|
 | Outlook slide | Removed (skipped in class). Its question now closes the new NIE recap at the start of L06 |
+| Upward and downward effects | Reordered to the way the story was told: both boxes on entry, downward effect and example, then upward effect and example |
+| New slide | "Breaking the cycle: new routines enter and spread": a new routine enters, spreads, and shifts the institution (Bangladesh garment factories, Heath and Mobarak 2015; Nelson and Winter 1982) |
 | Take-aways | Recorded in `NOTES/takeaways-next-iteration.md` |
 
 ## Second pass, 21 Oct 2026: status

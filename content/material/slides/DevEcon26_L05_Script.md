@@ -65,14 +65,16 @@ The B-numbers refer to `L05-slide-review.md`.
 > along it. The settlers left at independence, but the cities stayed where
 > the railway had put them (Jedwab, Kerby and Moradi).
 
-**Upward and downward effects** (new slide, B9)
+**Upward and downward effects** (new slide, B9; order changed after the
+first run, 23 Oct 2026)
 
-> The build: individuals, then the upward arrow and its example, then
-> institutions, then the downward arrow and its example. The example is
-> gender norms about women's paid work. They are reproduced every time a
-> family keeps a daughter at home (upward). The norm then shapes how much
-> girls study and what they aspire to (downward). Jayachandran's review has
-> the evidence.
+> Both boxes are there on entry. Then tell it top-down, as the story runs:
+> the downward arrow and its example first, then the upward arrow and its
+> example. The example is gender norms about women's paid work. The norm
+> that a woman's place is at home shapes how much girls study and what they
+> aspire to (downward). Grown up, these girls keep their own daughters out
+> of paid work, and so confirm the norm (upward). The loop closes: that is
+> why such norms are so stable. Jayachandran's review has the evidence.
 >
 > The last line is the methodological point. *Individualism* explains
 > everything from individuals, *holism* from structures. Veblen's view is
@@ -80,6 +82,27 @@ The B-numbers refer to `L05-slide-review.md`.
 > "reconstitutive downward causation". This is also where OIE and NIE part:
 > NIE mostly keeps preferences fixed and lets institutions change only
 > constraints.
+
+**Breaking the cycle: new routines enter and spread** (new, after the first
+run)
+
+> If the loop reproduces itself, how does anything change? The answer of
+> evolutionary economics (Nelson and Winter): new routines enter the
+> population, and some of them spread.
+>
+> - On entry: the cycle of the last slide, in grey. It just reproduces.
+> - *A new routine enters:* in Bangladesh from the 1980s, export garment
+>   factories hire young women in large numbers. Nobody designed this to
+>   change a norm; it is a new practice among firms.
+> - *It spreads:* more factories copy the model, it survives competition,
+>   and families see daughters earn. The upward arrow turns blue.
+> - *The institution shifts:* near the factories, girls stay in school
+>   longer and marry and have children later (Heath and Mobarak 2015). The
+>   new norm now works downward on the next generation.
+> - Takeaway: variation (the new routine), selection (it spreads because
+>   it pays), retention (it becomes the new normal). Change comes from
+>   within the system, not from a planner at the top, which is the contrast
+>   with the NIE view of institutions as chosen rules.
 
 **Institutions and their life cycle**
 
