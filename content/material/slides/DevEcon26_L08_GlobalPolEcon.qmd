@@ -1,0 +1,829 @@
+---
+title: "The Global Political Economy of Development"
+subtitle: "Colonialism, World Systems, Unequal Exchange & Dependency Theory — Development Economics, Lecture 8"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-11-13"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+filters:
+  - produnis/timer
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+## Imperialism as the starting point
+
+<!-- =========================================================================
+     DevEcon26 L08 — The Global Political Economy of Development.
+     Converted from the Keynote deck DevEcon26_L08_GlobalPolEcon.key /
+     DevEcon26_L08_GlobalPolEcon.pdf, October 2026 (first pass: wording
+     unchanged, builds added). Review: L08-slide-review.md.
+
+     Builds follow document order. Raw HTML only for the diagrams (roadmap,
+     World Systems, unequal exchange), whose fragments carry indices; the
+     text on those slides is then static, because reveal sorts un-indexed
+     fragments after indexed ones. Elsewhere two SCSS helpers keep things in
+     markdown: .rowbuild (a table row appears with its first cell) and
+     .cue1/.oncue1 (an element appears with a list item). Runs of slides
+     that morph into each other share an auto-animate-id, so that reveal
+     does not animate between unrelated neighbours; list items are matched
+     by their text, boxes by data-id.
+     ========================================================================= -->
+
+<!-- Build: the two bullets (Marx beside them), then the cartoon, then the
+     quote with Senghaas. -->
+
+::: {.columns}
+::: {.column width="80%"}
+- Marxism focuses on the **modes of production**, **class conflict,** and
+  the **internal contradictions** of capitalism
+
+- Lenin argued that **imperialism** is a structural necessity of capitalism
+  → vantage point for a global analysis of capitalism
+:::
+
+::: {.column width="20%"}
+![](assets/portrait-marx.jpg){.portrait style="width: 190px; height: 190px; margin: 0 0 0 auto; display: block;" fig-alt="Karl Marx"}
+:::
+:::
+
+::: {style="display: flex; align-items: center; gap: 1.6em; margin-top: 0.2em;"}
+::: {.fragment style="flex: none;"}
+![](assets/cartoon-octopus.jpg){style="width: 330px; margin: 0; border: 1px solid #6F6F6F;" fig-alt="Cartoon of John Bull as an octopus whose tentacles reach for Egypt, India, Canada, the Cape, Australia and other colonies"}
+:::
+
+::: {.fragment style="display: flex; align-items: center; gap: 1.2em;"}
+::: {.iquote .mark style="max-width: 100%; font-size: 1.05em;"}
+The development of economic Centers, and the history of the
+underdevelopment of the Third World, are moderated via the international
+system, they are **complementary developments**.”
+[Senghaas (1974, p. 18)]{.qby}
+:::
+
+![](assets/portrait-senghaas.jpg){.portrait style="width: 170px; height: 170px; margin: 0;" fig-alt="Dieter Senghaas"}
+:::
+:::
+
+::: {.source}
+Images: sources to be added.
+:::
+
+## Learning objectives
+
+- Understand why **development and underdevelopment** in the global economy
+  are structurally linked in Marxism
+
+- Understand how **dependency theory** relates to Marx and links
+  development and underdevelopment
+
+- Compare Marxist perspectives with **OIE, NIE and growth models**
+
+## Roadmap: Mechanisms of uneven development
+
+<!-- Build: the three mechanisms in the order the lecture takes them
+     (colonialism, World Systems, unequal exchange), each with its arrow;
+     then the common theme they point to. -->
+
+```{=html}
+<div class="roadmap" style="height: 560px;">
+  <div class="rbox fragment" data-fragment-index="1" style="left: 470px; top: 20px; width: 460px; height: 120px;">Colonial dimension of primitive accumulation</div>
+  <div class="rarr fragment" data-fragment-index="1" style="left: 670px; top: 150px;">⬇</div>
+  <div class="rbox theme fragment" data-fragment-index="4" style="left: 100px; top: 245px; width: 1200px; height: 90px;">Common theme: development and underdevelopment structurally linked.</div>
+  <div class="rarr fragment" data-fragment-index="3" style="left: 380px; top: 345px;">⬆</div>
+  <div class="rbox fragment" data-fragment-index="3" style="left: 200px; top: 440px; width: 460px; height: 110px;">Unequal exchange</div>
+  <div class="rarr fragment" data-fragment-index="2" style="left: 960px; top: 345px;">⬆</div>
+  <div class="rbox fragment" data-fragment-index="2" style="left: 780px; top: 440px; width: 460px; height: 110px;">World Systems Theory</div>
+</div>
+```
+
+## Colonialism and primitive accumulation {.dense auto-animate="true" auto-animate-id="colonial"}
+
+<!-- Build: the claim; the old phrase is struck through and the new one
+     follows; the two boxes; the arrow with the frame; the three columns
+     one by one (all document order). -->
+
+::: {.subhead}
+Why colonialism was structurally necessary
+:::
+
+- At some stage: **primitive accumulation** in Europe required **colonial
+  plunder**
+  - Not a separate process that could have been skipped
+  - ["Europe developed first, then colonized”[]{.strike .fragment}]{.strikeable}
+    [→ "Europe developed BY colonizing”]{.fragment}
+
+::: {.colboxes}
+[Capital accumulation required external wealth injection]{.fbox .pale .fragment data-id="col-box1"}
+[External smoothing of internal contradictions]{.fbox .fragment data-id="col-box2"}
+:::
+
+::: {.contra .fragment}
+[↓]{.carrow}
+
+::: {.fragment}
+[Overproduction crises]{.chead}
+
+::: {.nonincremental}
+- Solve realization problem via exporting surplus
+- Colonies as captive markets
+- Example: India forced to buy British textiles
+:::
+:::
+
+::: {.fragment}
+[Falling rate of profits]{.chead}
+
+::: {.nonincremental}
+- Lower $c/v$ in colonies
+- Higher profit rates → export capital → repatriate profits
+- Example: British Railway in India, Plantations
+:::
+:::
+
+::: {.fragment}
+[Raw materials and cheap $c$]{.chead}
+
+::: {.nonincremental}
+- Raw materials expensive to produce in Europe (land scarcity, wages)
+- But: required for industrialization
+- Forced input cheapened $c$
+- Example: British cotton industry
+:::
+:::
+:::
+
+## Colonialism and primitive accumulation {.dense auto-animate="true" auto-animate-id="colonial"}
+
+<!-- The bullets and boxes stay (auto-animate matches the list items by
+     their text, the boxes by data-id); the three columns give way to the
+     quote. Build: the quote with Marx, then the two bullets. -->
+
+::: {.subhead}
+Why colonialism was structurally necessary
+:::
+
+::: {.nonincremental}
+- At some stage: **primitive accumulation** in Europe required **colonial
+  plunder**
+  - Not a separate process that could have been skipped
+  - ["Europe developed first, then colonized”[]{.strike .done}]{.strikeable}
+    → "Europe developed BY colonizing”
+:::
+
+::: {.colboxes}
+[Capital accumulation required external wealth injection]{.fbox .pale data-id="col-box1"}
+[External smoothing of internal contradictions]{.fbox data-id="col-box2"}
+:::
+
+::: {.fragment style="display: flex; align-items: center; justify-content: center; gap: 1em; margin: 0.6em 0 0.4em 0;"}
+::: {.iquote .mark .right style="max-width: 76%; margin: 0; font-size: 1.15em;"}
+The treasures captured outside Europe by undisguised looting, enslavement
+and murder flowed back to the mother-country and were turned into capital
+there.”
+:::
+
+![](assets/portrait-marx.jpg){.portrait style="width: 130px; height: 130px; margin: 0;" fig-alt="Karl Marx"}
+:::
+
+- Structural necessities continue → neo-colonialism after ‘independence’
+- Accumulation by dispossession (Harvey): Ongoing primitive accumulation
+
+::: {.source style="text-align: right;"}
+Quote: Marx (1976, p. 918)
+:::
+
+## World Systems Theory {auto-animate="true" auto-animate-id="wst"}
+
+<!-- Build: Core, Semi-Periphery, Periphery; then the flows between each
+     pair (the arrows draw themselves, their labels follow); then the
+     surplus value that runs back to the core. The three boxes carry
+     data-ids and stay in place on the next two slides. -->
+
+::: {.subhead}
+Capitalism as a global system
+:::
+
+```{=html}
+<div class="wst" style="height: 640px;">
+  <svg viewBox="0 0 1400 640" width="1400" height="640" style="position: absolute; left: 0; top: 0; overflow: visible;" aria-hidden="true">
+    <g class="fragment draw" data-fragment-index="4"><path pathLength="1" d="M324 170 L251 234" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M244 241 L251 224 L261 236 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M258 255 L331 191" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M338 184 L331 201 L321 189 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M533 204 L485 272" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M479 280 L482 262 L495 272 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M448 285 L499 215" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M505 207 L502 225 L489 215 Z" fill="#6FA8D0" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="5"><path pathLength="1" d="M807 276 L759 208" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M753 200 L769 208 L756 218 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M778 196 L829 264" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M835 272 L819 264 L832 254 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M1026 181 L1099 246" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M1106 253 L1089 248 L1099 236 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M1086 272 L1016 208" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M1009 201 L1026 206 L1015 218 Z" fill="#1A1A1A" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="6"><path pathLength="1" d="M761 343 L637 343" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M627 343 L643 335 L643 351 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M628 366 L751 366" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M761 366 L745 374 L745 358 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M633 444 L751 444" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M761 444 L745 452 L745 436 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M761 466 L643 466" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M633 466 L649 458 L649 474 Z" fill="#6FA8D0" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="7"><path pathLength="1" d="M33 285 Q136 94 357 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M371 36 L354 51 L349 31 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M1365 285 Q1274 94 1041 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M1027 36 L1049 31 L1044 50 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M928 518 Q694 629 474 526" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M461 520 L483 519 L475 538 Z" fill="#DF5541" stroke="none"/></g>
+  </svg>
+  <div class="wbox w-core fragment" data-fragment-index="1" data-id="wst-core" style="left: 400px; top: 8px; width: 615px; height: 170px;">
+    <div class="wtitle">Core</div>
+    <ul class="wlist"><li>High skill, capital intensive production</li><li>Powerful states, military dominance</li><li>Capture most surplus from global production</li></ul>
+  </div>
+  <div class="wbox w-semi fragment" data-fragment-index="2" data-id="wst-semi" style="left: 0; top: 295px; width: 592px; height: 194px;">
+    <div class="wtitle">Semi-Periphery</div>
+    <ul class="wlist"><li>Mixed production (advanced and backward)</li><li>Intermediate strength, mobility difficult but not impossible</li><li>Buffer: important for system stability</li></ul>
+  </div>
+  <div class="wbox w-peri fragment" data-fragment-index="3" data-id="wst-peri" style="left: 806px; top: 295px; width: 594px; height: 194px;">
+    <div class="wtitle">Periphery</div>
+    <ul class="wlist"><li>Low skill, labor intensive production</li><li>Weak/dependent states</li><li>Most surplus extracted / repatriated</li></ul>
+  </div>
+  <div class="wlab fragment late" data-fragment-index="4" style="left: 157px; top: 163px; width: 120px; height: 48px; color: #00395B; ">High-tech<br>goods</div>
+  <div class="wlab fragment late" data-fragment-index="4" style="left: 269px; top: 233px; width: 120px; height: 48px; color: #00395B; ">Mid-tech<br>goods</div>
+  <div class="wlab fragment late" data-fragment-index="4" style="left: 335px; top: 188px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
+  <div class="wlab fragment late" data-fragment-index="4" style="left: 499px; top: 238px; width: 120px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
+  <div class="wlab fragment late" data-fragment-index="5" style="left: 803px; top: 186px; width: 120px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
+  <div class="wlab fragment late" data-fragment-index="5" style="left: 600px; top: 206px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
+  <div class="wlab fragment late" data-fragment-index="5" style="left: 1058px; top: 175px; width: 200px; height: 48px; color: #00395B; ">High-tech goods</div>
+  <div class="wlab fragment late" data-fragment-index="5" style="left: 870px; top: 231px; width: 200px; height: 48px; color: #00395B; ">Raw materials,<br>simple products</div>
+  <div class="wlab fragment late" data-fragment-index="6" style="left: 599px; top: 284px; width: 190px; height: 48px; color: #00395B; ">Raw materials,<br>simple products</div>
+  <div class="wlab fragment late" data-fragment-index="6" style="left: 605px; top: 364px; width: 200px; height: 48px; color: #00395B; ">Mid-tech goods</div>
+  <div class="wlab fragment late" data-fragment-index="6" style="left: 617px; top: 402px; width: 160px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
+  <div class="wlab fragment late" data-fragment-index="6" style="left: 612px; top: 473px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
+  <div class="wlab fragment late" data-fragment-index="7" style="left: 26px; top: 63px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="7" style="left: 1218px; top: 70px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="7" style="left: 601px; top: 578px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+</div>
+```
+
+## World Systems Theory {auto-animate="true" auto-animate-id="wst"}
+
+<!-- The same three boxes; the detailed flows give way to the two
+     directions that matter. Build: goods and services, then surplus
+     value. -->
+
+::: {.subhead}
+Capitalism as a global system
+:::
+
+```{=html}
+<div class="wst" style="height: 640px;">
+  <svg viewBox="0 0 1400 640" width="1400" height="640" style="position: absolute; left: 0; top: 0; overflow: visible;" aria-hidden="true">
+    <g class="fragment draw" data-fragment-index="1"><path pathLength="1" d="M393 120 Q215 160 104 280" stroke="#00395B" stroke-width="3.5" fill="none"/><path class="head" d="M95 290 L101 269 L116 282 Z" fill="#00395B" stroke="none"/><path pathLength="1" d="M1022 120 Q1195 160 1301 280" stroke="#00395B" stroke-width="3.5" fill="none"/><path class="head" d="M1310 290 L1289 282 L1304 268 Z" fill="#00395B" stroke="none"/><path pathLength="1" d="M470 495 Q694 590 907 500" stroke="#00395B" stroke-width="3.5" fill="none"/><path class="head" d="M920 495 L905 512 L898 494 Z" fill="#00395B" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="2"><path pathLength="1" d="M33 285 Q136 94 357 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M371 36 L354 51 L349 31 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M1365 285 Q1274 94 1041 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M1027 36 L1049 31 L1044 50 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M928 518 Q694 629 474 526" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M461 520 L483 519 L475 538 Z" fill="#DF5541" stroke="none"/></g>
+  </svg>
+  <div class="wbox w-core" data-id="wst-core" style="left: 400px; top: 8px; width: 615px; height: 170px;">
+    <div class="wtitle">Core</div>
+    <ul class="wlist"><li>High skill, capital intensive production</li><li>Powerful states, military dominance</li><li>Capture most surplus from global production</li></ul>
+  </div>
+  <div class="wbox w-semi" data-id="wst-semi" style="left: 0; top: 295px; width: 592px; height: 194px;">
+    <div class="wtitle">Semi-Periphery</div>
+    <ul class="wlist"><li>Mixed production (advanced and backward)</li><li>Intermediate strength, mobility difficult but not impossible</li><li>Buffer: important for system stability</li></ul>
+  </div>
+  <div class="wbox w-peri" data-id="wst-peri" style="left: 806px; top: 295px; width: 594px; height: 194px;">
+    <div class="wtitle">Periphery</div>
+    <ul class="wlist"><li>Low skill, labor intensive production</li><li>Weak/dependent states</li><li>Most surplus extracted / repatriated</li></ul>
+  </div>
+  <div class="wlab fragment late" data-fragment-index="1" style="left: 225px; top: 206px; width: 160px; height: 48px; color: #00395B; ">Goods &amp;<br>Services</div>
+  <div class="wlab fragment late" data-fragment-index="1" style="left: 1020px; top: 206px; width: 160px; height: 48px; color: #00395B; ">Goods &amp;<br>Services</div>
+  <div class="wlab fragment late" data-fragment-index="1" style="left: 619px; top: 416px; width: 160px; height: 48px; color: #00395B; ">Goods &amp;<br>Services</div>
+  <div class="wlab fragment late" data-fragment-index="2" style="left: 26px; top: 63px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="2" style="left: 1218px; top: 70px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="2" style="left: 601px; top: 578px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+</div>
+```
+
+## World Systems Theory {.dense auto-animate="true" auto-animate-id="wst"}
+
+<!-- On entry the three boxes shrink to labels at the top. Build: the
+     bullets (DOM order). -->
+
+::: {.subhead}
+Capitalism as a global system
+:::
+
+```{=html}
+<div class="wst" style="height: 230px; margin-top: -0.6em;">
+  <div class="wbox w-core flat" data-id="wst-core" style="left: 450px; top: 0; width: 500px; height: 85px;"><div class="wtitle">Core</div></div>
+  <div class="wbox w-semi flat" data-id="wst-semi" style="left: 80px; top: 125px; width: 500px; height: 85px;"><div class="wtitle">Semi-Periphery</div></div>
+  <div class="wbox w-peri flat" data-id="wst-peri" style="left: 820px; top: 125px; width: 500px; height: 85px;"><div class="wtitle">Periphery</div></div>
+</div>
+```
+
+- Development and underdevelopment **co-constituted** in the system
+
+- Periphery is capitalist, integrated into the system in **subordinate
+  position**
+  - **Articulation of modes**: combination of modes of production within
+    a single economy
+  - Serves global capitalism → backward elements maintained for functional
+    reasons
+  - **Examples:** Caribbean Plantation Slavery, African Mining Enclaves,…
+
+## World Systems Theory {.dense}
+
+<!-- The cover arrives with the "Kicking away the ladder" bullet
+     (.cue1 / .oncue1). -->
+
+::: {.subhead}
+Key difference to Global Standard Institutions
+:::
+
+::: {.columns}
+::: {.column width="80%"}
+- **Different rules** for different positions:
+  - **Core:** Could use protectionism during industrialization (Britain,
+    US, Germany)
+  - **Periphery:** Forced to liberalize (forced ‘free’ trade)
+  - “Kicking away the ladder”[]{.cue1}
+  - **Contrasts GSI** with its idea of universal rules
+- Dynamics on the **system level**:
+  - Hegemons rise and fall (Dutch → British → American)
+  - Countries can move between categories (rare but possible)
+- System structure persists: there is always a **functional hierarchy**
+  - Not everyone can be core → would eliminate advantage and functional
+    role
+:::
+
+::: {.column width="20%"}
+::: {.oncue1 style="margin-top: 3.4em; text-align: right;"}
+![](assets/book-chang-kicking-ladder.jpg){style="width: 230px; margin: 0;" fig-alt="Cover of Kicking Away the Ladder by Ha-Joon Chang"}
+:::
+:::
+:::
+
+## Unequal exchange {auto-animate="true" auto-animate-id="ue"}
+
+<!-- On the next slide the Marxist bullet and "Different views…" move up
+     (auto-animate matches list items by their text); the other two views
+     drop out. -->
+
+- **Mercantilism**: trade substitute for war → **winners and losers**,
+  zero-sum
+- **(Neo)Classical**: comparative advantages → trade **mutually
+  beneficial**
+- **Marxism**: trade structurally unequal → trade **instrument of
+  exploitation**
+- Different views on this structural inequality within Marxism:
+  - Emmanuel on wage differentials and **equal productivity**
+
+## Unequal exchange {auto-animate="true" auto-animate-id="ue"}
+
+<!-- Build: Core with its wage box, Periphery with its wage box, the machine
+     (arc draws, label follows), the coffee, and finally the net transfer.
+     The diagram is raw HTML with indexed fragments, so the bullets above
+     are static. Boxes and labels carry data-ids: they morph into Amin's
+     version on the next slide. -->
+
+::: {.nonincremental}
+- **Marxism**: trade structurally unequal → trade **instrument of
+  exploitation**
+- Different views on this structural inequality within Marxism:
+  - Emmanual on **wage differentials** and **equal productivity**
+:::
+
+```{=html}
+<div class="ue" style="height: 380px;">
+  <svg viewBox="0 0 1300 380" width="1300" height="380" style="position: absolute; left: 0; top: 0; overflow: visible;" aria-hidden="true">
+    <g class="fragment draw" data-fragment-index="4"><path pathLength="1" d="M405 148 Q640 20 863 141" stroke="#1A1A1A" stroke-width="3" fill="none"/><path class="head" d="M875 148 L855 147 L863 131 Z" fill="#1A1A1A" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="5"><path pathLength="1" d="M875 242 Q640 370 417 249" stroke="#DF5541" stroke-width="3" fill="none"/><path class="head" d="M405 242 L425 243 L417 259 Z" fill="#DF5541" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="6"><path pathLength="1" d="M870 195 L452 195" stroke="#DF5541" stroke-width="20" fill="none"/><path class="head" d="M410 195 L456 167 L456 223 Z" fill="#DF5541" stroke="none"/></g>
+  </svg>
+  <div class="ubox u-core fragment" data-fragment-index="1" data-id="ue-cw" style="left: 0; top: 30px; width: 240px; height: 95px;">Wage: 20$ / hour<br>100 hrs → Machine</div>
+  <div class="unode u-core fragment" data-fragment-index="1" data-id="ue-core" style="left: 260px; top: 150px; width: 140px; height: 90px;">Core</div>
+  <div class="ubox u-peri fragment" data-fragment-index="2" data-id="ue-pw" style="left: 1060px; top: 30px; width: 240px; height: 95px;">Wage: 2$ / hour<br>100 hrs → 1t Coffee</div>
+  <div class="unode u-peri fragment" data-fragment-index="2" data-id="ue-peri" style="left: 880px; top: 150px; width: 170px; height: 90px;">Periphery</div>
+  <div class="ulab fragment late" data-fragment-index="4" data-id="ue-top" style="left: 400px; top: 0; width: 480px; color: #00395B;">One machine a $ 2000<br>(100 hours embodied)</div>
+  <div class="ulab fragment late" data-fragment-index="5" data-id="ue-bot" style="left: 400px; top: 318px; width: 480px; color: #DF5541;">10 tons of coffee: $ 2000<br>(1000 hours embodied)</div>
+  <div class="ulab fragment late" data-fragment-index="6" data-id="ue-net" style="left: 480px; top: 138px; width: 380px; color: #DF5541;">Net transfer: 900 hrs</div>
+</div>
+```
+
+## Unequal exchange {auto-animate="true" auto-animate-id="ue"}
+
+<!-- On entry the wage boxes grow into the two production profiles. Build:
+     the machine, the coffee, the net transfer, as before. -->
+
+::: {.nonincremental}
+- **Marxism**: trade structurally unequal → trade **instrument of
+  exploitation**
+- Different views on this structural inequality within Marxism:
+  - Amin on **productivity differentials** and **monopolies**
+:::
+
+```{=html}
+<div class="ue" style="height: 380px;">
+  <svg viewBox="0 0 1300 380" width="1300" height="380" style="position: absolute; left: 0; top: 0; overflow: visible;" aria-hidden="true">
+    <g class="fragment draw" data-fragment-index="1"><path pathLength="1" d="M405 148 Q640 0 863 141" stroke="#1A1A1A" stroke-width="3" fill="none"/><path class="head" d="M875 148 L855 146 L865 131 Z" fill="#1A1A1A" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="2"><path pathLength="1" d="M875 242 Q640 370 417 249" stroke="#DF5541" stroke-width="3" fill="none"/><path class="head" d="M405 242 L425 243 L417 259 Z" fill="#DF5541" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="3"><path pathLength="1" d="M870 195 L452 195" stroke="#DF5541" stroke-width="20" fill="none"/><path class="head" d="M410 195 L456 167 L456 223 Z" fill="#DF5541" stroke="none"/></g>
+  </svg>
+  <div class="ubox u-core tall" data-id="ue-cw" style="left: 0; top: 0; width: 235px; height: 380px;"><div><strong>Productivity: high</strong><br>(1 unit / 50h)<br>Wage: 20$ / hour<br><strong>Advanced technology</strong><br>50 hrs → Machine<br><strong>Monopoly markets</strong></div></div>
+  <div class="unode u-core" data-id="ue-core" style="left: 260px; top: 150px; width: 140px; height: 90px;">Core</div>
+  <div class="ubox u-peri tall" data-id="ue-pw" style="left: 1065px; top: 0; width: 235px; height: 380px;"><div><strong>Productivity: Low</strong><br>(1 unit / 200 h)<br>Wage: 2$ / hour<br><strong>Old technology</strong><br>200 hrs → 1t Coffee<br><strong>Competitive markets</strong></div></div>
+  <div class="unode u-peri" data-id="ue-peri" style="left: 880px; top: 150px; width: 170px; height: 90px;">Periphery</div>
+  <div class="ulab fragment late" data-fragment-index="1" style="left: 400px; top: -14px; width: 480px; color: #00395B;">1 machine for $ 2000<br>(50 hours embodied + monopoly markup)</div>
+  <div class="ulab fragment late" data-fragment-index="2" style="left: 400px; top: 318px; width: 480px; color: #DF5541;">5t of coffee for $ 2000<br>(1000 hours embodied, competitive price)</div>
+  <div class="ulab fragment late" data-fragment-index="3" style="left: 470px; top: 106px; width: 400px; color: #DF5541;">Net transfer: 950 hrs +<br>$ 1000 monopoly rent</div>
+</div>
+```
+
+## Unequal exchange
+
+<!-- The bullets; then the table row by row: label with Emmanuel's cell,
+     then Amin's (.rowbuild); the box last. -->
+
+- **Marxism**: trade structurally unequal → trade **instrument of
+  exploitation**
+
+- Different views on this structural inequality within Marxism:
+
+::: {.bigtable .rowbuild .headlate style="width: 86%; margin: -0.4em auto 0; font-size: 0.92em;"}
+|                      |             Emmanuel              |                  Amin                   |
+|:---------|:---------------:|:---------------:|
+| **Productivity**     | [Equal (100 hrs/unit both)]{.fragment} | [Unequal (periphery 4× worse)]{.fragment} |
+| **Wages**            | [Unequal (\$2 vs \$20)]{.fragment}  | [Unequal (\$2 vs \$20)]{.fragment}        |
+| **Market structure** | [Both competitive]{.fragment}     | [Core monopoly, periphery competitive]{.fragment} |
+| **Net transfer**     | [900 labor hours]{.fragment}      | [950 labor hours + \$1,000 rent]{.fragment} |
+| **Solution**         | [Raise periphery wages]{.fragment} | [Transform production + break monopolies]{.fragment} |
+:::
+
+::: {.fragment style="text-align: center; margin-top: 0.5em;"}
+[**Other variants:** Prebisch-Singer, Unequal Ecological Exchange,…]{.fbox style="font-weight: 400;"}
+:::
+
+## The practical implication {.dense}
+
+<!-- Build: the bullets, then the three strategies one by one (DOM order). -->
+
+- Common theme: **development and underdevelopment structurally linked**
+  - Colonial dimension of primitive accumulation
+  - World Systems Theory
+  - Unequal exchange
+
+- What is the policy implication?
+
+::: {.grid3 style="gap: 0 1.4em; margin-top: 0.2em;"}
+::: {.cap .fragment style="padding: 0.4em 0.8em;"}
+[Selective delinking (Amin)]{.caphead}
+
+::: {.small .nonincremental}
+- Reduce dependence on core markets, technology, capital
+- Reorient economy toward internal market
+- Selective integration (South-South trade, strategic sectors)
+:::
+:::
+
+::: {.cap .fragment style="padding: 0.4em 0.8em;"}
+[Radical break (Frank)]{.caphead}
+
+::: {.small .nonincremental}
+- Complete delinking from capitalist world system
+- Revolution to eliminate capitalist class relations
+- Overcome development of underdevelopment by system change
+:::
+:::
+
+::: {.cap .fragment style="padding: 0.4em 0.8em;"}
+[Pragmatic reform (ECLA)]{.caphead}
+
+::: {.small .nonincremental}
+- Strategic state intervention and industrial policy
+- Protect infant industries
+- Diversify production away from primary commodities
+- Regional integration
+- *See next topic*
+:::
+:::
+:::
+
+## Dependency Theory {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+::: {.divquote}
+“[dependency is] a situation in which the economy of certain countries is
+conditioned by the development and expansion of another.”
+
+[Dos Santos (1970, p. 231)]{.qby}
+:::
+
+## From Europe to Latin America {.dense}
+
+<!-- Build: the bullets; CEPAL and Prebisch come with the origin, Frank and
+     Furtado with the focus on the Global South (.cue1/.oncue1,
+     .cue2/.oncue2). -->
+
+::: {.subhead}
+Dependency theory
+:::
+
+::: {.columns}
+::: {.column width="58%"}
+- Origin: **Latin America** in the 50s and 60s[]{.cue1}
+- Response to the failure of Latin American countries to ‘catch-up’
+- Context: **crises** in the 1920s, dependence on colonial states
+- Focus: **Global South**[]{.cue2}
+  - Critique of modernisation → **interdependencies** matter
+- Development and underdevelopment two sides of the same coin
+- Periphery not ‘behind’ but **structurally subordinated**
+:::
+
+::: {.column width="42%"}
+::: {.facegrid}
+::: {.oncue1}
+![](assets/logo-cepal.jpg){style="width: 250px; height: 133px; margin: 0;" fig-alt="Logo of the United Nations Economic Commission for Latin America and the Caribbean"}
+
+CEPAL, founded in 1948
+:::
+
+::: {.oncue1}
+![](assets/portrait-prebisch.jpg){.portrait fig-alt="Raúl Prebisch"}
+
+Raul Prebisch
+:::
+
+::: {.oncue2}
+![](assets/portrait-frank.jpg){.portrait fig-alt="André Gunder Frank"}
+
+André Gunder Frank
+:::
+
+::: {.oncue2}
+![](assets/portrait-furtado.jpg){.portrait fig-alt="Celso Furtado"}
+
+Celso Furtado
+:::
+:::
+:::
+:::
+
+::: {.source}
+Images: sources to be added.
+:::
+
+## Exercise II: Contemporary Patterns of Exploitation {.dense}
+
+<!-- Build in DOM order; the question list arrives as one block. -->
+
+- Stay in your groups of 3-4 students, follow instructions from webpage
+
+- Your task: Choose a case using the theoretical tools from today’s lecture
+  - Lithium Extraction in Chile, Vietnamese Electronics Manufacturing,
+    Digital Platform Labor in Kenya
+
+- Be **selective** about the key questions for your case:
+
+::: {.columns .fragment style="width: 70%; margin: -0.6em auto 0.6em;"}
+::: {.column width="50%"}
+::: {.small .nonincremental}
+- Primitive Accumulation / Accumulation by Dispossession
+- Surplus extraction
+:::
+:::
+
+::: {.column width="50%"}
+::: {.small .nonincremental}
+- Core-Periphery relations
+- Unequal exchange
+- Structural heterogeneity
+- Contradictions
+:::
+:::
+:::
+
+- Present your **preliminary results** in class afterwards
+
+- Do the remaining exercises and follow-up questions for further training
+
+## Summary and conclusion {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## Summary and conclusion
+
+<!-- The table builds row by row: label with the mainstream cell, then the
+     Marxist cell (.rowbuild); the conclusion line last. -->
+
+::: {.bigtable .rowbuild style="width: 88%; margin: 0 auto;"}
+|                         |          Mainstream (NIE)          |                 Marxism                  |
+|:---------|:---------------:|:---------------:|
+| **Development is…**     | [Universal stages all can follow]{.fragment} | [Relational process:<br>Development ↔ Underdevelopment]{.fragment} |
+| **Key problem**         | [Bad institutions, low capital]{.fragment} | [Exploitation,<br>unequal power relations]{.fragment} |
+| **Global economy**      | [Mutually beneficial integration]{.fragment} | [Hierarchical system<br>(core *needs* periphery)]{.fragment} |
+| **Poor countries are…** | [Lagging behind]{.fragment}        | [Subordinated,<br>structurally exploited]{.fragment} |
+| **Solution**            | [Global Standard Institutions]{.fragment} | [Transform power relations,<br>strategic delinking]{.fragment} |
+:::
+
+::: {.arrow .lg .fragment style="text-align: center; margin-top: 0.6em;"}
+Distinct vantage points, distinct conclusions
+:::
+
+## Summary and conclusion {.dense}
+
+<!-- Table row by row as before (.rowbuild), then the bullets. -->
+
+::: {.subhead}
+What’s at stake: development policy in general
+:::
+
+::: {.bigtable .rowbuild style="width: 84%; margin: -0.4em 0 0.6em 0; font-size: 0.86em;"}
+|                |              Mainstream (NIE)              |                    Marxism                     |
+|:-------|:----------------:|:----------------:|
+| **Focus**      | [Governance reforms, property rights, trade liberalization]{.fragment} | [Power relations, class struggle, structural transformation]{.fragment} |
+| **Assumption** | [System can work for all with right institutions]{.fragment} | [System structured to benefit some at expense of others]{.fragment} |
+| **Blame**      | [Poor governance, corruption, "backward" culture]{.fragment} | [Capitalist exploitation, colonial legacies, ongoing imperialism]{.fragment} |
+| **Solution**   | [Technical fixes, institutional transplants]{.fragment} | [Political mobilization, system change, or strategic delinking]{.fragment} |
+:::
+
+- The Stakes are High
+  - Theory shapes **international institutions** (WTO, IMF, World Bank)
+  - Influences national **development strategies**
+  - Determines whose **interests** are served
+
+## Appendix: More details on dependency theory {.divider background-color="#00395B"}
+
+::: {.secnum}
+A
+:::
+
+## Dependency theory
+
+<!-- Build: the three dimensions one by one, then the lock-in. -->
+
+::: {.subhead}
+Key analytical dimensions
+:::
+
+::: {.dim3 style="font-size: 1.12em;"}
+::: {.dim .fragment}
+[Structural heterogeneity]{.dhead}
+[\[within periphery\]]{.dsub}
+
+[● Dual economy problem:]{.dlead}
+
+::: {.dpair}
+::: {.dcell .d-blue}
+[Modern export enclave]{.dh}
+
+- High productivity
+- Foreign owned
+- Capital-intensive
+:::
+
+::: {.dcell .d-green}
+[Traditional subsistence]{.dh}
+
+- Low productivity
+- Rather isolated
+- Labor surplus
+:::
+:::
+
+[● Surplus extracted, not reinvested locally]{.dfoot}
+:::
+
+::: {.dim .fragment}
+[Tech. dependence]{.dhead}
+[\[Core ↔ Periphery\]]{.dsub}
+
+::: {.dpair}
+::: {.dcell .d-navy}
+[Core]{.dh}
+
+- Capital-intensive
+- High complexity
+- Self-accelerating innovation
+:::
+
+::: {.dcell .d-red}
+[Periphery]{.dh}
+
+- Labor-intensive
+- Low complexity
+- No autonomous innovation
+:::
+:::
+
+[● Permanent technology gap]{.dfoot}
+:::
+
+::: {.dim .fragment}
+[ToT deterioration]{.dhead}
+[\[Core ↔ Periphery\]]{.dsub}
+
+::: {.dpair}
+::: {.dcell .d-navy}
+[Core Exports]{.dh}
+
+- Manufactured goods
+- High income elasticity
+- Monopoly markets
+- Prices tend to rise
+:::
+
+::: {.dcell .d-red}
+[Periphery Exports]{.dh}
+
+- Primary goods
+- Low income elasticity
+- Competitive markets
+- Prices tend to fall
+:::
+:::
+
+[● ToT ↓, export more to import same amount]{.dfoot}
+:::
+:::
+
+::: {.fragment style="text-align: center; margin-top: 0.5em;"}
+[→ Structural lock-in: Periphery trapped in subordinate position]{.fbox .solid style="font-size: 1.05em; padding: 0.3em 0.8em;"}
+:::
+
+## Dependency theory {.dense}
+
+<!-- Build: the definition with the chart; Periphery, Core; then 1950,
+     2000, and the conclusion (DOM order). -->
+
+::: {.subhead}
+The Prebisch-Singer hypothesis
+:::
+
+::: {.columns}
+::: {.column width="58%"}
+- Terms-of-Trade: $\dfrac{p_{Exports}}{p_{Imports}} \times 100$
+  - Small ToT: export more to import same amount
+:::
+
+::: {.column width="42%"}
+::: {.sidepic style="margin-top: -4.6em;"}
+[Primary commodity price index]{style="font-size: 0.6em; color: #6F6F6F;"}
+
+![](assets/chart-hallam-commodity-prices.png){style="width: 470px; margin: 0 auto;" fig-alt="Line chart of a primary commodity price index, 1900 to 2010, falling from about 140 to about 60 with a downward trend line"}
+
+[Hallam (2018)](https://openknowledge.fao.org/server/api/core/bitstreams/b9fa5926-8ae6-4f01-aa46-f1f8b2163a19/content)
+:::
+:::
+:::
+
+::: {.columns style="margin-top: -0.4em;"}
+::: {.column .fragment width="50%"}
+::: {.colhead style="color: #DF5541; font-size: 1.2em; margin-bottom: 0.3em;"}
+Periphery: Primary Commodities
+:::
+
+::: {.nonincremental}
+- Income rises → Demand rises slowly (small $\eta_I$ )
+- Competitive markets & weak labor
+- Productivity gains → [Prices fall]{style="color: #DF5541;"}
+:::
+:::
+
+::: {.column .fragment width="50%"}
+::: {.colhead style="font-size: 1.2em; margin-bottom: 0.3em;"}
+Core: Manufactured Goods
+:::
+
+::: {.nonincremental}
+- Income rises → Demand rises quickly (high $\eta_I$ )
+- Monopoly power + Strong unions
+- Productivity gains → **Prices stable/rise**
+:::
+:::
+:::
+
+::: {.flow style="margin-top: 0;"}
+[1950[100 t of coffee ~ 10 tractors]{.fsub .grey}]{.fbox .wide .fragment} [2000[100 t of coffee ~ 5 tractors]{.fsub .grey}]{.fbox .wide .fragment} [[➡]{.farr style="font-size: 2.4em;"} [Growing effort for<br>same import]{style="font-weight: 700; color: #00395B; text-align: center;"}]{.fragment style="display: inline-flex; align-items: center; gap: 0.6em;"}
+:::
+
+## Dependency theory {.dense}
+
+<!-- Build: the lead bullet; each contribution, then its critique; then the
+     closing bullets (DOM order). -->
+
+::: {.subhead}
+Contemporary relevance
+:::
+
+- Two key contributions against dominant view on development:
+
+::: {.contrib}
+[Development in LA only understandable against the historical genesis of dependency, especially through colonialism]{.fbox .fragment}
+[[➡]{.farr} [Critique of<br>positivist research approach]{.ctext}]{.fragment .cpair}
+[The unequal relationships between core and periphery countries determine the development prospects of the latter]{.fbox .fragment}
+[[➡]{.farr} [Critique of<br>methodological nationalism]{.ctext}]{.fragment .cpair}
+:::
+
+- Ongoing and active research program
+
+- Many extensions and triangulation with other research programs:
+  - Unequal ecological exchange and sustainability studies
+
+<!-- End of deck. -->
