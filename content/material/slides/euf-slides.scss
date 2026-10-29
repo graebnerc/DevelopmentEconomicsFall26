@@ -852,6 +852,286 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .slides section .lead p { font-size: 1.2em; margin: 0.2em 0; }
 .reveal .slides section.dense .lead p { font-size: 1.1em; }
 
+// ---- added for L07/L08 (Marxism, global political economy) -----------------
+// Deck-agnostic like the L05/L06 block; nothing below changes how the
+// earlier decks render.
+
+// A filled variant of .fbox (the master's navy concept labels), and a
+// second line inside any .fbox: italic on the filled box, grey on the
+// outlined one ([Title[sub]{.fsub .grey}]{.fbox}). .wide pads a box for a
+// two-line label.
+.reveal .fbox.solid { background: $euf-blue; color: #FFFFFF; }
+.reveal .fbox .fsub {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 0.8em;
+  margin-top: 0.1em;
+}
+.reveal .fbox.solid .fsub { color: #DCE6EE; }
+.reveal .fbox .fsub.grey { color: $euf-gray; font-style: normal; }
+.reveal .fbox.wide { padding: 0.55em 1.4em; min-width: 9em; }
+
+// The sequence of modes of production (L07): absolutely placed boxes on a
+// 1400 px stage, so that auto-animate can carry them from one slide to the
+// next. .sbox is a box, .stage the two-line version, .slabel the grey label
+// over an arrow, .slabel-on the blue copy that a fragment lays over it, and
+// .sfat the fat arrow of the mainstream chain.
+.reveal .stages { position: relative; width: 1400px; margin: 0 auto; }
+.reveal .stages .sbox {
+  position: absolute;
+  border: 2px solid $euf-blue;
+  color: $euf-blue;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+.reveal .stages .sbox.stage { width: 330px; height: 150px; font-weight: 700; }
+.reveal .stages .sbox em { font-size: 0.72em; font-weight: 700; margin-top: 0.15em; }
+.reveal .stages .slabel {
+  position: absolute;
+  width: 200px;
+  text-align: center;
+  color: $euf-gray;
+  font-size: 0.95em;
+  line-height: 1.25;
+}
+.reveal .stages .slabel-on {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  color: $euf-blue;
+  font-weight: 700;
+}
+.reveal .stages .sfat {
+  position: absolute;
+  color: $euf-blue;
+  font-size: 2.2em;
+  line-height: 1;
+}
+
+// Tables that build row by row without fragment indices, so they can stay
+// pipe tables: wrap in ::: {.bigtable .rowbuild} and write each data cell as
+// [text]{.fragment}. A row stays hidden until its first fragment shows, so
+// the row label arrives with it. .headlate holds the header back until the
+// first row arrives.
+.reveal .rowbuild tbody tr { opacity: 0; transition: opacity 0.2s; }
+.reveal .rowbuild tbody tr:has(.fragment.visible) { opacity: 1; }
+.reveal .rowbuild.headlate thead { opacity: 0; transition: opacity 0.2s; }
+.reveal .rowbuild.headlate:has(.fragment.visible) thead { opacity: 1; }
+.reveal .rowbuild td { vertical-align: middle; }
+// Collapsed borders belong to the table, not the row, so opacity does not
+// hide them: the rules of a hidden row (and a held-back header) go clear.
+// A group label row with no fragments of its own (L07, "Relations of
+// production:") arrives together with the row below it.
+.reveal .rowbuild tbody tr:not(:has(.fragment.visible)):not(:has(+ tr .fragment.visible)) td { border-color: transparent !important; }
+.reveal .rowbuild tbody tr:not(:has(.fragment)):has(+ tr .fragment.visible) { opacity: 1; }
+.reveal .rowbuild.headlate:not(:has(.fragment.visible)) th { border-color: transparent; }
+
+// Something that appears together with a list item, again without
+// fragment indices: end the item with an empty []{.cue1} and give the
+// element .oncue1 (likewise cue2/oncue2). Works for tight and loose lists.
+.reveal .oncue1, .reveal .oncue2 { opacity: 0; transition: opacity 0.2s; }
+.reveal section:has(li.visible > .cue1, li.visible > p > .cue1) .oncue1,
+.reveal section:has(li.visible > .cue2, li.visible > p > .cue2) .oncue2 { opacity: 1; }
+
+// A centred block holding a left-aligned list at body-copy size (L07,
+// the Marxist questions on the puzzle slide).
+.reveal .qlist { display: inline-block; text-align: left; }
+.reveal .slides section .qlist ul { margin: 0; }
+.reveal .slides section .qlist ul > li { font-size: 1em; margin-bottom: 0.4em; }
+
+// Two boxes spread apart in a .flow row, and a larger box size.
+.reveal .flow.spread p { gap: 4em; }
+.reveal .fbox.lg { font-size: 1.2em; padding: 0.6em 1.6em; min-width: 12em; }
+
+// Arrows that start drawing a moment after their click, so that the label
+// above shows first (.delayed), and the box that follows the arrow (.later).
+.reveal .draw.delayed.visible path:not(.head) { transition-delay: 0.3s; }
+.reveal .draw.delayed.visible .head { transition-delay: 0.9s; }
+.reveal .slides section .fragment.later.visible { transition-delay: 1.0s; }
+
+// A quotation under the title of a divider (L08, "Dependency Theory").
+.reveal section.divider .divquote {
+  color: #FFFFFF;
+  font-size: 0.95em;
+  line-height: 1.45;
+  max-width: 78%;
+  margin-top: 1.4em;
+}
+.reveal section.divider .divquote p { margin: 0; }
+.reveal section.divider .divquote .qby {
+  display: block;
+  color: $euf-steel;
+  font-size: 0.7em;
+  font-weight: 700;
+  margin-top: 0.5em;
+}
+
+// Text that gets struck through on a click (L08): wrap the phrase in
+// <span class="strikeable"> and end it with <span class="strike fragment">;
+// the line draws from left to right. .done is the struck state without a
+// build, for the follow-up slide.
+.reveal .strikeable { position: relative; display: inline-block; }
+.reveal .strikeable .strike {
+  position: absolute;
+  left: 0;
+  top: 54%;
+  height: 2px;
+  width: 0;
+  background: currentColor;
+  transition: width 0.5s ease-in-out, opacity 0.1s;
+}
+.reveal .strikeable .strike.visible,
+.reveal .strikeable .strike.done { width: 100%; opacity: 1; visibility: visible; }
+
+// The pale box beside a dark one: an argument set aside for now (L08).
+.reveal .fbox.pale { border-color: #8FBBD9; color: #5E9FCB; }
+.reveal .colboxes { width: 1360px; margin: 0.2em auto 0; }
+.reveal .colboxes p { display: flex; justify-content: space-between; margin: 0; }
+.reveal .colboxes .fbox { width: 520px; font-size: 1.0em; padding: 0.5em 0.7em; }
+
+// The three-column box under it (overproduction / profit rate / raw
+// materials). Small grey lists, a bold head per column. Its first paragraph
+// is the arrow from the box above ([↓]{.carrow}), placed over the frame.
+.reveal .contra {
+  position: relative;
+  margin-top: 1.9em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 1.4em;
+  border: 1.5px solid $euf-blue;
+  padding: 0.5em 1em 0.2em;
+}
+.reveal .contra > p:first-child { position: absolute; left: 1090px; top: -1.75em; margin: 0; }
+.reveal .contra .carrow { color: #000000; font-size: 1.5em; line-height: 1; }
+.reveal .contra .chead { display: block; font-weight: 700; color: $euf-blue; text-align: center; font-size: 0.9em; margin-bottom: 0.2em; }
+.reveal .slides section .contra ul { margin: 0; }
+.reveal .slides section .contra ul > li { font-size: 0.72em; color: $euf-gray; margin-bottom: 0.2em; line-height: 1.3; }
+
+// Roadmap (L08): grey mechanism boxes around the blue common theme.
+.reveal .roadmap { position: relative; width: 1400px; margin: 0 auto; }
+.reveal .roadmap .rbox {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid $euf-gray;
+  color: $euf-gray;
+  font-size: 1.3em;
+  line-height: 1.25;
+  padding: 0 0.6em;
+}
+.reveal .roadmap .rbox.theme { border-color: $euf-blue; color: $euf-blue; font-weight: 700; font-size: 1.15em; }
+.reveal .roadmap .rarr { position: absolute; color: $euf-gray; font-size: 2.6em; line-height: 1; }
+
+// World Systems diagram (L08): three rounded boxes on a 1400 px stage, an
+// SVG arrow layer underneath, absolutely placed labels (.wlab).
+.reveal .wst { position: relative; width: 1400px; margin: 0 auto; }
+.reveal .wst .wbox {
+  position: absolute;
+  border-radius: 14px;
+  color: #FFFFFF;
+  padding: 0.3em 0.9em;
+  overflow: hidden;
+}
+.reveal .wst .w-core { background: $euf-blue; }
+.reveal .wst .w-semi { background: #B5701B; }
+.reveal .wst .w-peri { background: $euf-red; }
+.reveal .wst .wtitle { text-align: center; font-weight: 700; font-size: 1.2em; line-height: 1.25; }
+.reveal .wst .wbox.flat { display: flex; align-items: center; justify-content: center; }
+.reveal .slides section .wst ul.wlist { margin: 0.1em 0 0 0.6em; }
+.reveal .slides section .wst ul.wlist > li {
+  color: #FFFFFF;
+  font-size: 0.82em;
+  line-height: 1.3;
+  margin-bottom: 0.05em;
+}
+.reveal .wst .wlab {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.68em;
+  line-height: 1.2;
+}
+
+// Unequal exchange diagrams (L08): node boxes, side boxes, labels.
+.reveal .ue { position: relative; width: 1300px; margin: 0.2em auto 0; }
+.reveal .ue .unode, .reveal .ue .ubox, .reveal .ue .ulab { position: absolute; }
+.reveal .ue .unode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: 10px;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.reveal .ue .ubox {
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 0.3em 0.5em;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+.reveal .ue .ubox.tall { display: flex; align-items: center; }
+.reveal .ue .ubox strong { color: inherit; }
+.reveal .ue .u-core { border-color: $euf-blue; color: $euf-blue; }
+.reveal .ue .u-peri { border-color: $euf-red; color: $euf-red; }
+.reveal .ue .ulab { text-align: center; font-weight: 700; font-size: 0.9em; line-height: 1.3; }
+
+// Captioned faces in a two-by-two grid beside a list (L08, dependency).
+.reveal .facegrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em 1em;
+  justify-items: center;
+  text-align: center;
+}
+.reveal .facegrid p { margin: 0; }
+.reveal .facegrid img.portrait { width: 190px; height: 190px; margin: 0 auto; }
+.reveal .facegrid p + p { color: $euf-gray; font-size: 0.6em; margin-top: 0.25em; }
+
+// Three framed dimensions, each with a pair of coloured cells (L08,
+// appendix).
+.reveal .dim3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 0.9em; }
+.reveal .dim3 .dim { border: 1.5px solid $euf-gray; padding: 0.3em 0.5em 0.4em; text-align: center; }
+.reveal .dim3 .dim > p { margin: 0; }
+.reveal .dim3 .dhead { display: block; color: $euf-gray; font-weight: 700; font-size: 1.05em; }
+.reveal .dim3 .dsub { display: block; color: $euf-gray; font-size: 0.75em; margin-bottom: 0.3em; }
+.reveal .dim3 .dlead, .reveal .dim3 .dfoot { display: block; color: $euf-gray; font-size: 0.8em; text-align: left; }
+.reveal .dim3 .dfoot { margin-top: 0.4em; }
+.reveal .dim3 .dpair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; }
+.reveal .dim3 .dcell { border: 2px solid; border-radius: 8px; padding: 0.2em 0.3em; text-align: left; }
+.reveal .dim3 .dcell p { margin: 0; }
+.reveal .dim3 .dh { display: block; text-align: center; font-weight: 700; font-size: 0.85em; line-height: 1.2; margin-bottom: 0.2em; }
+.reveal .slides section .dim3 .dcell ul { margin: 0 0 0 0.9em; }
+.reveal .slides section .dim3 .dcell ul > li { font-size: 0.68em; line-height: 1.25; margin-bottom: 0.15em; color: inherit; }
+.reveal .dim3 .d-blue  { border-color: #5E9FCB; color: #5E9FCB; }
+.reveal .dim3 .d-green { border-color: #5DB660; color: #3E8E41; }
+.reveal .dim3 .d-navy  { border-color: $euf-blue; color: $euf-blue; }
+.reveal .dim3 .d-red   { border-color: $euf-red; color: $euf-red; }
+
+// Contribution → critique rows (L08): box, arrow, text.
+.reveal .contrib p {
+  display: grid;
+  grid-template-columns: 680px auto;
+  gap: 0.5em 1.2em;
+  align-items: center;
+  margin: 0.2em 0 0.9em 0;
+}
+.reveal .contrib .fbox { font-weight: 400; font-size: 1.0em; }
+.reveal .contrib .cpair { display: inline-flex; align-items: center; gap: 0.8em; }
+.reveal .contrib .farr { font-size: 2.2em; }
+.reveal .contrib .ctext { text-align: center; font-size: 1.1em; line-height: 1.3; }
+
 // Four recap columns in one row: a box with the case, then a short list
 // (L06 recap of NIE).
 .reveal .recap4 {
