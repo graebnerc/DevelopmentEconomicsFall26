@@ -304,7 +304,7 @@ Here you also find a possible '[solution](content/material/s_08_Solution2.html)'
 - Wallerstein [-@wallerstein1974].
   - The foundational, readable article introducing world-systems theory, the *longue durée*, and the core/semi-periphery/periphery trichotomy. Available [online](http://rochelleterman.com/ir/sites/default/files/Wallerstein%201974.pdf).
 - Kvangraven [-@kvangraven2020].
-  - An excellent contemporary overview. It rescues dependency theory from its 1980s critics and shows its ongoing relevance as a vibrant research programme. Available [online](https://onlinelibrary.wiley.com/doi/full/10.1111/dech.12593).
+  - An excellent contemporary overview. It defends dependency theory against its 1980s critics and shows its ongoing relevance as a vibrant research program. Available [online](https://onlinelibrary.wiley.com/doi/full/10.1111/dech.12593).
 
 ## 🏆 Further Readings
 
