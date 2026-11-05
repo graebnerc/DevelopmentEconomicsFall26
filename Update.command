@@ -5,8 +5,9 @@
 #
 # It checks whether any source file (a .qmd page, a slide PDF, data, the
 # stylesheets, the bibliography, _quarto.yml, ...) has changed since the last
-# successful deployment. If so, it renders the site and pushes it straight to
-# Netlify with `quarto publish netlify`.
+# successful deployment. If so, it renders the site, removes the speaker notes
+# from the online copies of the slides (strip-notes.py) and pushes the result
+# straight to Netlify with `quarto publish netlify`.
 #
 # The time of the last successful deployment is remembered in the file
 # .last-publish (git-ignored). Delete that file to force a full redeployment.
@@ -95,7 +96,7 @@ fi
 # --- 2. render --------------------------------------------------------------
 
 echo
-echo "${bold}[1/2] Rendering the site …${normal}"
+echo "${bold}[1/3] Rendering the site …${normal}"
 echo
 if ! quarto render; then
   echo
@@ -104,10 +105,23 @@ if ! quarto render; then
   finish 1
 fi
 
-# --- 3. publish -------------------------------------------------------------
+# --- 3. remove the speaker notes from the online copies ---------------------
+
+# Only the copies in _site are changed; the decks in content/material/slides
+# keep their notes for giving the lecture. Any failure stops the upload.
+echo
+echo "${bold}[2/3] Removing speaker notes from the online slides …${normal}"
+echo
+if ! python3 strip-notes.py; then
+  echo
+  echo "${bold}✗ The speaker notes could not be removed — nothing was published.${normal}"
+  finish 1
+fi
+
+# --- 4. publish -------------------------------------------------------------
 
 echo
-echo "${bold}[2/2] Publishing to Netlify …${normal}"
+echo "${bold}[3/3] Publishing to Netlify …${normal}"
 echo
 
 PUBLISH_ARGS="--no-render --no-browser"

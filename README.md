@@ -54,8 +54,13 @@ The manual equivalent is:
 
 ```bash
 quarto render
-quarto publish netlify
+python3 strip-notes.py
+quarto publish netlify --no-render
 ```
+
+Keep `strip-notes.py` and `--no-render`: the script removes the speaker notes
+from the deck copies in `_site/`, and a publish that renders again brings them
+back.
 
 The Netlify site id and URL are stored in `_publish.yml`. Source changes should
 still be committed and pushed to GitHub — the repository remains the archive of

@@ -14,7 +14,6 @@ This repo started from a generic academic-course template (see `README.md` for w
 quarto preview        # Live-reloading local preview (use during editing)
 quarto render         # Build the full site into _site/
 quarto render content/material/s_07_Marxism.qmd   # Render a single page
-quarto publish netlify   # Publish to Netlify (target in _publish.yml)
 ```
 
 Deployment is **CLI-driven, not GitHub-driven**: Netlify is not connected to the
@@ -22,7 +21,10 @@ repository, and `_site/` is gitignored. Two double-clickable wrapper scripts sit
 in the repo root:
 
 - `Update.command` — detects changed sources (compared against the `.last-publish`
-  stamp), then runs `quarto render` and `quarto publish netlify --no-render`.
+  stamp), then runs `quarto render`, `strip-notes.py` and `quarto publish netlify
+  --no-render`. `strip-notes.py` removes the speaker notes from the deck copies in
+  `_site/`, so always publish through this script: a bare `quarto publish netlify`
+  puts the notes online. The decks in `content/material/slides/` keep their notes.
 - `PublishSlides.command` — toggles the slide download link on a session page.
 
 There is no test suite or linter — "building" means rendering with Quarto. Renders execute embedded R, so an R toolchain with the `renv` library restored (`R -e 'renv::restore()'`) is required for pages that contain `{r}` code chunks.

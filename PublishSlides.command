@@ -30,8 +30,9 @@
 # Before running this for an HTML deck, render it:
 #   quarto render content/material/slides/DevEcon26_LNN_Name.qmd
 #
-# After running this script, re-render and publish the site:
-#   quarto render && quarto publish netlify
+# After running this script, re-render and publish the site by double-clicking
+# Update.command. Not by hand with `quarto publish netlify`: that would skip
+# strip-notes.py and put the speaker notes online.
 
 cd "$(dirname "$0")" || exit 1
 
@@ -285,8 +286,8 @@ done
 
 if [ "$changed" -eq 1 ]; then
   echo
-  echo "${bold}Done.${normal} Now build and publish the site:"
-  echo "    quarto render && quarto publish netlify"
+  echo "${bold}Done.${normal} Now build and publish the site: double-click Update.command"
+  echo "(it also removes the speaker notes from the online slides)"
   echo "…and commit the changed .qmd files."
 fi
 
