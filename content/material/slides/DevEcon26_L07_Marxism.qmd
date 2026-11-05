@@ -313,10 +313,29 @@ Luxemburg [-@luxemburg1913]; Lenin [-@lenin1916]. Spatial fix: Harvey
 [-@lapavitsas2013].
 :::
 
+::: {.notes}
+**Overproduction and realization.** Surplus value only becomes profit once the
+goods are sold at a profitable price. Competition pushes every firm to expand,
+but nothing coordinates this with what the market absorbs at a profit. So unsold
+goods and idle factories can coexist with unmet needs: too much relative to
+profitable sale, not to human needs. Not simply "workers cannot buy what they
+produce": demand also comes from capitalists' investment and consumption.
+
+**Why is fictitious capital a tendency, not a solution?** It looks like a way
+out: capital without a profitable productive outlet can buy shares and bonds
+instead. But these are only claims on surplus value not yet produced; buying
+them creates none. Their prices can run ahead of what production can deliver,
+and credit feeds further overexpansion. When the expected income does not
+arrive, prices collapse and defaults hit production. So it postpones the profit
+problem and enlarges it.
+:::
+
 ## Competition pushes the profit rate down {.dense}
 
-<!-- Build: the first bullet with the formula and its legend, the causal
-     chain link by link, then the remaining bullets (DOM order). -->
+<!-- Build: the first bullet with the formula and its legend, then one click
+     per legend line: the line and its variables in the formula light up in
+     the same colour, and the previous highlight goes (.hlvar in the SCSS).
+     Then the causal chain link by link and the remaining bullets (DOM order). -->
 
 ::: {.subhead}
 The falling rate of profit
@@ -327,17 +346,17 @@ The falling rate of profit
 ::: {.columns .fragment style="align-items: center; margin: -0.6em 0 0.2em 0;"}
 ::: {.column width="52%"}
 ::: {style="text-align: center; font-size: 1.15em;"}
-$r = \dfrac{s}{c+v}$ &nbsp; or &nbsp; $r = \dfrac{s/v}{c/v + 1}$
+$r = \dfrac{\class{hv-s}{s}}{\class{hv-c}{c}+\class{hv-v}{v}}$ &nbsp; or &nbsp; $r = \dfrac{\class{hv-sv}{\class{hv-s}{s}/\class{hv-v}{v}}}{\class{hv-cv}{\class{hv-c}{c}/\class{hv-v}{v}} + 1}$
 :::
 :::
 
 ::: {.column width="48%"}
 ::: {style="color: #6F6F6F; font-size: 0.72em; line-height: 1.45;"}
-$s$: surplus value (profit)<br>
-$c$: constant capital (means of production)<br>
-$v$: variable capital (wages)<br>
-$s/v$: rate of exploitation (surplus per wage)<br>
-$c/v$: capital-intensity (organic composition)
+[$s$: surplus value (profit)]{.fragment .hlvar .hv-s}<br>
+[$c$: constant capital (means of production)]{.fragment .hlvar .hv-c}<br>
+[$v$: variable capital (wages)]{.fragment .hlvar .hv-v}<br>
+[$s/v$: rate of exploitation (surplus per wage)]{.fragment .hlvar .hv-sv}<br>
+[$c/v$: capital-intensity (organic composition)]{.fragment .hlvar .hv-cv}
 :::
 :::
 :::
@@ -370,7 +389,7 @@ replies, e.g. Kliman et al. [-@kliman2013].
 ::: {.small .nonincremental style="padding-right: 1em;"}
 [**Machinery transfers value**]{style="display: block; text-align: center; margin-bottom: 0.3em;"}
 
-- 10,000 EUR machine took 100 hours of social labor at 100 EUR to produce
+- 10,000 EUR machine took 200 hours of social labor at 50 EUR to produce
 - Transfers value gradually when used in production
 - Example: produces 1000 units before wearing out → each unit gets 10 EUR
   of value
@@ -407,6 +426,13 @@ reinvesting?
 :::
 
 ::: {#check-timer .timer seconds="120" starton="interaction"}
+:::
+
+::: {.notes}
+Rivals who keep reinvesting mechanize and cut unit costs, so they can undercut
+the capitalist who stopped. That firm loses market share and is eventually driven
+out or bought up. Competition imposes accumulation from outside: the pressure is
+structural, whatever the individual owner's greed or virtue.
 :::
 
 ## The falling rate of profit
@@ -511,7 +537,9 @@ Vladimir Ilyich Lenin<br>(1870-1924)
 :::
 
 ::: {.source}
-Photo: source to be added.
+Photo: Viktor Bulla, 1921, public domain, via
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lenin1921.jpeg);
+cropped.
 :::
 
 ## Monopoly capitalism and the engine of imperialism
@@ -553,6 +581,16 @@ Lenin [-@lenin1916], ch. VII.
 
 ::: {.source}
 Lenin [-@lenin1916], ch. VIII.
+:::
+
+::: {.notes}
+**Class struggle displaced geographically.** Superprofits buy social peace in the
+core, so revolutionary pressure there weakens. The sharpest conflict moves to the
+colonies, where exploitation is most direct. Hence the core's industrial working
+class is no longer the only agent of change: anti-colonial movements become
+central. This is why later Marxists (e.g. Fanon, Cabral, the dependency theorists
+next week) put them at the heart of their analysis. How large the labor
+aristocracy really is remains contested.
 :::
 
 ## Summary and conclusion {.divider background-color="#00395B"}

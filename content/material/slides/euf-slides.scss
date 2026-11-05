@@ -939,6 +939,27 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal section:has(li.visible > .cue1, li.visible > p > .cue1) .oncue1,
 .reveal section:has(li.visible > .cue2, li.visible > p > .cue2) .oncue2 { opacity: 1; }
 
+// Walking through a formula, one variable per click (L07): a legend line and
+// its variables in the formula light up in one colour, and the highlight goes
+// again on the next click. Legend line: [$s$: …]{.fragment .hlvar .hv-s}, which
+// stays visible and is only the click. In the formula: \class{hv-s}{s}.
+.reveal .slides section .fragment.hlvar { opacity: 1; visibility: inherit; }
+.reveal .hlvar { padding: 0.05em 0.2em; margin: 0 -0.2em; border-radius: 3px; }
+@each $name, $tint in (
+  "s":  rgba(223, 85, 65, 0.32),
+  "c":  rgba(94, 159, 203, 0.40),
+  "v":  rgba(93, 182, 96, 0.38),
+  "sv": rgba(232, 178, 45, 0.45),
+  "cv": rgba(150, 100, 190, 0.32)
+) {
+  .reveal .slides section .hlvar.hv-#{$name}.current-fragment,
+  .reveal section:has(.hlvar.hv-#{$name}.current-fragment) .MathJax .hv-#{$name},
+  .reveal section:has(.hlvar.hv-#{$name}.current-fragment) mjx-container .hv-#{$name} {
+    background-color: $tint;
+    border-radius: 3px;
+  }
+}
+
 // A centred block holding a left-aligned list at body-copy size (L07,
 // the Marxist questions on the puzzle slide).
 .reveal .qlist { display: inline-block; text-align: left; }
