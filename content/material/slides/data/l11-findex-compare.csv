@@ -1,0 +1,22 @@
+code,country,indicator,year,value,measure,block
+IND,India,account.t.d,2024,89.0248224502547,Has an account,Overall
+LIC,Low income,account.t.d,2024,46.4432333139003,Has an account,Overall
+LMC,Lower-middle income,account.t.d,2024,70.3871703678925,Has an account,Overall
+IND,India,borrow.any.t.d,2024,63.3357171020815,Borrowed any money,Overall
+LIC,Low income,borrow.any.t.d,2024,69.1770013799981,Borrowed any money,Overall
+LMC,Lower-middle income,borrow.any.t.d,2024,62.4038270809142,Borrowed any money,Overall
+IND,India,fin22b,2024,33.5180753250666,From family or friends,Source
+LIC,Low income,fin22b,2024,45.2527956205138,From family or friends,Source
+LMC,Lower-middle income,fin22b,2024,36.4226202114648,From family or friends,Source
+IND,India,fin22a,2024,14.4943733924118,From a bank or similar,Source
+LIC,Low income,fin22a,2024,5.44969804137407,From a bank or similar,Source
+LMC,Lower-middle income,fin22a,2024,12.4841235206727,From a bank or similar,Source
+IND,India,fin22c,2024,5.02372506212871,From a savings club,Source
+LIC,Low income,fin22c,2024,11.7200707583284,From a savings club,Source
+LMC,Lower-middle income,fin22c,2024,5.37873475071508,From a savings club,Source
+IND,India,fin22d,2024,30.5156329261254,For health or medical purposes,Purpose
+LIC,Low income,fin22d,2024,31.2045798628055,For health or medical purposes,Purpose
+LMC,Lower-middle income,fin22d,2024,24.1073941791734,For health or medical purposes,Purpose
+IND,India,fin22e,2024,11.7631969812673,To start or run a business,Purpose
+LIC,Low income,fin22e,2024,16.4972944607447,To start or run a business,Purpose
+LMC,Lower-middle income,fin22e,2024,11.2430733101896,To start or run a business,Purpose

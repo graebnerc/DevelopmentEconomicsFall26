@@ -1,0 +1,140 @@
+---
+title: "🗓️ Session 11: Finance and Development: Investment, Inclusion, and Vulnerability"
+date: "2026-12-04"
+date-modified: last-modified
+---
+
+## Abstract
+
+Those who need finance most pay the most for it and carry the most risk. Why? This session takes that paradox as its guiding question and follows it across three scales: the household borrowing from a moneylender, the woman taking a microloan in a joint-liability group, and the country borrowing on international capital markets. **India** serves as the running case throughout, from colonial moneylending and the nationalization of the banks in 1969 to the microfinance boom and crisis in Andhra Pradesh and the rupee's slide in the 2013 "taper tantrum".
+
+We begin with **investment**: why finance matters for development at all, why the mainstream case for financial liberalization has become more cautious ("too much finance", the IMF's turn on capital controls), and why late developers such as Korea relied on directed credit and development banks rather than on free capital markets. Two readings of the same facts frame the macro part: recent central-bank research treats volatile capital flows and dollar dominance as *frictions to be managed*, while the literature on **international financial subordination** sees them as expressions of a *hierarchy of currencies and countries*.
+
+The second part turns to **inclusion**. Poor households lead busy financial lives, and they borrow from many sources at once: banks, self-help groups, microfinance institutions, savings clubs, family, and moneylenders. We ask why formal credit markets fail them, what the randomized evaluations of microcredit found, and why critics read the same evidence as a story of **reproductive debt**: borrowing for food, health care, and school fees that generates no income to repay it. The third part, **vulnerability**, links household over-indebtedness to sovereign debt distress and shows how securitized microloans connect a Bengaluru household to institutional investors in London.
+
+The session's organizing device is a matrix that reads the same three cases through the four theoretical lenses of this course: New Institutional Economics, Original Institutional and evolutionary economics, Marxism, and dependency theory. The point is not to crown a winner, but to see what each lens makes visible, where it has little to say, and what policies follow from it. We close with an open question: can finance drive investment and inclusion without creating vulnerability?
+
+## 🖥️ Lecture Slides
+
+<!-- slides: pending -->
+*The slides will be made available here after the lecture.*
+
+## 🎯 Interactive and follow-up exercises
+
+- [Exercise 3: One fact, four lenses](/content/material/s_11_Exercise3.html)
+
+The exercise is done in groups during the lecture. Each group reads one Indian case through one theoretical lens, and together we assemble the full matrix. The remaining cells make a good follow-up exercise and exam preparation.
+
+Here you also find a possible '[solution](/content/material/s_11_Solution3.html)', although it is entirely possible to come up with a different assessment.
+
+## 📚 Mandatory Reading
+
+**Choose one pair** and read both texts before the lecture. Each pair contains one mainstream and one heterodox text on the same scale. In the group exercise, you will bring the perspective of the pair you read.
+
+### Option A: the micro pair (households and microfinance)
+
+- Banerjee and Duflo [-@banerjeeDuflo2011], chapter 7: "The Men from Kabul and the Eunuchs of India: The (Not So) Simple Economics of Lending to the Poor".
+  - The mainstream view, written for a general audience: why moneylenders charge high interest rates, what microcredit can and cannot do, and what the randomized evaluations found. Much of the evidence comes from India.
+- Shah [-@shah2025], introduction ("Fractured Lives", pp. 13–27).
+  - The heterodox view. A fair map of the debate between "decent" and "predatory" microfinance, followed by the argument that most poverty lending finances survival, not enterprise. The book is open access via the [publisher](https://doi.org/10.14361/9783839480649).
+  - Prefer something shorter? Shah's [essay in the Berliner Gazette](https://berlinergazette.de/empowering-the-wretched-of-the-earth-poverty-finance-and-the-violence-of-reproductive-debt/) [-@shah2025gazette] summarizes the argument in a few pages.
+
+### Option B: the macro pair (countries and capital flows)
+
+- Committee on the Global Financial System [-@cgfs2021], *Changing Patterns of Capital Flows*, pp. 1–2 and 16–34. Available [online](https://www.bis.org/publications/cgfs-paper-66-changing-patterns-capital-flows.pdf).
+  - The mainstream view, from central-bank economists: capital flows bring real benefits, but are driven by global "push" factors and by the "pipes" through which they travel. Policy should manage the risks rather than shut the flows down. See the glossary below for the technical terms.
+- Alami et al. [-@alami2023], "International Financial Subordination: A Critical Research Agenda", pp. 1360–1370. Available [online](https://doi.org/10.1080/09692290.2022.2098359).
+  - The heterodox view. Introduces the concept of international financial subordination and synthesizes what dependency theory, post-Keynesian economics, and Marxism contribute to it. The research agenda from p. 1370 onwards is optional.
+
+::: {.callout-tip collapse="true"}
+## Glossary for the CGFS reading
+
+| Term | Meaning |
+|------|---------|
+| **EMEs** | Emerging market economies, i.e. the middle-income countries with access to international capital markets |
+| **Gross vs. net flows** | Gross flows count foreign investment into a country and domestic investment abroad separately; net flows are the difference |
+| **FDI and portfolio flows** | Foreign direct investment buys a lasting stake in a firm; portfolio flows buy tradable bonds and shares and can leave quickly |
+| **Push factors** | Conditions in the *source* countries that push capital abroad, e.g. low US interest rates or high global risk appetite |
+| **Pull factors** | Conditions in the *recipient* country that attract capital, e.g. growth prospects, institutions, macroeconomic policy |
+| **Pipes** | The intermediaries and markets through which capital travels: banks, asset managers, investment funds, bond indices |
+| **Surge / sudden stop** | An unusually large inflow / an abrupt halt or reversal of inflows |
+| **Local-currency sovereign bonds** | Government bonds issued in the country's own currency, often held by foreign investors |
+| **FX mismatch** | Debts in foreign currency (usually dollars) against income or assets in domestic currency; a depreciation then raises the debt burden |
+| **Macroprudential measures** | Rules that limit risks for the financial system as a whole, e.g. caps on foreign-currency lending |
+| **Capital flow management measures (CFMs)** | Measures that limit capital flows directly, i.e. capital controls |
+| **GFC** | The global financial crisis of 2007–2009 |
+:::
+
+## 🏆 Further Readings
+
+### 🏦 Finance and growth: the mainstream foundations
+
+- Levine [-@levine2021], "Finance, Growth, and Inequality", pp. 5–23.
+  - Clear, non-technical account of *how* finance is supposed to promote growth: by allocating capital well, not mainly by raising saving.
+- Pasricha and Nier [-@pasrichaNier2022], pp. 2–12.
+  - Compact statement of the IMF's current view on the benefits of capital flows and on when capital controls are justified. The accompanying [IMF blog post](https://www.imf.org/en/Blogs/Articles/2022/03/30/blog033122-why-the-imf-is-updating-its-view-on-capital-flows) [-@adrianEtAl2022] explains the change of view in a few paragraphs.
+- Hoff and Stiglitz [-@hoffStiglitz1990].
+  - The classic information-economics reading of rural credit markets: why moneylenders, interlinked contracts and credit rationing are rational responses to missing information.
+
+### 💸 Households, microfinance and the evidence
+
+- Collins et al. [-@collinsEtAl2009], chapter 1.
+  - The financial diaries of poor households in Bangladesh, India and South Africa: the empirical starting point for both camps of the debate.
+- Banerjee, Karlan and Zinman [-@banerjeeKarlanZinman2015].
+  - Summary of six randomized evaluations of microcredit on four continents: positive but modest effects, no transformation.
+- Duvendack and Mader [-@duvendackMader2020].
+  - A review of 32 systematic reviews of financial inclusion: effects on poverty are "small and inconsistent".
+- Bateman and Chang [-@batemanChang2012].
+  - A sharp critique of microfinance as "local neoliberalism" that crowds out more productive development strategies.
+
+### 📱 Digital finance
+
+- Suri and Jack [-@suriJack2016] and Bateman, Duvendack and Loubere [-@batemanEtAl2019].
+  - The influential study claiming that M-Pesa lifted 2% of Kenyan households out of poverty, and a critical reassessment of it. Read them together.
+- Gabor and Brooks [-@gaborBrooks2017].
+  - How data-driven fintech extends the reach of poverty finance: the "fintech–philanthropy–development complex".
+
+### 🇮🇳 India
+
+- Burgess and Pande [-@burgessPande2005].
+  - India's branch-licensing rule of 1977–1990 forced banks into unbanked rural areas. The paper finds that this reduced rural poverty; compare with Shah [-@shah2025], chapter 10, on who actually received the credit.
+- Taylor [-@taylor2011] and Mader [-@mader2013].
+  - Two analyses of the Andhra Pradesh microfinance crisis of 2010 and its causes.
+
+### 🧱 Caste and credit
+
+- Kumar [-@kumar2013].
+  - Quantitative evidence on whether caste affects access to formal agricultural credit in India.
+- Guérin, D'Espallier and Venkatasubramanian [-@guerinEtAl2013].
+  - Ethnographic and statistical study of household debt in rural Tamil Nadu: how caste and gender shape who borrows from whom, and on what terms.
+- Shah [-@shah2025], chapter 7.
+  - Caste and race as comparable relations of oppression that segment labor and shape access to credit ("racial finance capitalism").
+
+### 🌐 Capital flows, subordination and sovereign debt
+
+- Rodrik and Subramanian [-@rodrikSubramanian2009].
+  - Two prominent mainstream economists on why financial globalization did not deliver the growth it promised.
+- Gabor [-@gabor2021].
+  - The "Wall Street Consensus": how development policy is being redesigned around de-risking private investment.
+- Kvangraven, Koddenbrock and Sylla [-@kvangravenEtAl2021].
+  - Financial subordination applied to 21st-century Africa.
+- UNCTAD [-@unctad2026debt], *A World of Debt 2026*. Available [online](https://unctad.org/publication/world-of-debt).
+  - Short, data-rich overview of the public debt burden of developing countries.
+
+---
+
+## 🗄️ Data
+
+- [Global Findex Database 2025](https://www.worldbank.org/en/publication/globalfindex) — World Bank [-@worldbank2025findex]. Survey data on account ownership, saving, borrowing and financial resilience in about 140 economies; the data underlying the Findex figures in this session.
+- [A World of Debt](https://unctad.org/publication/world-of-debt) — UNCTAD. Public debt and interest payments of developing countries, with an interactive dashboard.
+
+---
+
+------------------------------------------------------------------------
+
+If you have questions or problems, please post them in the [Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917) forum.
+
+## References
+
+::: {#refs}
+:::

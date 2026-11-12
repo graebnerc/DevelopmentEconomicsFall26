@@ -1,0 +1,10 @@
+code,country,indicator,year,value,measure
+IND,India,account.t.d,2024,89.0248224502547,Has an account
+IND,India,account.t.d,2021,77.5291370626274,Has an account
+IND,India,account.t.d,2017,79.8753284971461,Has an account
+IND,India,account.t.d,2014,53.1415500480136,Has an account
+IND,India,account.t.d,2011,35.2318385316409,Has an account
+IND,India,fin22a,2024,14.4943733924118,Borrowed from a bank or similar
+IND,India,fin22a,2021,11.7806198315268,Borrowed from a bank or similar
+IND,India,fin22a,2017,8.14600412294811,Borrowed from a bank or similar
+IND,India,fin22a,2014,9.11633111638162,Borrowed from a bank or similar

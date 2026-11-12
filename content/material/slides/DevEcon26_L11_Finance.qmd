@@ -1,0 +1,1144 @@
+---
+title: "Finance and Development: Investment, Inclusion, and Vulnerability"
+subtitle: "Development Economics, Lecture 11"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-12-04"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+knitr:
+  opts_chunk:
+    dev: ragg_png
+execute:
+  echo: false
+  warning: false
+  message: false
+filters:
+  - produnis/timer
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+```{r}
+#| label: setup
+# =============================================================================
+# DevEcon26 L11 — Finance and Development: Investment, Inclusion, and
+# Vulnerability. New deck, written from scratch in November 2026 (no earlier
+# lecture exists). India is the running case.
+#
+# Organizing device: a matrix of three cases (moneylender, microfinance,
+# sovereign borrowing) read through the four lenses of the course. Pills mark
+# the lens a slide speaks for: [NIE]{.lens .nie}, [OIE]{.lens .oie},
+# [Marxism]{.lens .marx}, [Dependency]{.lens .dep}; [new]{.lens .new} marks
+# ideas the course has not introduced before (post-Keynesian theory, social
+# reproduction). Styles: "added for L11" at the end of euf-slides.scss.
+#
+# Data: the two Findex charts read slides/data/l11-findex-*.csv, written by
+# slides/data/L11-data.R from the World Bank Data API (Global Findex 2025).
+#
+# Images still to be sourced appear as grey dashed placeholders (.imgph).
+# =============================================================================
+suppressPackageStartupMessages({
+  library(dplyr); library(readr); library(ggplot2); library(scales)
+})
+
+euf_blue  <- "#00395B"
+euf_red   <- "#DF5541"
+euf_gray  <- "#6F6F6F"
+euf_light <- "#8FBBD9"
+
+theme_l11 <- function(base = 19) {
+  theme_minimal(base_size = base) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "grey92"),
+          axis.text  = element_text(colour = euf_gray),
+          axis.title = element_text(colour = euf_blue),
+          strip.text = element_text(colour = euf_blue, face = "bold",
+                                    hjust = 0),
+          plot.caption = element_text(colour = euf_gray, size = rel(0.62),
+                                      hjust = 0),
+          legend.position = "none")
+}
+
+india_ts <- read_csv("data/l11-findex-india-ts.csv", show_col_types = FALSE)
+compare  <- read_csv("data/l11-findex-compare.csv", show_col_types = FALSE)
+
+fig_india_ts <- function() {
+  ends <- india_ts |> group_by(measure) |> slice_max(year, n = 1)
+  ggplot(india_ts, aes(year, value, colour = measure)) +
+    geom_vline(xintercept = 2014.6, colour = "grey75", linetype = "dashed") +
+    annotate("text", x = 2014.8, y = 100, hjust = 0, size = 5,
+             colour = euf_gray, label = "Jan Dhan account campaign\nlaunched (August 2014)",
+             vjust = 1) +
+    geom_line(linewidth = 1.6) +
+    geom_point(size = 3.2) +
+    geom_text(data = ends, aes(label = paste0(measure, ": ", round(value), "%")),
+              hjust = -0.06, size = 5.8, fontface = "bold") +
+    scale_colour_manual(values = c("Has an account" = euf_blue,
+                                   "Borrowed from a bank or similar" = euf_red)) +
+    scale_x_continuous(limits = c(2010.5, 2033), breaks = c(2011, 2014, 2017, 2021, 2024)) +
+    scale_y_continuous(limits = c(0, 100), labels = label_percent(scale = 1)) +
+    labs(x = NULL, y = "Share of adults (15+)",
+         caption = "World Bank, Global Findex Database 2025: account ownership (account.t.d) and borrowing from a formal financial institution in the past year (fin22a). India.") +
+    theme_l11()
+}
+
+fig_compare <- function() {
+  d <- compare |>
+    mutate(measure = factor(measure, levels = rev(unique(measure))),
+           country = factor(country, levels = c("India", "Lower-middle income",
+                                                "Low income")),
+           panel = factor(block, levels = c("Overall", "Source", "Purpose"),
+                          labels = c("Overall", "Borrowed\nfrom where?",
+                                     "Borrowed\nwhat for?")))
+  ggplot(d, aes(value, measure)) +
+    geom_line(aes(group = measure), colour = "grey85", linewidth = 2.2) +
+    geom_point(aes(colour = country), size = 5.5) +
+    geom_text(data = filter(d, country == "India"),
+              aes(label = paste0(round(value), "%")), colour = euf_red,
+              vjust = -1.05, size = 5, fontface = "bold") +
+    facet_grid(panel ~ ., scales = "free_y", space = "free_y") +
+    scale_colour_manual(values = c("India" = euf_red,
+                                   "Lower-middle income" = euf_blue,
+                                   "Low income" = euf_light), name = NULL) +
+    scale_x_continuous(limits = c(0, 100), labels = label_percent(scale = 1)) +
+    labs(x = "Share of adults (15+), 2024", y = NULL,
+         caption = "World Bank, Global Findex Database 2025, survey wave 2024. Borrowing refers to the past 12 months; sources and purposes overlap.") +
+    theme_l11(20) +
+    theme(legend.position = "top", legend.justification = "left",
+          legend.text = element_text(size = 17, colour = euf_blue),
+          strip.text.y = element_text(angle = 0, size = 17),
+          panel.spacing.y = unit(1.1, "lines"))
+}
+```
+
+## Andhra Pradesh, 2010
+
+<!-- The opening story. Build: left column (August), then right column
+     (October), then the question. -->
+
+::: {.columns .divided}
+::: {.column width="50%"}
+[August 2010]{.colhead}
+
+::: {.imgph style="width: 560px; height: 210px;"}
+IMAGE: SKS Microfinance listing / Bombay Stock Exchange, August 2010
+:::
+
+- **SKS Microfinance**, India's largest microfinance institution, goes public
+- Celebrated as proof that lending to poor women can be **very profitable**
+:::
+
+::: {.column width="50%"}
+[October 2010]{.colhead}
+
+::: {.imgph style="width: 560px; height: 210px;"}
+IMAGE: women's self-help group meeting in rural Andhra Pradesh
+:::
+
+- Reports of **over-indebtedness**, coercive collection and **suicides**
+- Emergency ordinance by the state government; repayments **collapse**
+:::
+:::
+
+::: {.arrow .fragment}
+How can the same loans be a business success and a social disaster at once?
+:::
+
+::: {.source}
+@taylor2011; @mader2013.
+:::
+
+::: {.notes}
+Open with the story, not with theory. Two months, one state, the same
+loans. Let the question hang for a moment; we return to Andhra Pradesh in
+part 3 and in the exercise.
+:::
+
+## {.quote background-color="#00395B"}
+
+<!-- The guiding question of the session. -->
+
+::: {.quotebody style="font-size: 1.35em;"}
+Those who need finance most [pay the most for it]{style="color: #8FBBD9; font-weight: 700;"} and [carry the most risk]{style="color: #8FBBD9; font-weight: 700;"}. Why?
+:::
+
+::: {.attribution}
+The guiding question of this session
+:::
+
+## One fact, four lenses
+
+<!-- The empty matrix. It returns filled in part 4 (same layout). Build:
+     the table stands; the question. -->
+
+::: {.dek}
+Why do poor households and poor countries get finance on the worst terms: because of risk, institutions, or power?
+:::
+
+::: {.matrix .empty style="margin-top: 0.6em;"}
+|                         | [NIE]{.lens .nie} | [OIE / evolutionary]{.lens .oie} | [Marxism]{.lens .marx} | [Dependency]{.lens .dep} |
+|:------------|:---------------:|:---------------:|:---------------:|:---------------:|
+| **A** The moneylender   |     |     |     |     |
+| **B** Microfinance      |     |     |     |     |
+| **C** Sovereign borrowing |   |     |     |     |
+:::
+
+::: {.arrow .fragment}
+Three scales — household, group, country — and the four lenses of this course
+:::
+
+::: {.notes}
+The organizing device. Every slide today carries a small pill that says
+which lens it speaks for. Light blue NIE, teal OIE and evolutionary
+economics, red Marxism, ochre dependency theory. A dashed grey pill marks
+ideas the course has not introduced before.
+:::
+
+## Finance and development {.roadmapslide}
+
+::: {.nonincremental}
+1. Investment: finance, growth and the international hierarchy
+2. Inclusion: households, moneylenders and microfinance
+3. Exercise: one fact, four lenses
+4. Vulnerability: from over-indebted households to debt crises
+5. Synthesis
+:::
+
+## Investment {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+## What is finance supposed to do?
+
+::: {.lenses}
+[NIE]{.lens .nie}
+:::
+
+- Finance moves resources across **time** and **people**
+  - Investing before having saved; smoothing consumption over shocks
+
+- Five functions of a financial system
+  - **Pool** savings, **allocate** capital to its best use, **monitor** borrowers, **share and diversify risk**, ease **exchange**
+
+- In the mainstream view, finance matters mainly through **allocation**
+  - Not because it raises saving, but because it channels capital to better projects and new technologies
+
+::: {.source}
+@levine2021, pp. 5–23; @kingLevine1993.
+:::
+
+## Saving first, or credit first?
+
+<!-- A link back to Solow (S4). Build: the left column, the right column,
+     the box. -->
+
+::: {.lenses}
+[OIE]{.lens .oie} [new]{.lens .new}
+:::
+
+::: {.columns .divided}
+::: {.column width="48%"}
+[Saving finances investment]{.colhead}
+
+- Solow (Session 4): saving determines investment
+- Money and banks play no role
+- Poor countries lack capital because they save too little
+:::
+
+::: {.column width="52%"}
+[Credit finances investment]{.colhead}
+
+- Schumpeter: banks **create** purchasing power for the entrepreneur
+- Keynes, post-Keynesians: finance comes first, saving follows from the income created
+- Poor countries lack *access to credit*, and to the currency that counts
+:::
+:::
+
+::: {.keybox .fragment}
+If credit comes first, the question is not "who saves?" but "who decides who gets credit, in which currency?"
+:::
+
+::: {.source}
+@schumpeter1934, ch. 3; on the post-Keynesian view see @alami2023, pp. 1367–1368.
+:::
+
+## The mainstream story — and its revisions
+
+<!-- Build: the four steps one by one. -->
+
+::: {.lenses}
+[NIE]{.lens .nie}
+:::
+
+- 1970s: **"Financial repression"** holds back growth
+  - Interest-rate ceilings and directed credit → liberalize (McKinnon, Shaw)
+
+- 1990s: Finance **causes** growth
+  - Deeper financial systems today predict faster growth tomorrow
+
+- 2000s: Financial globalization **disappoints**
+  - Capital did not flow to where it was most productive
+
+- 2010s: **"Too much finance"**
+  - Beyond private credit of around 100% of GDP, more finance goes with *slower* growth
+  - The IMF accepts capital controls "in certain circumstances" (2012, 2022)
+
+::: {.source}
+@mckinnon1973; @kingLevine1993; @rodrikSubramanian2009; @arcandEtAl2015; @pasrichaNier2022.
+:::
+
+## How late developers financed catching up
+
+::: {.lenses}
+[OIE]{.lens .oie}
+:::
+
+- Gerschenkron: the later the industrialization, the bigger the role of **banks and the state**
+  - Big investments need big, patient finance that markets do not provide
+
+- East Asia (Session 9): **directed credit**
+  - State-controlled banks channel cheap credit to strategic industries — conditional on performance
+
+- **Development banks** as part of the innovation system
+  - KfW in Germany, KDB in Korea, BNDES in Brazil, the China Development Bank
+
+::: {.keybox .fragment}
+The countries that caught up did not follow the liberalization script.
+:::
+
+::: {.source}
+@gerschenkron1962; @amsden1989; @wade1990.
+:::
+
+## India's social banking experiment
+
+<!-- India as running case, macro side. Build: the facts; then the two
+     readings side by side. -->
+
+- **1969**: nationalization of 14 major banks (45% of banking business)
+  - Priority sector lending: at least 40% of credit to agriculture and small firms
+  - Branch licensing: four new rural branches for every new urban one (1977–1990)
+
+::: {.columns style="margin-top: 0.6em;"}
+::: {.column width="49%"}
+::: {.reading .nie .fragment}
+[Burgess and Pande (2005)]{.rhead}
+
+Bank expansion into unbanked rural areas **reduced rural poverty**: directed credit worked.
+:::
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="49%"}
+::: {.reading .marx .fragment}
+[Shah (2025, ch. 10)]{.rhead}
+
+Without land reform, credit flowed mainly to **landed elites**; the poor kept borrowing from moneylenders.
+:::
+:::
+:::
+
+::: {.source}
+@burgessPande2005; @shah2025, pp. 169–187.
+:::
+
+::: {.notes}
+First appearance of the two-readings format. Both can be true at once:
+the average effect can be positive while the distribution is skewed.
+:::
+
+## Why do capital flows move?
+
+::: {.lenses}
+[NIE]{.lens .nie}
+:::
+
+::: {.flow style="margin: 0.6em 0 0.9em 0; font-size: 1.05em;"}
+[Push factors[Source countries: US interest rates, global risk appetite]{.fsub .grey}]{.fbox .fragment style="width: 380px;"} [→]{.farr .fragment} [Pipes[Banks, asset managers, funds, bond indices]{.fsub .grey}]{.fbox .fragment style="width: 380px;"} [→]{.farr .fragment} [Pull factors[Recipient country: growth, institutions, policy]{.fsub .grey}]{.fbox .fragment style="width: 380px;"}
+:::
+
+- Capital flows bring **real benefits**: investment, technology, risk sharing
+- But they are driven to a large extent by **global** conditions
+  - **Sudden stops** hit countries with weak buffers hardest
+- Policy: build resilience, use **targeted** tools where needed
+
+::: {.source}
+@cgfs2021, pp. 16–34 (mandatory reading, option B).
+:::
+
+## India, May–August 2013
+
+<!-- Build: the facts one by one; the box. -->
+
+- 22 May 2013: the US Federal Reserve hints it will slow its bond purchases ("tapering")
+  - **Nothing changes in India**
+
+- Foreign investors pull money out of emerging markets
+  - The rupee loses about **a fifth** of its value against the dollar
+  - India joins the **"Fragile Five"** with Brazil, Indonesia, South Africa and Turkey
+
+- India avoids a crisis
+  - Public debt mostly in **rupees** and held at home; controls on capital flows
+
+::: {.keybox .fragment}
+A signal from Washington moved the currency of almost 1.3 billion people. Bad fundamentals — or a hierarchy?
+:::
+
+::: {.source}
+@eichengreenGupta2015; @alami2023.
+:::
+
+## International financial subordination
+
+<!-- Build: the pyramid top down, then the four points. -->
+
+::: {.lenses}
+[Dependency]{.lens .dep} [new]{.lens .new}
+:::
+
+::: {.columns}
+::: {.column width="42%"}
+::: {.pyr style="margin-top: 0.8em; padding-right: 1.6em;"}
+::: {.lvl .fragment style="background: #00395B; width: 34%;"}
+**US dollar**
+:::
+
+::: {.lvl .fragment style="background: #5E9FCB; width: 62%;"}
+**Euro, yen, pound**[reserve currencies]{.sub}
+:::
+
+::: {.lvl .fragment style="background: #B5701B; width: 82%;"}
+**Renminbi, rupee, real, …**[large emerging markets]{.sub}
+:::
+
+::: {.lvl .fragment style="background: #DF5541; width: 100%;"}
+**Most other currencies**[little or no use abroad]{.sub}
+:::
+:::
+:::
+
+::: {.column width="58%"}
+- **Currency hierarchy**: investors flee the lower currencies first in every crisis
+- **"Original sin"**: no borrowing abroad in one's own currency
+- **Global financial cycle**: US monetary policy sets the conditions for everyone
+- Subordination is **structural**: it persists even when countries grow
+:::
+:::
+
+::: {.source}
+@alami2023 (mandatory reading, option B); @eichengreenHausmann1999; @rey2015.
+:::
+
+::: {.notes}
+Alami et al. combine dependency theory, post-Keynesian work on the
+currency hierarchy and Marxism. Here it sits in the dependency column.
+:::
+
+## Frictions or hierarchy?
+
+<!-- The macro pair of readings compared. Build: row by row. -->
+
+::: {.bigtable .rowbuild .headlate style="width: 94%; margin: 0.3em auto 0; font-size: 0.9em;"}
+|                          | [Mainstream]{.lens .nie} CGFS, IMF | [Heterodox]{.lens .dep} Alami et al. |
+|:-------------------------|:-----------------:|:-----------------:|
+| **What drives flows?**   | [Global push factors *and* domestic pull factors]{.fragment} | [The global financial cycle, set in the core]{.fragment} |
+| **Why are poor countries hit hardest?** | [Weak buffers, shallow markets, FX mismatches]{.fragment} | [Their position at the bottom of the currency hierarchy]{.fragment} |
+| **Is it temporary?**     | [Yes: it shrinks with development and good policy]{.fragment} | [No: it is reproduced as countries develop]{.fragment} |
+| **What follows?**        | [Resilience, regulation, targeted capital-flow management]{.fragment} | [Change the hierarchy: monetary sovereignty, reform of the system]{.fragment} |
+:::
+
+::: {.arrow .fragment}
+Both sides see the same facts. They disagree on whether they are frictions or power.
+:::
+
+## Inclusion {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## Poor households lead busy financial lives
+
+- Year-long financial diaries of poor households in Bangladesh, India and South Africa
+  - Every household used several financial instruments at once
+  - Incomes are **low, irregular and unpredictable**
+
+- People borrow for **everything**
+  - Emergencies, school fees, health care, festivals, household goods — and sometimes a business
+
+- The problem is not too little finance, but **bad finance**
+  - Unreliable, inflexible, expensive
+
+::: {.source}
+@collinsEtAl2009, ch. 1.
+:::
+
+## Having an account is not using it
+
+```{r}
+#| label: india-ts
+#| fig-width: 15
+#| fig-height: 6.6
+#| out-width: "100%"
+fig_india_ts()
+```
+
+## Most borrowing is informal — and much of it is for health
+
+```{r}
+#| label: findex-compare
+#| fig-width: 15
+#| fig-height: 6.7
+#| out-width: "100%"
+fig_compare()
+```
+
+::: {.notes}
+India 2024: 63% borrowed, 34% from family and friends, 14% from a bank.
+31% borrowed for health care, 12% for a business. The microfinance story
+was about enterprise; the data are about survival.
+:::
+
+## Why credit markets fail the poor
+
+::: {.lenses}
+[NIE]{.lens .nie}
+:::
+
+- **Asymmetric information**
+  - *Adverse selection*: the lender cannot tell good from bad borrowers
+  - *Moral hazard*: the lender cannot see what the money is used for
+
+- **Enforcement**: no collateral, slow courts
+
+- Raising the interest rate does not help: **credit rationing**
+  - Higher rates drive out safe borrowers → banks refuse loans instead
+
+- Result: a **poverty trap**
+  - Without wealth, no credit; without credit, no investment
+
+::: {.source}
+@stiglitzWeiss1981; @hoffStiglitz1990; @banerjeeNewman1993; @galorZeira1993.
+:::
+
+## An ecosystem of creditors
+
+<!-- Shah's four criteria instead of the formal/informal binary. Build: row
+     by row. -->
+
+::: {.lenses}
+[new]{.lens .new}
+:::
+
+::: {.bigtable .rowbuild .headlate style="width: 100%; margin: 0.2em auto 0; font-size: 0.78em;"}
+| | **Moneylender** | **Family, friends** | **Savings club, SHG** | **Microfinance** | **Bank** |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| **Easy to get?** | [Yes, fast]{.fragment} | [Yes, if you belong]{.fragment} | [Members only]{.fragment} | [Yes, in a group]{.fragment} | [No: documents, collateral]{.fragment} |
+| **Flexible amount?** | [Yes]{.fragment} | [Small]{.fragment} | [Small, fixed]{.fragment} | [Fixed cycles]{.fragment} | [Large, fixed]{.fragment} |
+| **Free use?** | [Yes]{.fragment} | [Yes]{.fragment} | [Mostly]{.fragment} | [In practice, yes]{.fragment} | [Productive use only]{.fragment} |
+| **Repayment** | [Flexible, also in labor]{.fragment} | [Reciprocity]{.fragment} | [Rotating, social pressure]{.fragment} | [Weekly, from the start]{.fragment} | [Strict]{.fragment} |
+| **Cost** | [Very high]{.fragment} | [Low, but obligations]{.fragment} | [Low]{.fragment} | [High]{.fragment} | [Low]{.fragment} |
+:::
+
+::: {.arrow .fragment}
+Households do not choose *formal or informal*; they combine creditors — and price is only one criterion
+:::
+
+::: {.source}
+@shah2025, ch. 14; see also @guerin2014; @besleyEtAl1994.
+:::
+
+## The moneylender's contract: two readings
+
+<!-- One fact, two readings. Build: the fact; NIE; Marxism. -->
+
+- A landlord lends to his laborers; debts can be **repaid in labor** at harvest time
+
+::: {.columns style="margin-top: 0.5em;"}
+::: {.column width="49%"}
+::: {.reading .nie .fragment}
+[Efficient institution]{.rhead}
+
+Linking credit and labor **saves information and enforcement costs**. The lender knows the borrower and can always recover the loan. A rational second-best in a market with missing information.
+:::
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="49%"}
+::: {.reading .marx .fragment}
+[Semi-feudal bondage]{.rhead}
+
+Usury and control over labor **keep laborers in debt**. The landlord may even resist new technology, because indebted labor is more profitable than higher yields.
+:::
+:::
+:::
+
+::: {.source}
+@hoffStiglitz1990; @bhaduri1973.
+:::
+
+## Colonial roots of the "unbanked"
+
+::: {.lenses}
+[Marxism]{.lens .marx} [OIE]{.lens .oie}
+:::
+
+- British rule demanded **land tax in cash**
+  - Peasants needed money before the harvest → borrowing from moneylenders
+
+- Colonial courts **backed creditors** with a written debt record
+  - Land passed from indebted peasants to lenders
+
+- Modern banks served European trade and **excluded** almost the whole population
+
+- Each new creditor institution adds a layer rather than replacing the old ones
+  - Moneylenders → cooperatives → public banks → self-help groups → microfinance
+
+::: {.keybox .fragment}
+India's vast unbanked population is a historical product, not a sign of backwardness.
+:::
+
+::: {.source}
+@shah2025, ch. 9 and 12.
+:::
+
+## The promise of microfinance
+
+::: {.lenses}
+[NIE]{.lens .nie}
+:::
+
+::: {.columns}
+::: {.column width="64%"}
+- Grameen Bank, Bangladesh (1980s): small loans to poor women **without collateral**
+
+- **Joint liability**: groups of borrowers vouch for each other
+  - *Screening*: people know whom they invite into their group
+  - *Monitoring*: members watch each other's use of the loan
+  - *Enforcement*: social pressure replaces the courts
+
+- The hope: **entrepreneurship** and **women's empowerment**
+:::
+
+::: {.column width="36%"}
+::: {.imgph style="width: 380px; height: 380px;"}
+IMAGE: portrait of Muhammad Yunus (Nobel Peace Prize 2006)
+:::
+:::
+:::
+
+::: {.source}
+Ghatak and Guinnane [-@ghatakGuinnane1999].
+:::
+
+## What the evidence shows
+
+::: {.lenses}
+[NIE]{.lens .nie}
+:::
+
+- Six randomized evaluations on four continents (Bosnia, Ethiopia, India, Mexico, Mongolia, Morocco)
+  - Modest positive effects on business investment for some
+  - **No transformative effect** on average income, consumption, health, education or women's empowerment
+
+- Hyderabad (Andhra Pradesh): the same picture
+
+- A review of 32 systematic reviews: effects on poverty are **"small and inconsistent"**
+
+::: {.keybox .fragment}
+Microfinance is not a miracle. But is it harmless?
+:::
+
+::: {.source}
+@banerjeeKarlanZinman2015; @banerjeeEtAl2015; @duvendackMader2020, p. 595.
+:::
+
+## The critique
+
+::: {.lenses}
+[OIE]{.lens .oie} [Marxism]{.lens .marx}
+:::
+
+- **"Local neoliberalism"**: individual entrepreneurship as the only way out of poverty
+  - Crowds out land reform, industrial policy, public services
+
+- **Gender**: loans to women, but often controlled by men; the burden of repayment stays with women
+
+- **Poverty capital**: commercial MFIs, stock-market listings, **securitized** loan portfolios
+  - The poor become an asset class for global investors
+
+::: {.source}
+@bateman2010; @batemanChang2012; @kabeer2001; @roy2010; @mader2015.
+:::
+
+## One fact, two readings
+
+<!-- The key slide of the micro part. Build: the fact; mainstream; Shah;
+     Shah's three questions. -->
+
+- **Fact**: most microloans pay for food, health care, school fees — not for a business
+
+::: {.columns style="margin-top: 0.4em;"}
+::: {.column width="49%"}
+::: {.reading .nie .fragment}
+[Consumption smoothing]{.rhead}
+
+Credit works as **insurance** against shocks. A loan for a hospital bill is welfare-improving: microfinance as a *safety net*.
+:::
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="49%"}
+::: {.reading .marx .fragment}
+[Reproductive debt]{.rhead}
+
+Borrowing for survival generates **no income to repay it**. Lenders profit from a permanent subsistence crisis.
+:::
+:::
+:::
+
+::: {.keybox .fragment style="font-size: 1.0em; text-align: left;"}
+Why do these people need a **surrogate** safety net instead of a regular one?\
+Why should a loan with interest be an adequate **emergency relief**?
+:::
+
+::: {.source}
+@collinsEtAl2009; @shah2025, pp. 19–21 (mandatory reading, option A).
+:::
+
+::: {.notes}
+This is where the four lenses visibly part ways. Social reproduction (Fraser)
+enters through Shah as an extension of the Marxist lens.
+:::
+
+## How do people repay loans that earn nothing?
+
+::: {.lenses}
+[Marxism]{.lens .marx} [new]{.lens .new}
+:::
+
+::: {.grid3 style="gap: 0.7em 1.0em; margin-top: 0.4em;"}
+::: {.cap .dense .fragment}
+[1 · Selling assets]{.caphead}
+
+Land, livestock, gold
+:::
+
+::: {.cap .dense .fragment}
+[2 · Pledging future labor]{.caphead}
+
+Labor attachment, debt bondage
+:::
+
+::: {.cap .dense .fragment}
+[3 · Caring for debts]{.caphead}
+
+Women juggle loans, schedules and obligations
+:::
+
+::: {.cap .dense .fragment}
+[4 · Cutting back]{.caphead}
+
+Less food, no medical treatment
+:::
+
+::: {.cap .dense .fragment}
+[5 · Working longer]{.caphead}
+
+Second jobs, petty trade
+:::
+
+::: {.cap .dense .fragment}
+[6 · Using social security]{.caphead}
+
+Pension savings and cash transfers go to the lenders
+:::
+:::
+
+::: {.source}
+@shah2025, ch. 16; interviews with migrant construction, domestic and garment workers in Bengaluru. On social reproduction: @fraser2016.
+:::
+
+## Digital finance: two faces
+
+<!-- Build: left column, right column, the box. -->
+
+::: {.columns .divided}
+::: {.column width="50%"}
+[Kenya: M-Pesa]{.colhead}
+
+- Mobile money via simple phones since 2007
+- Suri and Jack (2016): lifted **2% of households** out of poverty
+- Contested: critics question the method and point to failed businesses and displacement the study does not count
+:::
+
+::: {.column width="50%"}
+[South Africa: social grants]{.colhead}
+
+- Grant payments digitized via debit cards (Mastercard and Net1)
+- Net1 sold loans to grant recipients, **repaid automatically** from the grants
+- Social security became **collateral** for profit-oriented lending
+:::
+:::
+
+::: {.keybox .fragment style="font-size: 1.05em;"}
+India's UPI shows a third option: payments as **public** infrastructure.
+:::
+
+::: {.source}
+@suriJack2016; @batemanEtAl2019; @torkelson2020; @gaborBrooks2017.
+:::
+
+## Caste and credit
+
+::: {.lenses}
+[OIE]{.lens .oie} [Marxism]{.lens .marx}
+:::
+
+- Access to credit in India is shaped by **caste**, not only by income and collateral
+  - Lower-caste farmers have less access to formal agricultural credit
+  - Who borrows from whom, on which terms, follows caste and gender lines
+
+- Debt relations **reproduce** social hierarchies, and are reproduced by them
+
+- Shah: caste and race as comparable relations of oppression that **segment labor** — "racial finance capitalism"
+
+::: {.source}
+@kumar2013; @guerinEtAl2013; @shah2025, ch. 7. All listed under further readings on the session page.
+:::
+
+## Exercise: one fact, four lenses {.divider background-color="#00395B"}
+
+::: {.secnum}
+03
+:::
+
+## Exercise: one fact, four lenses
+
+::: {.nonincremental}
+- Groups of 3–4: each group gets **one case** (A, B, C) and **one lens**
+  - A: the moneylender · B: Andhra Pradesh · C: the rupee and Sri Lanka
+- Four questions: **diagnosis** · **concepts** · **blind spots** · **what follows?**
+- 12 minutes in groups, then two sentences per group in the plenary
+:::
+
+::: {.taskbox style="margin-top: 0.7em; padding: 0.8em 1.6em;"}
+Exercise sheet: [Session 11 page → Exercise 3](../s_11_Exercise3.html)
+:::
+
+::: {#matrix-timer .timer seconds="720" starton="interaction"}
+:::
+
+::: {.notes}
+Assign combinations so that every cell of the matrix is covered at least
+once. Micro readers to A and B, macro readers to C.
+:::
+
+## Vulnerability {.divider background-color="#00395B"}
+
+::: {.secnum}
+04
+:::
+
+## Back to Andhra Pradesh
+
+- Commercial MFIs grew on a **publicly built** network of women's self-help groups
+  - The largest microfinance scheme in the world: SHGs reach more than 140 million families in India
+
+- Many households held loans from **several MFIs at once**
+  - A new loan to repay an old one
+
+- The crisis hit borrowers first, then lenders
+  - Repayments collapsed after the ordinance; the sector shrank sharply
+
+::: {.keybox .fragment}
+A loan to repay a loan: the household version of a debt crisis.
+:::
+
+::: {.source}
+@taylor2011; @mader2013; @shah2025, p. 291.
+:::
+
+## From Bengaluru to London
+
+<!-- The chain that links micro and macro. Build: link by link. -->
+
+::: {.lenses}
+[Marxism]{.lens .marx} [Dependency]{.lens .dep}
+:::
+
+::: {.flow style="margin-top: 1.0em; font-size: 1.0em;"}
+[Household[weekly repayments]{.fsub .grey}]{.fbox .fragment} [→]{.farr .fragment} [Microfinance institution[loan portfolio]{.fsub .grey}]{.fbox .fragment} [→]{.farr .fragment} [Securitized asset[bonds, funds]{.fsub .grey}]{.fbox .fragment} [→]{.farr .fragment} [Institutional investor[pension funds, banks]{.fsub .grey}]{.fbox .fragment}
+:::
+
+- For investors, microloans are attractive **because** repayments hardly move with the global business cycle
+  - Poverty lending as **diversification** of a global portfolio
+
+- The same chain links the household to the **currency hierarchy**
+  - Foreign funding in dollars, loans in rupees
+
+::: {.source}
+@shah2025, pp. 22–23; @mader2015; @gabor2021.
+:::
+
+## Stability breeds instability
+
+::: {.lenses}
+[OIE]{.lens .oie} [new]{.lens .new}
+:::
+
+- Minsky: in good times, borrowers and lenders take on ever riskier positions
+
+- Three kinds of finance
+  - **Hedge**: income covers interest and repayment
+  - **Speculative**: income covers interest; the principal must be rolled over
+  - **Ponzi**: new borrowing pays the interest
+
+- Works at every scale
+  - A household taking a loan to repay a loan
+  - A country refinancing dollar debt as long as investors are willing
+
+::: {.source}
+Minsky [-@minsky1986].
+:::
+
+## A world of debt
+
+- Developing countries paid **\$995 billion** in net interest on public debt in 2025
+
+- **3.7 billion people** live in **51 countries** that spend more on interest than on health or education
+
+- Sri Lanka, April 2022: the first default since independence
+  - Years of borrowing on international markets in **dollars**; reserves ran out
+
+::: {.keybox .fragment}
+Sovereign debt as a development constraint: and also a continuation of Haiti's independence debt (Session 6) by other means?
+:::
+
+::: {.source}
+UNCTAD [-@unctad2026debt].
+:::
+
+## India and Sri Lanka
+
+<!-- The macro case of the exercise, compared. Build: row by row. -->
+
+::: {.bigtable .rowbuild .headlate style="width: 90%; margin: 0.3em auto 0;"}
+|                          | **India (2013)** | **Sri Lanka (2022)** |
+|:-------------------------|:----------------:|:--------------------:|
+| **Trigger**              | [US monetary policy]{.fragment} | [Pandemic, tax cuts, falling reserves]{.fragment} |
+| **Public debt in**       | [Mostly rupees, held at home]{.fragment} | [Large share in dollars, held abroad]{.fragment} |
+| **Capital controls**     | [Considerable]{.fragment} | [Few]{.fragment} |
+| **Outcome**              | [Sharp depreciation, no crisis]{.fragment} | [Default, IMF program, austerity]{.fragment} |
+:::
+
+::: {.arrow .fragment}
+Good institutions, a deliberate strategy — or a better place in the hierarchy?
+:::
+
+## Finance, debt and the climate
+
+- Poorer countries are the most **vulnerable** to climate change (Session 10)
+  - and pay the highest interest rates for the investment they need
+
+- Climate disasters raise borrowing needs and risk premiums at once
+  - a **climate–debt trap**
+
+- Responses under debate: debt-for-nature swaps, climate finance, loss and damage
+
+::: {.keybox .fragment}
+Who should pay for adaptation: through debt, or through transfers?
+:::
+
+::: {.source}
+UNCTAD [-@unctad2026debt].
+:::
+
+## Synthesis {.divider background-color="#00395B"}
+
+::: {.secnum}
+05
+:::
+
+## One fact, four lenses: the matrix
+
+<!-- The filled matrix (same layout as the empty one). Build: row by row,
+     label first, then the four cells. -->
+
+::: {.matrix .rowbuild}
+|                         | [NIE]{.lens .nie} | [OIE / evolutionary]{.lens .oie} | [Marxism]{.lens .marx} | [Dependency]{.lens .dep} |
+|:------------|:----------------|:----------------|:----------------|:----------------|
+| **A** The moneylender   | [Price of risk and information costs]{.fragment} | [Embedded in caste and kinship; layered institutions]{.fragment} | [Usury and labor control]{.fragment} | [(little to say)]{.fragment} |
+| **B** Microfinance      | [Clever contract; crisis from over-lending]{.fragment} | [Solidarity turned into discipline]{.fragment} | [Profit from reproductive debt]{.fragment} | [Village loans in global portfolios]{.fragment} |
+| **C** Sovereign borrowing | [Weak fundamentals, debt intolerance]{.fragment} | [Minskyan fragility; evolved safeguards]{.fragment} | [Finance capital disciplines states]{.fragment} | [Currency hierarchy, original sin]{.fragment} |
+:::
+
+::: {.source}
+Example solution: Session 11 page → Exercise 3, solution.
+:::
+
+## What follows?
+
+<!-- The policy row of the matrix as four boxes. Build: box by box. -->
+
+::: {.columns style="margin-top: 0.4em;"}
+::: {.column width="24%"}
+::: {.reading .nie .fragment}
+[NIE]{.rhead .c-nie}
+
+Credit bureaus, collateral, competition, regulation, targeted capital-flow management
+:::
+:::
+
+::: {.column width="1%"}
+:::
+
+::: {.column width="24%"}
+::: {.reading .oie .fragment}
+[OIE / evolutionary]{.rhead .c-oie}
+
+Build on cooperatives and SHGs; development banks; patient credit; capital controls
+:::
+:::
+
+::: {.column width="1%"}
+:::
+
+::: {.column width="24%"}
+::: {.reading .marx .fragment}
+[Marxism]{.rhead .c-marx}
+
+Land reform, living wages, public health and education instead of debt; organizing
+:::
+:::
+
+::: {.column width="1%"}
+:::
+
+::: {.column width="25%"}
+::: {.reading .dep .fragment}
+[Dependency]{.rhead .c-dep}
+
+Less dollar debt, regional arrangements, reform of the international monetary system
+:::
+:::
+:::
+
+::: {.arrow .fragment}
+Every lens has a home scale: NIE the contract, dependency theory the world system, Marxism the link between both.
+:::
+
+## {.quote background-color="#00395B"}
+
+<!-- The closing question. -->
+
+::: {.quotebody style="font-size: 1.35em;"}
+Can finance drive [investment]{style="color: #8FBBD9; font-weight: 700;"} and [inclusion]{style="color: #8FBBD9; font-weight: 700;"} without creating [vulnerability]{style="color: #8FBBD9; font-weight: 700;"}?
+:::
+
+::: {.attribution}
+The open question of this session
+:::
+
+## Summary
+
+- Finance is **double-edged** at every scale: it enables investment and risk sharing, and it creates fragility and power
+
+- The mainstream has become more cautious: **too much finance**, capital-flow management
+
+- Poor households combine many creditors; much borrowing is **reproductive**, not productive
+
+- Microfinance: modest effects, a boom and a crisis; **digital finance** has two faces
+
+- Poor countries face a **currency hierarchy** that good policy alone does not remove
+
+- The four lenses differ less on the facts than on the **questions** they ask
+
+## Before next week
+
+- **Exercise 3**: complete one more row of the matrix and answer the follow-up questions
+
+- **Read** the pair you did not read for this session — useful for the exam
+
+- **Next week:** Summary and open questions — the last session of the course
+
+::: {.keybox .fragment}
+Next: what have we learned about development — and which questions remain open?
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::
+
+## Appendix {.divider background-color="#00395B"}
+
+::: {.secnum}
+A
+:::
+
+## Rotating savings and credit associations
+
+::: {.lenses}
+[NIE]{.lens .nie} [OIE]{.lens .oie}
+:::
+
+- A group meets regularly; everyone pays in a fixed amount; one member takes the whole pot each round
+  - Order by lottery, bidding or need
+
+- Why join, rather than save alone?
+  - Earlier access to a lump sum for all but the last member
+  - **Commitment**: the group protects savings against relatives and one's own spending
+
+- Two readings
+  - NIE: an efficient institution where banks are missing
+  - OIE: a social institution, embedded in trust, reciprocity and status
+
+::: {.source}
+@besleyEtAl1994; @guerin2014.
+:::
+
+## The Wall Street Consensus
+
+::: {.lenses}
+[Marxism]{.lens .marx} [Dependency]{.lens .dep}
+:::
+
+- A new paradigm in development finance: use public money to **de-risk** private investment
+  - "From billions to trillions": guarantees, blended finance, public–private partnerships
+
+- Health, housing, education, infrastructure become **investable assets**
+
+- Financial inclusion as its household-level counterpart
+
+- Gabor: the state as a **risk absorber** for global investors
+
+::: {.source}
+@gabor2021; @shah2025, pp. 14–16.
+:::

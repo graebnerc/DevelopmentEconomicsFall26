@@ -1,0 +1,100 @@
+---
+title: "Example solution: One Fact, Four Lenses"
+subtitle: "Session 11: Finance and Development"
+format:
+  html: default
+  pdf: default
+header-includes:
+  - |
+    \usepackage{fontspec}
+    \setmainfont{Liberation Sans}
+---
+
+# Introduction
+
+This guide offers one possible reading of each case through each lens. These are example interpretations, not definitive answers. Your group may have stressed other mechanisms. What matters is that the diagnosis follows from the concepts of the lens, and that you see where the lens reaches its limits.
+
+The overview matrix comes first, followed by a short discussion of each case and a synthesis.
+
+---
+
+# The Matrix at a Glance
+
+| | **NIE** | **OIE / evolutionary** | **Marxism** | **Dependency theory** |
+|---|---|---|---|---|
+| **A: Moneylender** | High interest = price of screening, monitoring and default risk without collateral; interlinked contracts save information costs | Credit embedded in caste, kinship and patronage; old creditor institutions persist alongside new ones (path dependence, layering) | Usurer's capital: interest and labor obligations appropriate part of the household's income; debt disciplines a cheap labor force | Little to say directly; at most, a rural periphery inside a peripheral economy |
+| **B: Andhra Pradesh** | Joint liability as a clever contract that replaces collateral; crisis caused by over-lending and weak regulation (multiple borrowing, no credit bureau) | Commercial MFIs captured an existing social infrastructure (self-help groups) and turned instrumental solidarity into ceremonial discipline | Financial expropriation of reproductive debt; profits for shareholders and investors, risk for women borrowers | Securitized portfolios and foreign investors tie village lending to global finance; profits flow outward |
+| **C: Rupee and Sri Lanka** | Vulnerability reflects pull factors: current-account deficit, policy credibility, institutions; "debt intolerance" | Minskyan boom and fragility; India's capital controls and domestic-currency debt as evolved safeguards; currency hierarchy as path-dependent institution | Finance capital and imperialism; IMF programs and austerity shift adjustment costs onto workers | International financial subordination: global push factors and a dollar-based hierarchy constrain peripheral policy regardless of domestic choices |
+| **What follows?** | Credit bureaus, collateral and land titling, competition among lenders, regulation, macroeconomic discipline, targeted capital-flow management | Build on existing institutions (cooperatives, SHGs); public development banks; patient credit; capital controls as part of the toolkit | Land reform, living wages and public provision of health and education instead of debt; organizing borrowers and workers | Reduce dollar debt, regional and South–South financial arrangements, reform of the international monetary system |
+
+---
+
+# Case A: The Moneylender
+
+**NIE.** The moneylender knows Selvi, her family and her labor. The bank does not, and Selvi has no collateral. In the information-economics view [@hoffStiglitz1990], the high interest rate is the price of screening, monitoring and enforcing a risky loan in a market with asymmetric information. Linking credit to labor is efficient: it lowers enforcement costs because the lender can recover the debt through work. The bank's refusal is rational credit rationing [@stiglitzWeiss1981]. Policy: reduce information costs (credit histories, digital identity), make assets usable as collateral, and increase competition among lenders.
+
+- *Blind spot:* why Selvi needs to borrow for health care in the first place, and why the "efficient" contract leaves her working below the local wage.
+
+**OIE / evolutionary.** Credit relations are embedded in caste, kinship and patronage [@guerinEtAl2013; @guerin2014]. Selvi does not choose the cheapest loan; she chooses the creditor who is accessible, flexible, and does not ask what the money is for. Creditor institutions from different periods coexist: the moneylender, the self-help group, the MFI, the unused bank account. This is path dependence and institutional layering, not a transition from "informal" to "formal".
+
+- *Blind spot:* the lens describes the persistence of the arrangement well, but has less to say about who systematically gains from it.
+
+**Marxism.** The moneylender combines usurer's capital with control over labor [@bhaduri1973]. Interest and below-market labor obligations appropriate part of the household's income: financial expropriation in addition to exploitation at work. Debt keeps Selvi's family available as cheap labor at harvest time. Shah [-@shah2025] traces the "moneylender–state nexus" back to colonial land taxation, which forced peasants to need cash.
+
+- *Blind spot:* the lens risks reading every loan as extraction, even where credit also helps Selvi cope with a shock.
+
+**Dependency theory.** The lens operates mainly at the level of countries and has little to say about a village lender. One could read the rural household as a periphery within a peripheral economy, but this adds little to the other lenses.
+
+---
+
+# Case B: Microfinance in Andhra Pradesh
+
+**NIE.** Joint liability is an institutional innovation: group members screen and monitor each other, which replaces collateral [@ghatakGuinnane1999]. The crisis follows from a breakdown of these mechanisms: too many lenders, multiple borrowing, no shared credit information, and weak regulation. The Hyderabad evaluation [@banerjeeEtAl2015] shows modest but real benefits. Policy: credit bureaus, caps on the number of loans per borrower, consumer protection, and regulation instead of prohibition.
+
+- *Blind spot:* why the demand for credit was so large, and why most loans financed consumption rather than enterprise.
+
+**OIE / evolutionary.** Commercial MFIs grew on a publicly subsidized social infrastructure: women's self-help groups built over decades. Group meetings that once served mutual support turned into instruments of repayment discipline. In Veblen's terms, an instrumental institution acquired ceremonial functions that serve status and power rather than provisioning.
+
+- *Blind spot:* the lens is less precise about the profit motive behind the shift and about the role of investors.
+
+**Marxism and social reproduction.** Most microloans financed food, health care and school fees: reproductive debt that generates no income [@shah2025]. Repayment then comes from selling assets, eating less, working more, or borrowing elsewhere. The SKS listing shows who gains: shareholders and investors receive a stable income stream, while the risk stays with the borrowers, mostly women. Fraser [-@fraser2016] would add that the debt fills a gap left by the retreat of the state from social provision.
+
+- *Blind spot:* the RCT finding that some households did benefit fits less easily into this account.
+
+**Dependency theory.** The securitization of loan portfolios and the entry of international investors tie lending in Indian villages to global financial markets. Part of the surplus flows to investors in the financial centers. For investors, microloans are attractive precisely because repayments move little with the global business cycle.
+
+- *Blind spot:* the crisis was triggered and resolved domestically, by the state government.
+
+---
+
+# Case C: The Rupee and the Sri Lankan Default
+
+**NIE.** In the mainstream view, global shocks hit countries with weak fundamentals hardest: a current-account deficit, dependence on short-term foreign capital, and limited policy credibility (pull factors). "Debt intolerance" [@reinhartEtAl2003] means that countries with a history of default and weak institutions can sustain only low levels of debt. India's domestic-currency debt and its institutions explain why it weathered 2013; Sri Lanka's reliance on dollar bonds explains its default. Policy: strengthen institutions and buffers, and use targeted capital-flow management where needed [@pasrichaNier2022].
+
+- *Blind spot:* why a change in US monetary policy, with nothing changing in India, could move the rupee by a fifth.
+
+**OIE / evolutionary.** The episode fits Minsky's financial instability: inflows in good times build up fragile positions that unwind abruptly [@minsky1986]. India's capital controls and domestic-currency debt are evolved safeguards. Its developmental credit institutions, nationalized banks and directed lending, were never fully dismantled. The international currency hierarchy itself is a path-dependent institution.
+
+- *Blind spot:* the lens describes fragility well but is less clear about who enforces the hierarchy.
+
+**Marxism.** Global finance capital disciplines peripheral states. IMF programs, as in Sri Lanka, typically require austerity, which shifts the costs of adjustment onto workers and the poor. Debt service transfers income from taxpayers in the periphery to creditors in the center.
+
+- *Blind spot:* the differences between India and Sri Lanka, which share much of the same global position.
+
+**Dependency theory and international financial subordination.** This is the home ground of the lens [@alami2023]. Global push factors, not domestic choices, drive capital flows. Peripheral currencies sit at the bottom of a hierarchy: investors flee them first in any crisis, and countries must hold costly dollar reserves. "Original sin", the inability to borrow abroad in one's own currency, exposes them to exchange-rate risk [@eichengreenHausmann1999]. That 3.7 billion people live in countries paying more in interest than on health or education [@unctad2026debt] is a structural pattern, not the sum of national mistakes.
+
+- *Blind spot:* the lens explains why both countries were exposed, but less well why India avoided a crisis while Sri Lanka did not.
+
+---
+
+# Synthesis
+
+1. **Every lens has a home scale.** NIE is most precise at the level of contracts and households, dependency theory at the level of countries and the world system. Marxism is the only lens that connects both levels in a single argument, at the risk of reading every credit relation as extraction.
+2. **The lenses disagree less on facts than on questions.** No lens denies that moneylenders charge high rates or that the rupee fell in 2013. They differ on *why* the borrower has no alternatives, and on *who gains*.
+3. **The policy conclusions differ more than the diagnoses.** Better contracts and regulation (NIE), building on existing institutions (OIE), changing the conditions that create the demand for debt (Marxism), or changing the international hierarchy (dependency theory).
+4. **Back to the guiding question.** The poor pay the most for finance because of risk and missing information (NIE), because credit is embedded in unequal social relations (OIE), because lenders appropriate part of their income (Marxism), and because their countries sit at the bottom of a hierarchy of currencies (dependency theory). These answers are not mutually exclusive, but they lead to very different politics.
+
+# References
+
+::: {#refs}
+:::

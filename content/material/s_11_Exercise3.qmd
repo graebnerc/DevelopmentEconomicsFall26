@@ -1,0 +1,153 @@
+---
+title: "Exercise 3: One Fact, Four Lenses"
+subtitle: "Session 11: Finance and Development"
+format:
+  html: default
+  pdf: default
+header-includes:
+  - |
+    \usepackage{fontspec}
+    \setmainfont{Liberation Sans}
+---
+
+# Exercise Overview
+
+**Learning objectives:**
+
+- Apply the four theoretical lenses of this course to concrete problems of finance and development
+- See how the same facts support different diagnoses, and different policies
+- Identify what each lens makes visible, and where it has little to say
+
+**The guiding question of the session:** Those who need finance most pay the most for it and carry the most risk. Why?
+
+---
+
+**Setup for the in-class part (about 20 minutes)**
+
+- Work in groups of 3–4 students.
+- Each group receives **one case** (A, B or C) and **one lens** (NIE, OIE/evolutionary, Marxism, dependency theory).
+- Work through the four questions below for your combination (12 minutes).
+- In the plenary, each group reports its answers in two sentences. Together we fill in the matrix at the end of this sheet.
+- If you read the micro pair, you will most likely receive case A or B; if you read the macro pair, case C.
+
+The remaining cells of the matrix are a good follow-up exercise and exam preparation.
+
+---
+
+# The Four Lenses: A Reminder
+
+| Lens | Sessions | Actors | Core ideas you can use |
+|------|----------|--------|------------------------|
+| **New Institutional Economics (NIE)** | 5–6 | Rational optimizers facing costs of information and enforcement | Transaction costs, asymmetric information (adverse selection, moral hazard), property rights and collateral, contract design, institutional quality |
+| **Original Institutional / evolutionary economics (OIE)** | 5, 9 | Socially embedded "habit creatures" | Institutions as habits and social rules, path dependence, power, ceremonial vs. instrumental functions, embeddedness; credit creation by banks (Schumpeter), financial fragility (Minsky), development banks |
+| **Marxism** | 7 | Classes with opposed interests | Exploitation and expropriation, surplus, primitive accumulation / accumulation by dispossession, finance capital (Lenin, Hilferding), usurer's capital, social reproduction |
+| **Dependency theory** | 8 | Core and periphery in a world system | Structural subordination, unequal exchange, surplus transfer from periphery to core, external constraints; here also currency hierarchy and international financial subordination |
+
+---
+
+# The Cases
+
+## Case A: The moneylender (rural India)
+
+*A stylized case, based on patterns documented by Guérin, D'Espallier and Venkatasubramanian (2013) and Shah (2025).*
+
+- Selvi is a landless agricultural laborer in a village in Tamil Nadu. Her household earns irregular daily wages; in the lean season there is almost no work.
+- When her husband needs hospital treatment, she borrows 15,000 rupees from a local moneylender at an interest rate of 5% per month. The moneylender is also a landowner for whom her family works at harvest time; part of the debt can be "repaid" in labor at a wage below the local rate.
+- Selvi has a bank account, opened during a government campaign, but it is almost never used. The nearest bank branch asks for documents and collateral she does not have, takes weeks to decide, and lends only for "productive" purposes.
+- She also belongs to a women's self-help group and has a small loan from a microfinance institution. She uses the new loan to pay the moneylender's interest.
+- Background: in India in 2024, 63% of adults borrowed money. 34% borrowed from family or friends, 15% from a bank or similar institution. 31% borrowed for health care, 12% to start or run a business (Global Findex 2025).
+
+## Case B: Microfinance in Andhra Pradesh
+
+- In the 2000s, Andhra Pradesh became the center of Indian microfinance. Commercial microfinance institutions (MFIs) grew on top of a large, publicly supported network of women's self-help groups.
+- Loans were given to groups of women who were jointly liable for repayment. Weekly repayments started immediately, whatever the loan was used for.
+- In August 2010, SKS Microfinance, the largest Indian MFI, went public on the stock market. The listing was celebrated as proof that lending to the poor can be very profitable. Microfinance portfolios were also attractive to international investors.
+- In the same year, many households held loans from several MFIs at once, often taking a new loan to repay an old one. Reports of coercive debt collection and of suicides of over-indebted borrowers accumulated.
+- In October 2010, the state government issued an emergency ordinance that restricted MFI lending and collection practices. Repayment rates collapsed, and the sector shrank sharply.
+- A randomized evaluation in Hyderabad, the state capital (Banerjee et al. 2015), found that access to microcredit led some households to invest in existing businesses and buy durable goods, but did not raise average consumption and had no measurable effect on health, education, or women's decision-making.
+
+## Case C: The rupee and the Sri Lankan default
+
+- In May 2013, the US Federal Reserve signaled that it would soon slow down its purchases of bonds ("tapering"). Nothing had changed in India.
+- Over the following three months, foreign investors withdrew money from emerging markets. The Indian rupee lost about a fifth of its value against the US dollar and hit a record low in August 2013. Investment bankers listed India among the "Fragile Five", together with Brazil, Indonesia, South Africa and Turkey.
+- India ran a large current-account deficit at the time. However, most of its public debt was denominated in rupees and held domestically, and India kept considerable controls on capital flows. It weathered the episode without a debt crisis.
+- India's neighbor Sri Lanka had increasingly borrowed on international markets in US dollars since the late 2000s. When its foreign-exchange reserves ran out, it suspended payments on its external debt in April 2022 — its first default since independence — and turned to the IMF.
+- Developing countries today pay record amounts of interest on their public debt: 3.7 billion people live in countries that spend more on interest than on health or education (UNCTAD 2026).
+
+---
+
+# Analysis Task (12 minutes)
+
+For your combination of case and lens, answer the following questions.
+
+## 1. Diagnosis
+
+**Question:** According to your lens, why is finance so expensive and so risky for the actors in your case? Name the key mechanism.
+
+\ \
+
+\ \
+
+\ \
+
+## 2. Concepts
+
+**Question:** Which two or three concepts of your lens do the work in this diagnosis? Where exactly do you see them in the case?
+
+\ \
+
+\ \
+
+\ \
+
+## 3. Blind spots
+
+**Question:** Which facts in the case does your lens find hard to explain, or tend to overlook?
+
+\ \
+
+\ \
+
+\ \
+
+## 4. What follows?
+
+**Question:** What should be done according to your lens, and by whom?
+
+\ \
+
+\ \
+
+\ \
+
+---
+
+# The Matrix (plenary)
+
+Fill in the diagnosis and the policy conclusion for each cell, in a few words.
+
+| | **NIE** | **OIE / evolutionary** | **Marxism** | **Dependency theory** |
+|---|---|---|---|---|
+| **A: Moneylender** | . | . | . | . |
+| **B: Andhra Pradesh** | . | . | . | . |
+| **C: Rupee and Sri Lanka** | . | . | . | . |
+| **What follows?** | . | . | . | . |
+
+---
+
+# Follow-up Questions (at home)
+
+1. Pick one **row** of the matrix. Are the four diagnoses mutually exclusive, or could several be true at once? Which facts would you need to decide between them?
+2. Pick one **column**. Is your lens equally convincing at the household and at the country level? Where is its "home scale"?
+3. In case A, Selvi uses a microloan to repay the moneylender. Is this evidence for or against the claim that formal and informal finance are substitutes?
+4. Return to the guiding question. Write a short answer (max. 150 words) that draws on at least two lenses.
+
+---
+
+# References
+
+- Banerjee, A., Duflo, E., Glennerster, R. and Kinnan, C. (2015). The Miracle of Microfinance? Evidence from a Randomized Evaluation. *American Economic Journal: Applied Economics* 7(1), 22–53.
+- Guérin, I., D'Espallier, B. and Venkatasubramanian, G. (2013). Debt in Rural South India: Fragmentation, Social Regulation and Discrimination. *Journal of Development Studies* 49(9), 1155–1171.
+- Shah, A. (2025). *The Violence of Financial Inclusion: Chronic Indebtedness as Class Oppression in Modern India*. Bielefeld: transcript.
+- UNCTAD (2026). *A World of Debt 2026: Rising Debt Costs and Stalling Development*. Geneva: United Nations.
+- World Bank (2025). *The Global Findex Database 2025*. Washington, DC: World Bank.

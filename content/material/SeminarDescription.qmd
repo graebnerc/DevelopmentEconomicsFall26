@@ -99,7 +99,7 @@ The latest version of the syllabus will be made available here.
 | 8  | 13.11.      | The Global Political Economy of Development                  | In-person |
 | 9  | 20.11.      | Technology Gaps, Innovation Systems, and Economic Complexity | In-person |
 | 10 | 27.11.      | Sustainable Development, Environmental Limits, and Degrowth  | In-person |
-| 11 | 04.12.      | *Buffer / Exam Preparation*                                  | In-person |
+| 11 | 04.12.      | Finance and Development: Investment, Inclusion, and Vulnerability | In-person |
 | 12 | 11.12.      | Summary and Open Questions                                   | In-person |
 
 ::: {.callout-warning}
