@@ -1169,6 +1169,72 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .slides section .recap-list ul { margin: 0; padding-left: 1.0em; }
 .reveal .slides section .recap-list ul > li { font-size: 1em; margin-bottom: 0.4em; }
 
+// ---- added for L09 (technology gaps, innovation systems, complexity) -------
+// Deck-agnostic like the blocks above; nothing below changes how the earlier
+// decks render.
+
+// Roadmap slides of the master: a light-blue "Roadmap" kicker above the
+// title, light-blue numbers on the list. ## Title {.roadmapslide}
+.reveal section.roadmapslide > h2::before {
+  content: "Roadmap";
+  display: block;
+  color: #5E9FCB;
+  font-weight: 400;
+  font-size: 0.55em;
+  letter-spacing: 0;
+  margin-bottom: 0.25em;
+}
+.reveal section.roadmapslide > h2::after { display: none; }
+.reveal section.roadmapslide ol { margin-top: 0.8em; }
+.reveal .slides section.roadmapslide ol > li { font-size: 1.15em; margin-bottom: 0.45em; }
+.reveal section.roadmapslide ol > li::marker { color: #5E9FCB; }
+
+// Absolutely placed box diagrams (capability trap, NIS): a stage, boxes,
+// free labels. SVG arrows underneath use the .draw helper above.
+.reveal .dg { position: relative; width: 1400px; margin: 0 auto; color: $euf-blue; }
+.reveal .dg .bx {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid $euf-blue;
+  background: #FFFFFF;
+  font-size: 1.0em;
+  line-height: 1.25;
+  padding: 0 0.4em;
+}
+.reveal .dg .bx.solid { background: $euf-blue; color: #FFFFFF; font-weight: 700; }
+.reveal .dg .bx.thin { border-width: 1.5px; }
+.reveal .dg .lbl { position: absolute; text-align: center; line-height: 1.3; }
+.reveal .dg .lbl.left { text-align: left; }
+.reveal .dg .lbl em { color: #1A1A1A; }
+
+// Strengths in green, weaknesses in red, inside a list (L09, "No paradigm
+// is perfect"): - [text]{.pro} / - [text]{.con}
+.reveal .pro { color: #3E8E41; }
+.reveal .con { color: $euf-red; }
+.reveal .pro strong { color: #2E6E31; }
+.reveal .con strong { color: #B83A28; }
+
+// A row of figures, each with a caption underneath (L09, product space).
+.reveal .figrow { display: flex; justify-content: space-between; gap: 1em; }
+.reveal .figrow > div { flex: 1; text-align: center; }
+.reveal .figrow p { margin: 0; }
+.reveal .figrow img { margin: 0 auto; }
+.reveal .figrow .figcap { color: $euf-gray; font-size: 0.85em; margin-top: 0.2em; }
+
+// Figures of an r-stack need a white ground, so that the later one hides the
+// earlier one when it fades in.
+.reveal .r-stack img { background: #FFFFFF; }
+
+// The full-bleed quote slide with bullets under the quote (L09): white list
+// text, and no logo, footer or number on the blue ground, as on dividers.
+.reveal .slides section.quote ul > li { color: #FFFFFF; }
+body:has(section.quote.present) .footer,
+body:has(section.quote.present) .slide-number,
+body:has(section.quote.present) .slide-logo { display: none !important; }
+
 // ---- added for L11 (finance and development) -------------------------------
 // One colour per theoretical lens, all taken from colours the earlier decks
 // already use: light blue (NIE), teal (OIE / evolutionary), red (Marxism),
@@ -1258,3 +1324,40 @@ $lens-dep:  #B5701B;
 .reveal .reading .rhead { display: block; font-weight: 700; margin-bottom: 0.3em; }
 .reveal .slides section .reading ul > li { font-size: 0.95em; margin-bottom: 0.35em; }
 
+// Names that move on a click (L09, product space by country; after
+// EcolEcon26 L05): stacked top right on entry, one click carries each name
+// below its panel. The .move fragment is never hidden, only marked visible.
+.reveal .slides section .fragment.move { opacity: 1; visibility: inherit; }
+.reveal .psq { position: relative; margin: 3.4em 0 2.6em 0; }
+.reveal .psq .move p { margin: 0; }
+.reveal .psq .psname {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: $euf-blue;
+  font-weight: 700;
+  font-size: 0.9em;
+  left: 86%;
+  transition: left 0.9s ease-in-out, top 0.9s ease-in-out;
+}
+.reveal .psq .psname.n1 { top: -3.3em; }
+.reveal .psq .psname.n2 { top: -2.1em; }
+.reveal .psq .psname.n3 { top: -0.9em; }
+.reveal .psq .move.visible .psname { top: calc(100% + 0.2em); }
+.reveal .psq .move.visible .psname.p1 { left: 16.7%; }
+.reveal .psq .move.visible .psname.p2 { left: 50%; }
+.reveal .psq .move.visible .psname.p3 { left: 83.3%; }
+
+// Stylized product space (L09; same rules as EcolEcon26 L05).
+.reveal svg.diagram { display: block; margin: 0.4em auto; overflow: visible; }
+.reveal svg.diagram text { font-family: $font-family-sans-serif; }
+.reveal svg.stylised-ps { margin-top: -0.4em; }
+.reveal svg.stylised-ps .edge { stroke: #C9D1D8; stroke-width: 2; }
+.reveal svg.stylised-ps .hl   { stroke: $euf-blue; stroke-width: 5; }
+.reveal svg.stylised-ps .far  { stroke: $euf-red; stroke-width: 3; stroke-dasharray: 8 7; }
+.reveal svg.stylised-ps .ring { fill: none; stroke: $euf-blue; stroke-width: 3; }
+.reveal svg.stylised-ps .pslbl { fill: $euf-navy; font-size: 20px; }
+.reveal svg.stylised-ps .pscap { fill: $euf-blue; font-size: 22px; font-weight: 700; }
+.reveal svg.stylised-ps .far-cap,
+.reveal svg.stylised-ps .path-cap { fill: $euf-red; }
+.reveal svg.stylised-ps .ps-path { stroke: $euf-red; stroke-width: 5; stroke-linejoin: round; }
