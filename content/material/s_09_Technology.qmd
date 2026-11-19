@@ -12,7 +12,7 @@ We begin by identifying what dependency theory leaves unexplained at the micro-l
 
 We then introduce National Innovation Systems (NIS) as the institutional framework through which capability building occurs, and the Product Space and Economic Complexity Index as contemporary measurement tools that make the structure of productive knowledge visible in trade data.
 
-The case study contrasts South Korea and Brazil: starting from comparable positions in 1960, South Korea pursued deliberate, sequential moves through the product space while Brazil remained in the commodity periphery. The session closes with a critical discussion of the NIS approach — its Eurocentric assumptions, its weak theory of the state, and its neglect of the global power constraints that dependency theory foregrounds.
+The case study contrasts South Korea and Brazil: in 1960 Brazil was about twice as rich as South Korea and more industrialized. South Korea overtook it in the early 1980s through deliberate, sequential moves through the product space, while Brazil, after decades of import-substituting upgrading, fell back towards the commodity periphery after 2000. The session closes with a critical discussion of the NIS approach — its Eurocentric assumptions, its weak theory of the state, and its neglect of the global power constraints that dependency theory foregrounds.
 
 ## 🖥️ Lecture Slides
 
@@ -40,6 +40,10 @@ The case study contrasts South Korea and Brazil: starting from comparable positi
   - Nice overview over the NIS literature and its approach; the empirical approach is a bit dated but still an interesting read.
 - Reinert [-@reinert2007], *How Rich Countries Got Rich and Why Poor Countries Stay Poor*.
   - Very comprehensive, and historically reflected study on comparative development, which takes many innovation arguments seriously, but complements them nicely with structuralist theory.
+- Amsden [-@amsden1989], *Asia's Next Giant: South Korea and Late Industrialization*.
+  - The classic account of Korea's export-led industrialization: subsidies and protection in exchange for export performance.
+- Bruton [-@bruton1998], "A Reconsideration of Import Substitution".
+  - Concise review of what import substitution in Latin America achieved, and why it ran out of steam.
 
 -------
 
