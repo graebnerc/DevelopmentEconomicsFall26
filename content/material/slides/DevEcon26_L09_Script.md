@@ -4,7 +4,9 @@ Companion to `DevEcon26_L09_Technology.qmd`, in the same shape as the L06
 script. Headings follow the slide titles; where several slides share a
 title, the subtitle is added in brackets. G-numbers refer to
 `L09-slide-review.md`. Short reminders sit in the deck itself as speaker
-notes (press S): slides 9, 23, 32–34, 39 and 41. This file holds the longer
+notes (press S): slides 9, 12, 15 and 24. Since the first run (20 Nov 2026) the
+case study and the critiques are a deck of their own, with their own
+script: `DevEcon26_L10_Script.md`. This file holds the longer
 material.
 
 Not part of the website; a lecturer's file.
@@ -64,8 +66,8 @@ Not part of the website; a lecturer's file.
 >   maker of commercial jets; Petrobras' research centre and its deep-water
 >   drilling. The failure is the informatics policy: the 1984 law reserved
 >   the computer market for domestic firms until 1992, without the export
->   discipline or the scale that Korea and Taiwan had (slide 47 mentions
->   it).
+>   discipline or the scale that Korea and Taiwan had (Critique 4 in the
+>   session 10 deck mentions it).
 > - The point for the diagram: Brazil had strong *islands*, but the parts
 >   did not form a coherent system. That is the first question on slide
 >   16 ("Is the system coherent?").
@@ -81,31 +83,3 @@ Not part of the website; a lecturer's file.
 > rents. Details in the speaker notes.
 
 ---
-
-## 05 — Case study: South Korea & Brazil
-
-**Export-led industrialization in East Asia** (G11, which "Asian Tigers")
-
-> The slides talk about Korea and Taiwan. The four "Asian Tigers" did not
-> follow one model:
->
-> - **South Korea:** protection plus export discipline, directed credit,
->   large conglomerates (chaebol), little FDI.
-> - **Taiwan:** the same mix of protection and export push, but carried by
->   many small and medium firms, plus state-owned firms upstream.
-> - **Hong Kong:** a free-trade entrepôt with almost no industrial policy.
->   Light manufacturing came with entrepreneurs who fled Shanghai after
->   1949; later the economy turned to finance and services.
-> - **Singapore:** FDI-led. The Economic Development Board (1961) invited
->   multinationals in; the state controlled land, housing and savings (the
->   Central Provident Fund) and ran government-linked companies.
->
-> So "the East Asian model" is mostly the Korea–Taiwan model. Hong Kong is
-> the one case close to the free-market reading, and it is a city-state
-> with a special history. If someone cites Hong Kong as proof that free
-> trade works, that is the answer.
-
-**Economic complexity, 1962–2024** (G10)
-
-> What the ECI can and cannot see, and why exports are still a fair proxy
-> (Saltarelli et al. 2020): see the speaker notes.
