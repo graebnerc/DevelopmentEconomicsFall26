@@ -1,0 +1,39 @@
+---
+title: "🗓️ Session 10: Catching Up or Falling Behind? Import Substitution, Export-Led Growth, and Innovation Systems in Practice"
+date: "2026-11-27"
+date-modified: last-modified
+---
+
+## Abstract
+
+This session completes [session 9](/content/material/s_09_Technology.qmd) and applies its tools (technological capabilities, national innovation systems, and economic complexity) to a historical case. It contrasts South Korea and Brazil: in 1960 Brazil was about twice as rich as South Korea and more industrialized. South Korea overtook it in the early 1980s through deliberate, sequential moves through the product space, while Brazil, after decades of import-substituting upgrading, fell back towards the commodity periphery after 2000. The session closes with a critical discussion of the NIS approach — its Eurocentric assumptions, its weak theory of the state, and its neglect of the global power constraints that dependency theory foregrounds.
+
+On the way, we compare the two great strategies of late industrialization: **import-substituting industrialization** in Latin America, which built an industrial base behind protection but ran into the limits of small home markets and a chronic shortage of foreign exchange, and **export-oriented industrialization** in East Asia, where support for firms was tied to their export performance.
+
+## 🖥️ Lecture Slides
+
+<!-- slides: pending -->
+*The slides will be made available here after the lecture.*
+
+## 📚 Mandatory Reading
+
+No new mandatory reading: this session completes session 9. If you have not read them yet, read the two texts listed there, Dosi, Grazzi & Moschella [-@dosiGrazziMoschella2015] and Hidalgo [-@hidalgo2021].
+
+## 🏆 Further Readings
+
+- Amsden [-@amsden1989], *Asia's Next Giant: South Korea and Late Industrialization*.
+  - The classic account of Korea's export-led industrialization: subsidies and protection in exchange for export performance.
+- Bruton [-@bruton1998], "A Reconsideration of Import Substitution".
+  - Concise review of what import substitution in Latin America achieved, and why it ran out of steam.
+- Chang [-@chang2002], *Kicking Away the Ladder: Development Strategy in Historical Perspective*.
+  - How today's rich countries used the policies they now discourage; the background to the critique of global power constraints.
+
+-------
+
+If you have questions or problems, please post them in the [Moodle](https://elearning.uni-flensburg.de/moodle/course/view.php?id=17917) forum.
+
+
+## References
+
+::: {#refs}
+:::

@@ -1,0 +1,961 @@
+---
+title: "Catching Up or Falling Behind?"
+subtitle: "Import Substitution, Export-Led Growth, and Innovation Systems in Practice — Development Economics, Lecture 10"
+author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
+institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
+date: "2026-11-27"
+date-format: "D MMMM YYYY"
+bibliography: ../../../references/references.bib
+csl: ../../../references/jepp.csl
+knitr:
+  opts_chunk:
+    dev: ragg_png
+execute:
+  echo: false
+  warning: false
+  message: false
+filters:
+  - produnis/timer
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.07
+    center: false
+    theme: [default, euf-slides.scss]
+    slide-number: true
+    show-slide-number: all
+    menu: true
+    incremental: true
+    auto-stretch: false
+    footer: " "
+    logo: assets/euf-logo.svg
+    embed-resources: true
+    progress: false
+    transition: none
+    history: false
+---
+
+```{r}
+#| label: setup
+# =============================================================================
+# DevEcon26 L10 — Catching Up or Falling Behind? The second half of the
+# technology session: until the first run (20 Nov 2026) these slides were
+# the case study, critiques and summary of DevEcon26_L09_Technology.qmd, and
+# the review rounds for them are in L09-slide-review.md. The setup below is
+# the L09 setup unchanged; the deck reads the same slides/data/l09-*.csv.
+#
+# (Original L09 header follows.)
+# DevEcon26 L09 — Technology Gaps, Innovation Systems, and Economic Complexity.
+# Converted from DevEcon26_L09_Technology.pdf (no Keynote file), November
+# 2026. Typos fixed, wording otherwise kept; builds added; all charts redrawn
+# from current data. Slides marked NEW in a comment are additions for topics
+# the PDF did not cover. Review: L09-slide-review.md (keyed to the slide
+# numbers of this deck, with the PDF page in brackets).
+#
+# Data: every chart reads a small CSV in slides/data/l09-*.csv, written by
+# slides/data/L09-data.R from the Growth Lab's Atlas data (Harvard Dataverse,
+# April 2026 release, trade up to 2024), the World Bank WDI and PWT 11.0. Run
+# that script to refresh; the deck itself needs no network.
+#
+# Builds follow document order. Raw HTML only for the two box diagrams
+# (capability trap, NIS) and the small country–capability–product network,
+# whose fragments carry indices; their slides have no other builds.
+# =============================================================================
+suppressPackageStartupMessages({
+  library(dplyr); library(readr); library(ggplot2); library(ggrepel)
+  library(scales)
+})
+
+euf_blue  <- "#00395B"
+euf_red   <- "#DF5541"
+euf_gray  <- "#6F6F6F"
+euf_rule  <- "#D5D5D5"
+euf_light <- "#8FBBD9"
+
+col_case  <- c(KOR = euf_blue, BRA = euf_red)
+name_case <- c(KOR = "South Korea", BRA = "Brazil", TWN = "Taiwan",
+               MEX = "Mexico", ARG = "Argentina")
+
+theme_l09 <- function(base = 19) {
+  theme_minimal(base_size = base) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "grey92"),
+          axis.text  = element_text(colour = euf_gray),
+          axis.title = element_text(colour = euf_blue),
+          plot.subtitle = element_text(colour = euf_blue, face = "bold"),
+          plot.caption  = element_text(colour = euf_gray, size = rel(0.62),
+                                       hjust = 0),
+          legend.position = "none")
+}
+
+eci_sitc <- read_csv("data/l09-eci-sitc.csv", show_col_types = FALSE)
+trade    <- read_csv("data/l09-wdi-trade.csv", show_col_types = FALSE)
+gdppc    <- read_csv("data/l09-pwt-gdppc.csv", show_col_types = FALSE)
+eci_gdp  <- read_csv("data/l09-eci-gdp.csv", show_col_types = FALSE)
+rca      <- read_csv("data/l09-rca-hs92.csv", col_types = cols(.default = "c"))
+ps_nodes <- read_csv("data/l09-ps-nodes.csv", show_col_types = FALSE,
+                     col_types = cols(product = "c"))
+ps_edges <- read_csv("data/l09-ps-edges.csv", col_types = cols(.default = "c"))
+
+# ---- the product space ------------------------------------------------------
+cluster_cols <- c(
+  "Agriculture"                                     = "#5DB660",
+  "Minerals"                                        = "#8C6D46",
+  "Textile Apparel and Accessories"                 = "#E8B22D",
+  "Textile and Home Goods"                          = "#F28E2B",
+  "Construction, Building, and Home Supplies"       = "#B07AA1",
+  "Industrial Chemicals and Metals"                 = "#DF5541",
+  "Metalworking and Electrical Machinery and Parts" = "#5E9FCB",
+  "Electronic and Electrical Goods"                 = "#00395B"
+)
+
+ps_edges_xy <- ps_edges |>
+  inner_join(select(ps_nodes, from = product, x, y), by = "from") |>
+  inner_join(select(ps_nodes, to = product, xend = x, yend = y), by = "to")
+
+ps_base <- function() {
+  ggplot() +
+    geom_segment(data = ps_edges_xy, aes(x, y, xend = xend, yend = yend),
+                 colour = "grey82", linewidth = 0.2) +
+    coord_equal() +
+    theme_void() +
+    theme(legend.position = "none")
+}
+
+ps_legend <- theme(legend.position = "right",
+                   legend.text  = element_text(size = 14, colour = euf_blue),
+                   legend.title = element_text(size = 15, colour = euf_blue),
+                   legend.key.height = unit(1.0, "lines"))
+
+fig_ps_country <- function(iso) {
+  n <- mutate(ps_nodes, on = product %in% filter(rca, iso3 == iso)$product)
+  ps_base() +
+    geom_point(data = filter(n, !on), aes(x, y), colour = "grey85", size = 1.4) +
+    geom_point(data = filter(n, on), aes(x, y, colour = cluster), size = 2.3) +
+    scale_colour_manual(values = cluster_cols)
+}
+
+# ---- ECI and income ----------------------------------------------------------
+fig_eci_gdp <- function(highlight = FALSE) {
+  d <- mutate(eci_gdp, rich_res = !is.na(rents) & rents >= 10,
+              country = recode(country, "Korea, Rep." = "South Korea",
+                               "United Arab Emirates" = "UAE"))
+  p <- ggplot(d, aes(eci, gdppc)) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+                colour = euf_gray, linewidth = 0.9, linetype = "dashed") +
+    geom_point(colour = euf_blue, alpha = 0.55, size = 2.6)
+  if (highlight) {
+    lab <- filter(d, iso3 %in% c("QAT", "ARE", "SAU", "KWT", "NOR", "AUS",
+                                 "CHL", "SGP", "IRL", "CHE", "JPN", "KOR",
+                                 "BRA", "DEU", "NGA"))
+    p <- p +
+      geom_point(data = filter(d, rich_res), colour = euf_red, size = 3.2) +
+      geom_text_repel(data = lab, aes(label = country), size = 4.8,
+                      colour = euf_blue, min.segment.length = 0,
+                      segment.colour = euf_gray, box.padding = 0.4, seed = 4)
+  }
+  p +
+    scale_y_log10(labels = label_dollar(scale = 1e-3, suffix = "k")) +
+    labs(x = "Economic Complexity Index (2024)",
+         y = "GDP per capita\n(PPP, log scale)",
+         caption = paste("ECI: Growth Lab at Harvard (2026), HS92, the", nrow(d), "ranked countries with WDI data.",
+                         "GDP per capita: World Bank WDI, constant 2021 PPP $, latest year up to 2024.")) +
+    theme_l09()
+}
+
+# ---- Korea and Brazil over time ---------------------------------------------
+# A highlighted pair over grey context lines, labelled at their right ends.
+fig_pair <- function(d, yvar, to, ylab, caption, xlim, ylim = NULL,
+                     ylabels = waiver(), zero = FALSE) {
+  d  <- filter(d, year <= to) |> rename(v = all_of(yvar)) |> filter(!is.na(v))
+  bg <- filter(d, !iso3 %in% names(col_case))
+  fg <- filter(d, iso3 %in% names(col_case))
+  end_of <- function(x) x |> group_by(iso3) |> slice_max(year, n = 1) |> ungroup()
+  p <- ggplot()
+  if (zero) p <- p + geom_hline(yintercept = 0, colour = euf_rule)
+  p +
+    geom_line(data = bg, aes(year, v, group = iso3), colour = "grey80",
+              linewidth = 0.8) +
+    geom_line(data = fg, aes(year, v, colour = iso3), linewidth = 1.6) +
+    geom_point(data = end_of(fg), aes(year, v, colour = iso3), size = 3) +
+    # One label layer for all five countries, pushed apart vertically, so
+    # that close end values (e.g. in 1980) do not overlap.
+    geom_text_repel(
+      data = end_of(d) |>
+        mutate(case = iso3 %in% names(col_case),
+               ff = if_else(case, "bold", "plain"),
+               sz = if_else(case, 5.6, 4.6)),
+      aes(year, v, colour = iso3, label = name_case[iso3], fontface = ff,
+          size = sz),
+      direction = "y", hjust = 0, nudge_x = 1, xlim = c(to + 0.8, NA),
+      box.padding = 0.12, min.segment.length = 0.3, segment.colour = "grey75",
+      seed = 9) +
+    scale_size_identity() +
+    scale_colour_manual(values = c(col_case, TWN = "grey60", MEX = "grey60",
+                                   ARG = "grey60")) +
+    scale_x_continuous(limits = xlim, breaks = seq(1960, 2020, 10)) +
+    scale_y_continuous(limits = ylim, labels = ylabels) +
+    labs(x = NULL, y = ylab, caption = caption) +
+    theme_l09()
+}
+
+fig_gdppc <- function(to) {
+  fig_pair(filter(gdppc, year >= 1953), "gdppc", to,
+           ylab = "GDP per capita (2021 PPP $)",
+           caption = "Penn World Table 11.0, expenditure-side real GDP at chained PPPs per person (rgdpe/pop).",
+           xlim = c(1953, 2040), ylim = c(0, 66000),
+           ylabels = label_dollar(scale = 1e-3, suffix = "k"))
+}
+
+fig_trade <- function(var, sub, code) {
+  fig_pair(trade, var, 2024, ylab = NULL,
+           caption = paste0("World Bank WDI, ", code, "."),
+           xlim = c(1960, 2042), ylim = c(0, 100),
+           ylabels = label_percent(scale = 1)) +
+    scale_x_continuous(limits = c(1960, 2042), breaks = seq(1960, 2020, 20)) +
+    labs(subtitle = sub) +
+    theme_l09(18)
+}
+
+fig_eci_time <- function(to) {
+  fig_pair(eci_sitc, "eci", to, ylab = "Economic Complexity Index",
+           caption = "Growth Lab at Harvard (2026), International Trade Data (SITC Rev. 2): ECI by country and year.",
+           xlim = c(1962, 2033), ylim = c(-0.7, 1.85), zero = TRUE)
+}
+```
+
+## Last week: what we established
+
+<!-- NEW for the split (20 Nov 2026): a recap of session 9, then the
+     objectives and the roadmap of this part. -->
+
+- Technology does **not diffuse automatically**: capabilities are tacit,
+  cumulative and path-dependent
+
+- Long-run export success rests on **technological**, not price
+  competitiveness (Kaldor paradox)
+
+- **National innovation systems**: firms, science, finance, state and
+  education, and whether they work together
+
+- **Economic complexity**: exports reveal capabilities; the product space
+  shows where a country can go next
+
+::: {.keybox .fragment}
+Today: does this explain why South Korea caught up and Brazil fell back?
+:::
+
+## Learning objectives
+
+- Explain why **import substitution** in Latin America and **export-led
+  industrialization** in East Asia ended so differently
+
+- Use **innovation systems** and **economic complexity** to read a
+  historical case
+
+- Assess the **blind spots** of the technology-gap approach, and relate it
+  to dependency theory, growth models and the NIE
+
+## Catching up or falling behind? {.roadmapslide}
+
+::: {.nonincremental}
+1. Case study: East Asia vs. Latin America
+2. Possible critiques
+3. Summary
+:::
+
+## Case Study: South Korea & Brazil {.divider background-color="#00395B"}
+
+::: {.secnum}
+01
+:::
+
+## Two regions, two different development paths {auto-animate="true" auto-animate-id="paths"}
+
+<!-- PDF 26, chart redrawn with PWT 11.0 (rgdpe instead of rgdpo, to 2023,
+     grey context lines for Taiwan, Mexico, Argentina). Build (19 Nov): the
+     bullet; the 1960 box with the chart to 1980; the arrow and the 2000 box
+     with the chart to 2023 (r-stack); the question. Explicit fragment
+     indices keep box and chart on the same click, so every fragment on
+     this slide carries one. -->
+
+::: {.fragment .nonincremental fragment-index=1}
+- South Korea and Brazil as exemplars for Latin America and East Asia
+:::
+
+::: {.columns}
+::: {.column width="48%"}
+::: {.flow style="margin-top: 0.8em;"}
+[[1960]{style="display: block; color: #5E9FCB; font-weight: 400; text-align: left;"}Brazil richer and more industrialized than Korea]{.fbox .fragment fragment-index=2 data-id="box1960" style="width: 300px; text-align: left; border-width: 2px;"} [➡]{.farr .fragment fragment-index=3 style="font-size: 2.2em;"} [[2000]{style="display: block; color: #5E9FCB; font-weight: 400; text-align: left;"}South Korea moved to core, Brazil remains in periphery]{.fbox .fragment fragment-index=3 data-id="box2000" style="width: 300px; text-align: left; border-width: 2px;"}
+:::
+
+::: {.fragment .nonincremental fragment-index=4}
+- What NIS highlights/obscures as compared to NIE and Dependency theory?
+:::
+:::
+
+::: {.column width="52%"}
+::: {.r-stack style="margin-top: -2.4em;"}
+::: {.fragment fragment-index=2}
+```{r}
+#| label: gdppc-1980
+#| fig-width: 8.0
+#| fig-height: 5.7
+fig_gdppc(1980)
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: gdppc-2023
+#| fig-width: 8.0
+#| fig-height: 5.7
+fig_gdppc(2023)
+```
+:::
+:::
+:::
+:::
+
+## Two regions, two different development paths {auto-animate="true" auto-animate-id="paths"}
+
+<!-- PDF 27. Left side as on the previous slide, so it stays in place. The
+     PDF showed manufacturing value added (% of GDP); WDI's Brazilian series
+     has no data before 1981 and a break around 1990, so the chart shows the
+     trade strategy instead (see the review). Build (19 Nov): exports on
+     entry; one click swaps it for manufactures (r-stack). -->
+
+::: {.nonincremental}
+- South Korea and Brazil as exemplars for Latin America and East Asia
+:::
+
+::: {.columns}
+::: {.column width="48%"}
+::: {.flow style="margin-top: 0.8em;"}
+[[1960]{style="display: block; color: #5E9FCB; font-weight: 400; text-align: left;"}Brazil richer and more industrialized than Korea]{.fbox data-id="box1960" style="width: 300px; text-align: left; border-width: 2px;"} [➡]{.farr style="font-size: 2.2em;"} [[2000]{style="display: block; color: #5E9FCB; font-weight: 400; text-align: left;"}South Korea moved to core, Brazil remains in periphery]{.fbox data-id="box2000" style="width: 300px; text-align: left; border-width: 2px;"}
+:::
+
+::: {.nonincremental}
+- What NIS highlights/obscures as compared to NIE and Dependency theory?
+:::
+:::
+
+::: {.column width="52%"}
+::: {.r-stack style="margin-top: -2.4em;"}
+::: {}
+```{r}
+#| label: trade-exp
+#| fig-width: 8.0
+#| fig-height: 5.7
+fig_trade("exports_gdp", "Exports of goods & services (% of GDP)",
+          "NE.EXP.GNFS.ZS")
+```
+:::
+
+::: {.fragment}
+```{r}
+#| label: trade-manuf
+#| fig-width: 8.0
+#| fig-height: 5.7
+fig_trade("manuf_export", "Manufactures (% of merchandise exports)",
+          "TX.VAL.MANF.ZS.UN")
+```
+:::
+:::
+:::
+:::
+
+## Two strategies of late industrialization
+
+::: {.bigtable .rowbuild .headlate style="width: 96%; margin: 0 auto; font-size: 0.9em;"}
+|                       |   Import-substituting industrialization (ISI)   |   Export-oriented industrialization (EOI)   |
+|:----------|:--------------:|:--------------:|
+| **Core idea**         | [Produce at home what was imported]{.fragment} | [Grow by selling manufactures on world markets]{.fragment} |
+| **Market that tests firms** | [Protected home market]{.fragment} | [World market]{.fragment} |
+| **Exchange rate**     | [Overvalued: cheap imported machines]{.fragment} | [Competitive, often undervalued: cheap exports]{.fragment} |
+| **Binding constraint** | [Foreign exchange, size of home market]{.fragment} | [Foreign demand, market access]{.fragment} |
+| **Theory behind**     | [Prebisch–Singer, CEPAL (session 8)]{.fragment} | [Developmental state (Amsden, Wade); market-friendly (World Bank 1993)]{.fragment} |
+:::
+
+::: {.arrow .fragment style="font-size: 1.15em;"}
+Not market vs. state: both regions protected and intervened.
+:::
+
+::: {.source}
+Hirschman [-@hirschman1968]; Bruton [-@bruton1998]; Amsden [-@amsden1989];
+Wade [-@wade1990]; World Bank [-@worldbank1993]; exchange rate: Rodrik
+[-@rodrik2008].
+:::
+
+::: {.notes}
+- **ISI** = import-substituting industrialization: make at home the
+  manufactures you used to import, behind protection, to get away from
+  commodity exports
+- **EOI** = export-oriented industrialization ("export-led growth"):
+  exports as the source of demand, foreign exchange and learning
+- **Overvalued currency (ISI), the story**
+  - Exchange rate fixed above the market level: one cruzeiro buys more
+    dollars than the market would give
+  - → imported machines and inputs are cheap for industry: an implicit
+    subsidy to investment
+  - → exports earn fewer cruzeiros: coffee exporters are implicitly taxed,
+    manufactured exports do not pay (anti-export bias)
+  - → demand for dollars exceeds supply → rationing by import licences and
+    multiple exchange rates
+- **Competitive currency (EOI)**: devaluation (Korea 1964, Taiwan 1958–61)
+  makes exports profitable; dearer imports also protect the home market;
+  exporters get duty-free inputs to offset this
+  - "Competitive" = kept at a level where exporting pays, i.e. at or
+    somewhat *below* the equilibrium value. In practice this often means
+    undervalued, hence "often undervalued" on the slide
+  - Rodrik (2008): across developing countries, undervaluation goes with
+    faster growth, because it raises the profitability of tradables, the
+    sector where market and institutional failures hold investment back
+  - Korea and Taiwan kept a realistic rate rather than a deeply undervalued
+    one; the most undervalued case is China in the 2000s
+- **Binding constraint** = what stops growth first
+  - ISI: industry needs imported machines and inputs, paid with dollars from
+    commodity exports (volatile, falling terms of trade) → balance-of-
+    payments crises, "stop-go"; small home market → no economies of scale
+  - EOI: growth only as fast as others buy: foreign demand, protection in
+    rich countries (e.g. textile quotas), and the adding-up problem when
+    many countries export the same goods
+-  Korea and Taiwan began with ISI in the 1950s.
+:::
+
+## Import substitution in Latin America {.dense}
+
+<!-- NEW. The strategy and its logic. Build in document order. -->
+
+::: {.subhead}
+The strategy
+:::
+
+- **Rationale**: falling terms of trade for commodity exporters (Prebisch–Singer, session 8) → industrialize to escape the periphery
+- **Origin**: the Great Depression and the Second World War cut imports → industry grew by necessity; CEPAL (1948) turned this into a strategy
+- **Instruments**
+  - High tariffs, import quotas, overvalued and multiple exchange rates
+  - Development banks and state-owned firms (Brazil: BNDE 1952, Petrobras 1953)
+  - Multinationals invited to produce behind the tariff wall (cars, appliances)
+- **Sequence**: ‘easy’ phase (consumer goods) → ‘hard’ phase (steel, chemicals, machinery)
+- **Results until about 1980**: fast growth (Brazil ~7% a year), a broad industrial base
+
+::: {.source}
+Hirschman [-@hirschman1968]; Bruton [-@bruton1998].
+:::
+
+::: {.notes}
+- Checked (19 Nov): CEPAL 1948, BNDE 1952, Petrobras 1953; Brazil's GDP
+  grew by roughly 7% a year 1950–80; "easy" vs. "hard" phase is
+  Hirschman's (1968) distinction
+- **Origin, the mechanism**
+  - 1929–33: commodity prices collapse (the coffee price more than
+    halves) → export earnings fall → no dollars for imports
+  - Devaluations and exchange controls make imports expensive → local
+    producers fill the gap
+  - Second World War: industrial countries produce for war, shipping is
+    disrupted → manufactured imports unavailable, local substitution again
+  - So ISI started as a *forced* response; CEPAL and Prebisch (1949–50)
+    turned it into a program
+- **Instrument 1: tariffs, quotas, exchange rates**
+  - Tariffs raise the price of imports → domestic production pays
+  - Quotas and licences cap import volumes (Brazil's "law of similars":
+    no import if a domestic "similar" product exists)
+  - Multiple exchange rates: cheap dollars for machines and inputs,
+    expensive dollars for consumer imports; coffee exporters got a low rate,
+    an implicit tax that financed industry (Brazil from 1953)
+- **Instrument 3: multinationals behind the tariff wall** ("tariff-jumping
+  FDI")
+  - Importing finished cars becomes prohibitive → to keep the market,
+    foreign firms must build plants locally
+  - The state adds local-content targets and incentives (Brazil's car
+    program of 1956: up to 95% domestic content by 1960; VW, Ford, GM,
+    Mercedes build plants)
+  - Fast industrial growth, but ownership, design and R&D stay abroad
+    (→ next slide)
+:::
+
+## Import substitution in Latin America {.dense}
+
+<!-- NEW. Why it ran out of steam. Build in document order. -->
+
+::: {.subhead}
+Why it ran out of steam
+:::
+
+- **Small home markets**, made smaller by high inequality → no economies of scale
+- **Anti-export bias**: overvalued currency and protection → few manufactured exports → **foreign-exchange bottleneck** (machines and inputs still imported)
+- **Protection without reciprocity**: no performance targets, no end date → rents instead of learning
+- **Multinationals** dominated the ‘hard’ phase; R&D stayed at headquarters → weak domestic linkages
+- **Debt-led growth** in the 1970s → interest rate shock 1979–82 → **debt crisis**, ‘lost decade’, liberalization (Washington Consensus)
+
+::: {.arrow .xl .fragment style="font-size: 1.15em;"}
+Industrialization without enough learning and without exports: the NIS reading
+:::
+
+::: {.notes}
+- **Red thread:** ISI solved the first problem (no industry), not the
+  second (no exports, little learning). Every weakness ends in the same
+  place: a shortage of dollars
+- Small, unequal markets → plants too small, costs too high → cannot
+  compete abroad
+- Overvalued currency + protection → firms sell only at home → exports stay
+  commodities → dollars for machines stay scarce → balance-of-payments
+  crises, "stop-go"
+- No reciprocity → protection becomes a permanent rent, not a temporary
+  learning space (contrast: Korea's export targets, next slides)
+- Multinationals → production capabilities, but few investment and linkage
+  capabilities (Lall; last week)
+- The dollar gap was filled with foreign debt in the 1970s (cheap
+  petrodollars) → US interest rates jump 1979–82 and commodity prices fall
+  → Mexico's default in August 1982 → debt crisis, IMF adjustment, a decade
+  of stagnation, then liberalization
+- **Takeaway for NIS:** protection as such is not the problem; protection
+  without learning pressure is
+:::
+
+## Export-led industrialization in East Asia {.dense}
+
+<!-- NEW. The strategy of Korea and Taiwan (Hong Kong and Singapore were
+     different: entrepôts, free trade, FDI). Build in document order. -->
+
+::: {.subhead}
+The strategy of South Korea and Taiwan
+:::
+
+- **Switch** from ISI to an export push in the early 1960s (Korea: devaluation 1964; Taiwan: reforms 1958–60)
+- **Reciprocity**: subsidies, credit and protection only in exchange for **export performance**
+- **Instruments**
+  - Directed credit through state-controlled banks, export targets reviewed monthly
+  - Competitive exchange rate, duty-free imported inputs for exporters
+  - Heavy and chemical industry drive (Korea 1973–79)
+- **Sequence**: wigs, textiles, plywood → steel, ships, chemicals → cars, electronics, semiconductors
+- **Developmental state**: a capable planning bureaucracy (Korea’s Economic Planning Board)
+
+::: {.source}
+Amsden [-@amsden1989]; Wade [-@wade1990]; Evans [-@evans1995].
+:::
+
+## Export-led industrialization in East Asia {.dense}
+
+<!-- NEW. Why it worked, and why the answer is contested. Build in document
+     order. -->
+
+::: {.subhead}
+Why it succeeded
+:::
+
+- **Export market as a test**: firms that failed lost support → discipline, learning from foreign buyers
+- **Exports earned foreign exchange** → imports of machines and technology possible
+- **Scale**: the world market instead of a small home market
+- **Initial conditions**: land reform, low inequality, high literacy
+- **Geopolitics and timing**: US aid and market access, Japanese technology, booming world trade, no WTO rules yet
+- **Contested**: ‘market-friendly’ policies (World Bank 1993) vs. ‘getting prices wrong’ (Amsden) vs. mere accumulation (Krugman 1994)
+
+::: {.arrow .xl .fragment style="font-size: 1.15em;"}
+Exporting boosted capability building, under exceptional conditions (→ critiques)
+:::
+
+::: {.source}
+World Bank [-@worldbank1993]; Amsden [-@amsden1989]; Krugman [-@krugman1994].
+:::
+
+::: {.notes}
+- **Three readings of the same success**
+- **"Market-friendly" (World Bank 1993, *The East Asian Miracle*)**
+  - Success came from the fundamentals: macro stability, high savings and
+    investment, education, openness to exports
+  - The state mostly "got the basics right"; selective industrial policy
+    played a small role and is hard to copy elsewhere
+  - Context: the report was financed by Japan, which wanted its
+    state-led model acknowledged; the result was a compromise
+- **"Getting prices wrong" (Amsden 1989; similarly Wade 1990)**
+  - The state deliberately *distorted* prices: subsidized credit,
+    protection, tax breaks, to make investment in new industries profitable
+  - Key: the distortions came with discipline. Firms got support only if
+    they met performance targets, above all export targets (reciprocity)
+  - So: not market vs. state, but how the state uses markets as a test
+- **"Mere accumulation" (Krugman 1994, drawing on Young 1995)**
+  - Growth accounting: most of the growth is explained by more inputs
+    (capital, labor, education), little by productivity (TFP)
+  - "Perspiration, not inspiration", like Soviet growth, so it must slow down;
+    the 1997 crisis seemed to confirm this
+  - Counter: accumulation on this scale *needed* the policies, and learning
+    is embodied in new machines and skills, which growth accounting books
+    as "inputs". Korea recovered quickly after 1997
+- **For this lecture:** the technology-gap view sides with Amsden and Wade:
+  capabilities are built through investment under learning pressure
+:::
+
+## South Korea and its deliberate capability building
+
+<!-- PDF 28. Build: the bullets; the NIS diagnosis box with its items. -->
+
+- **Directed credits** to strategic sectors via development banks
+
+- **Infant-industry protection** – selective and time-limited
+
+- **Restricted FDI**: licensing, reverse engineering and foreign loans
+  instead
+
+- Strong focus on **exports**
+
+::: {.source style="margin-top: 0.4em;"}
+Amsden [-@amsden1989]; Kim [-@kim1997].
+:::
+
+::: {.keybox .fragment style="width: 46%; margin: -1.6em 0 0 auto; font-size: 1.0em; text-align: left; padding: 0.6em 1.0em;"}
+[NIS diagnosis]{style="display: block; text-align: center; font-weight: 700; font-size: 1.15em; margin-bottom: 0.3em;"}
+
+::: {.small .nonincremental style="font-size: 0.95em;"}
+- Coherent state-industry coordination
+- Long time horizons, clear incentives
+- Intervention against short-run market signals
+- Sequential, managed moves in the product space
+:::
+:::
+
+## Brazil and the problems of Latin America
+
+<!-- PDF 29. Build: the bullets; the NIS diagnosis box. -->
+
+::: {.columns}
+::: {.column width="52%"}
+- **Import substitution** built an industrial base, but without export
+  capacity and with little domestic learning
+
+- Continued dependence on **simple commodities**
+
+- Little technology learning from inward **FDI: enclaves** with weak
+  linkages
+
+- 1980s debt crisis as **macro problem**
+
+- **Political instability** in LA, short horizons
+:::
+
+::: {.column width="48%"}
+::: {.keybox .fragment style="width: 92%; margin: 4.0em 0 0 0; font-size: 1.0em; text-align: left; padding: 0.6em 1.0em;"}
+[NIS diagnosis]{style="display: block; text-align: center; font-weight: 700; font-size: 1.15em; margin-bottom: 0.3em;"}
+
+::: {.small .nonincremental style="font-size: 0.95em;"}
+- Lack of state-industry coordination
+- Short time horizons, repeated policy reversals
+- Moved toward the core of the product space until about 2000, then fell
+  back
+- Problematic infrastructure, turbulent political env.
+:::
+:::
+:::
+:::
+
+## Economic complexity, 1962–2024
+
+<!-- NEW figure (the PDF's script fig_03_eci was not in the deck). Build:
+     the chart to 2000; the full period (r-stack); the two readings. -->
+
+::: {.r-stack}
+::: {.fragment}
+```{r}
+#| label: eci-2000
+#| fig-width: 13.4
+#| fig-height: 5.0
+fig_eci_time(2000)
+```
+:::
+
+::: {.fragment}
+```{r}
+#| label: eci-2024
+#| fig-width: 13.4
+#| fig-height: 5.0
+fig_eci_time(2024)
+```
+:::
+:::
+
+- Until 2000: Brazil **upgraded** under ISI, Korea stayed ahead
+- After 2000: Brazil **re-primarized** in the commodity boom
+
+::: {.notes}
+- **What the ECI measures:** goods exports only. Services are missing
+  (India's IT services, Ireland's finance and software), and assembly in
+  global value chains can look "complex": Mexico's ECI is above 1 (grey
+  line) although much of it is maquila assembly; compare the Vietnam case
+  of Exercise II in session 8
+- **Why exports still work as a proxy:** Saltarelli et al. (2020) compare
+  exports with total domestic output in the World Input-Output Database
+  (40 countries): for manufacturing and other physical goods, exports
+  mirror domestic production well; for services the link fades
+- **The underlying assumption:** a country can only export (and produce)
+  what it has the capabilities for, so the export basket reveals the
+  capabilities behind it
+- **Brazil after 2000: what happened**
+  - Commodity super-cycle (about 2003–2014): Chinese demand drove up the
+    prices of iron ore, soy, oil and meat; China became Brazil's largest
+    trade partner in 2009
+  - Exports shifted to these goods: manufactures fell from 57% (2000) to
+    23% (2024) of goods exports (slide 7)
+- **Why**
+  - Dutch disease: commodity dollars and high interest rates pushed the real
+    up (about R$3.9 per US$ in 2002, about R$1.6 in 2011) → manufacturing
+    lost price competitiveness
+  - Chinese manufactures competed in Brazil and in Brazil's Latin American
+    export markets
+  - Industrial policy existed (plans of 2004, 2008, 2011; BNDES loans), but
+    much of the money went to "national champions" in meat, mining and oil
+    → it reinforced the commodity specialization
+  - Then the deep recession of 2014–16 and the political crisis
+- **What the innovation literature says**
+  - Premature deindustrialization (Rodrik 2016): manufacturing shrinks at
+    income levels far below those at which today's rich countries peaked
+  - Weak NIS: R&D about 1.2% of GDP (Korea about 5%), mostly public; little
+    business R&D, weak university–industry links → no capabilities to move
+    into complex products when prices favored commodities
+  - Product space: the commodity basket sits at the periphery, with few
+    complex products nearby → hard to diversify (path dependence; last week's stylized product space)
+  - Catch-up literature (Lee 2013): a middle-income trap; Brazil stayed in
+    mature, long-cycle technologies, while Korea entered short-cycle ones
+    (electronics, IT) where incumbents' advantages erode fast
+  - Counter-view: resource sectors can be knowledge-intensive (Embrapa's
+    agro-tech, Petrobras' deep-water drilling); natural resources as a
+    platform for innovation (Marin, Navas-Alemán and Pérez 2015). The
+    problem is missing linkages, not the resources as such
+:::
+
+::: {.source}
+Exports as a proxy for production: Saltarelli et al. [-@saltarelliExportProbeDomestic2020].
+:::
+
+## An overall comparison
+
+<!-- PDF 30. Build: the table row by row (label with East Asia, then Latin
+     America). -->
+
+::: {.bigtable .rowbuild .headlate style="width: 100%; margin: 0.2em auto 0; font-size: 0.95em;"}
+|                                 |              East Asia              |            Latin America            |
+|:------------|:--------------:|:--------------:|
+| **State-industry coordination** | [Active developmental state]{.fragment} | [Rather weak, no coherent program]{.fragment} |
+| **FDI strategy**                | [Little FDI: licensing,<br>reverse engineering]{.fragment} | [MNC-led, resource enclaves<br>Limited spillovers]{.fragment} |
+| **Political environment**       | [Authoritarian, but continuous development policy; massive US aid and security guarantees]{.fragment} | [Highly volatile, conflict with US]{.fragment} |
+| **Macroeconomic stability**     | [Stable, long investment horizons]{.fragment} | [Volatile, debt crises]{.fragment} |
+| **Product space trajectory**    | [Deliberate, sequential move from periphery to core]{.fragment} | [Upgrading until about 2000, then re-primarization]{.fragment} |
+:::
+
+## No paradigm is perfect
+
+<!-- PDF 31. Strengths in green, weaknesses in red, as in the PDF. Build:
+     one paradigm at a time (technology gap, dependency, NIE). -->
+
+::: {.grid3 style="gap: 0 1.0em; margin-top: 0.4em;"}
+::: {.cap .fragment style="padding: 0.5em 0.8em;"}
+[Technology gap approach]{.caphead}
+
+::: {.small .nonincremental}
+- [Highlighting **requirements** for learning]{.pro}
+- [Role of **university–industry–government** linkages]{.pro}
+- [Ignorance of the **geopolitical environment** and requirements]{.con}
+- [**De-politicization** of innovation]{.con}
+:::
+:::
+
+::: {.cap .fragment style="padding: 0.5em 0.8em;"}
+[Dependency Theory]{.caphead}
+
+::: {.small .nonincremental}
+- [The role of **political environment** and external actors (US, IMF, …)]{.pro}
+- [The interests of **local elites** and barriers to integration]{.pro}
+- [**Marginalization of domestic agency** and micro processes in general]{.con}
+- [**Over-determinism**]{.con}
+:::
+:::
+
+::: {.cap .fragment style="padding: 0.5em 0.8em;"}
+[New Institutional Economics]{.caphead}
+
+::: {.small .nonincremental}
+- [Relevance of **state capacity**]{.pro}
+- [Institutional **persistence**]{.pro}
+- [South Korean developmental state largely built on extractive institutions]{.con}
+- [Technology and learning **black-boxed**]{.con}
+:::
+:::
+:::
+
+::: {.notes}
+- **Red thread:** the Korea–Brazil case as a test of all three frameworks.
+  Each explains one part and misses another
+- **Technology gap:** explains *how* Korea caught up (learning, linkages);
+  misses *why* Korea could (US geopolitics, market access), and treats
+  innovation as technical rather than political
+- **Dependency theory:** explains the external constraints (US, IMF, debt)
+  and the interests of Brazil's elites; cannot explain why Korea left the
+  periphery at all → over-determinism, little room for domestic agency
+- **NIE:** points to state capacity and persistent institutions; but
+  Korea's developmental state was authoritarian, "extractive" in AJR's
+  terms, which sits badly with NIE; technology stays a black box
+- **Bridge to the critiques:** combine them: capabilities (technology gap)
+  \+ external power (dependency) + state capacity (NIE)
+:::
+
+## Critical discussion {.divider background-color="#00395B"}
+
+::: {.secnum}
+02
+:::
+
+## Typical critiques of national innovation systems {.roadmapslide}
+
+<!-- PDF 33 -->
+
+::: {.nonincremental}
+1. Latent Eurocentrism
+2. State capacity as prerequisite
+3. Neglect of global power constraints
+4. Selective evidence presentation
+:::
+
+## Critique 1: Latent Eurocentrism
+
+<!-- PDF 34. Build: the bullets; the box. -->
+
+- Central narrative: catching-up to the Global North
+  - Modernization theory in evolutionary clothing
+  - Alternative notions of development not considered
+
+- No reflection on exploitation as a prerequisite
+
+- Little reflection on the social and ecological feasibility of such
+  catching-up
+
+::: {.keybox .fragment style="text-align: left; width: 86%; font-size: 1.05em;"}
+[Open question]{style="color: #5E9FCB; font-size: 0.85em;"}
+
+To what extent can the framework accommodate alternative development
+paths?\
+Or is it structurally bound to modernization theory?
+:::
+
+## Critique 2: State capacity as a prerequisite
+
+<!-- PDF 35. Build: the bullets; the box. -->
+
+- Policy prescriptions *assume* capable state and developmental
+  bureaucracies
+  - A Korean EPB or Taiwanese CEPD equivalent
+
+- No suggestion on how to build up these state capacities
+  - Without such state, policies cannot be implemented
+
+- No reflection on the required political environment
+
+::: {.keybox .fragment style="text-align: left; width: 86%; font-size: 1.05em;"}
+[Note]{style="color: #5E9FCB; font-size: 0.85em;"}
+
+State capacity as both something to be explained, as well as a tool for
+further policies.
+:::
+
+## Critique 3: Neglect of global power constraints
+
+<!-- PDF 36. The cover arrives with the WTO bullet (.cue1/.oncue1). Build:
+     the bullets; the box. -->
+
+::: {.columns}
+::: {.column width="76%"}
+- East Asia received huge support by the US
+  - Security guarantees, market access, subsidies…
+
+- Latin America suffered from continued external interventions
+
+- Most successful policies of East Asia now banned or restricted under WTO
+  rules[]{.cue1}
+:::
+
+::: {.column width="24%"}
+::: {.oncue1}
+![](assets/book-chang-kicking-ladder.jpg){style="width: 230px; margin: 0 0 0 auto; display: block;" fig-alt="Cover of Kicking Away the Ladder by Ha-Joon Chang"}
+:::
+:::
+:::
+
+::: {.keybox .fragment style="text-align: left; width: 92%; font-size: 1.0em; margin-top: 0.8em;"}
+[Hypothesis: NIS lacks the political economy lens]{style="color: #5E9FCB; font-size: 0.85em;"}
+
+Early industrializing countries built capabilities under conditions they
+now (selectively) deny to others – for political reasons not reflected upon
+in the NIS.
+:::
+
+::: {.source}
+Chang [-@chang2002].
+:::
+
+## Critique 4: Selective evidence presentation
+
+<!-- PDF 37. Build: the bullets; the box. -->
+
+- East Asia by far most researched case in the literature
+  - But: very specific historical situation
+
+- Much less attention on failures:
+  - Brazil’s IT protection policy in the 1970s and 80s
+  - Failed policy experiments in Africa
+
+::: {.keybox .fragment style="text-align: left; width: 86%; font-size: 1.05em;"}
+[Caution]{style="color: #5E9FCB; font-size: 0.85em;"}
+
+The existing literature appears sloppy when it comes to generalizing
+insights from specific socio-historical situations.
+:::
+
+## Summary and outlook {.divider background-color="#00395B"}
+
+::: {.secnum}
+03
+:::
+
+## Summary
+
+<!-- PDF 39 -->
+
+- Comprehensive view on **capability accumulation** and its development
+  implications
+
+- Similar conclusions as dependency theory, but different mechanisms at
+  center stage
+
+- Economic **complexity** and the **product space** as a contemporary
+  framework
+
+- Four potential weaknesses:
+  - Eurocentrism, weak theory of the state (capacity) and political economy
+    aspects, lack of socio-historical specificity
+
+- In all: **important complement** to the other three frameworks so far
+
+## Before next week
+
+<!-- As in L05–L08. -->
+
+- **Read** the session 9 readings if you have not yet: Dosi, Grazzi and
+  Moschella [-@dosiGrazziMoschella2015] and Hidalgo [-@hidalgo2021]
+
+- **Further reading** on today's case: Amsden [-@amsden1989] on Korea,
+  Bruton [-@bruton1998] on import substitution
+
+- **Next week:** Sustainable development, environmental limits, and
+  degrowth — readings on the session 11 page
+
+::: {.keybox .fragment}
+Next: development within planetary boundaries. Can every country catch
+up, and should it?
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::
+
+<!-- End of deck. -->
