@@ -1,9 +1,8 @@
 ---
 title: "Finance and Development: Investment, Inclusion, and Vulnerability"
-subtitle: "Development Economics, Lecture 11"
+subtitle: "Development Economics, optional session"
 author: "Prof. Dr. Claudius Gräbner-Radkowitsch"
 institute: "Department of Pluralist Economics, Europa-Universität Flensburg"
-date: "2026-12-04"
 date-format: "D MMMM YYYY"
 bibliography: ../../../references/references.bib
 csl: ../../../references/jepp.csl
@@ -849,7 +848,7 @@ India's UPI shows a third option: payments as **public** infrastructure.
 :::
 
 ::: {.taskbox style="margin-top: 0.7em; padding: 0.8em 1.6em;"}
-Exercise sheet: [Session 11 page → Exercise 3](../s_11_Exercise3.html)
+Exercise sheet: [Optional session page → Exercise 3](../s_13_Exercise3.html)
 :::
 
 ::: {#matrix-timer .timer seconds="720" starton="interaction"}
@@ -964,7 +963,7 @@ Good institutions, a deliberate strategy — or a better place in the hierarchy?
 
 ## Finance, debt and the climate
 
-- Poorer countries are the most **vulnerable** to climate change (Session 10)
+- Poorer countries are the most **vulnerable** to climate change (Session 11)
   - and pay the highest interest rates for the investment they need
 
 - Climate disasters raise borrowing needs and risk premiums at once
@@ -1000,7 +999,7 @@ UNCTAD [-@unctad2026debt].
 :::
 
 ::: {.source}
-Example solution: Session 11 page → Exercise 3, solution.
+Example solution: optional session page → Exercise 3, solution.
 :::
 
 ## What follows?
@@ -1086,7 +1085,7 @@ The open question of this session
 
 - **Read** the pair you did not read for this session — useful for the exam
 
-- **Next week:** Summary and open questions — the last session of the course
+- **Last session:** Summary and open questions (11 December)
 
 ::: {.keybox .fragment}
 Next: what have we learned about development — and which questions remain open?

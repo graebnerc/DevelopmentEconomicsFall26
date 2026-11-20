@@ -98,9 +98,10 @@ The latest version of the syllabus will be made available here.
 | 7  | 06.11.      | Marxist Theories of Development                              | In-person |
 | 8  | 13.11.      | The Global Political Economy of Development                  | In-person |
 | 9  | 20.11.      | Technology Gaps, Innovation Systems, and Economic Complexity | In-person |
-| 10 | 27.11.      | Sustainable Development, Environmental Limits, and Degrowth  | In-person |
-| 11 | 04.12.      | Finance and Development: Investment, Inclusion, and Vulnerability | In-person |
+| 10 | 27.11.      | Catching Up or Falling Behind? Import Substitution, Export-Led Growth, and Innovation Systems in Practice | In-person |
+| 11 | 04.12.      | Sustainable Development, Environmental Limits, and Degrowth  | In-person |
 | 12 | 11.12.      | Summary and Open Questions                                   | In-person |
+| –  | –           | *Optional:* Finance and Development: Investment, Inclusion, and Vulnerability | Self-study |
 
 ::: {.callout-warning}
 ### Take Home Examination

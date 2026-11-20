@@ -1,8 +1,11 @@
 ---
-title: "🗓️ Session 11: Finance and Development: Investment, Inclusion, and Vulnerability"
-date: "2026-12-04"
+title: "🗓️ Optional session: Finance and Development: Investment, Inclusion, and Vulnerability"
 date-modified: last-modified
 ---
+
+::: {.callout-note}
+This session is **optional** in the Fall 2026 edition: there is no lecture on it. The slides, the exercise and the readings are here for self-study.
+:::
 
 ## Abstract
 
@@ -21,11 +24,11 @@ The session's organizing device is a matrix that reads the same three cases thro
 
 ## 🎯 Interactive and follow-up exercises
 
-- [Exercise 3: One fact, four lenses](/content/material/s_11_Exercise3.html)
+- [Exercise 3: One fact, four lenses](/content/material/s_13_Exercise3.html)
 
 The exercise is done in groups during the lecture. Each group reads one Indian case through one theoretical lens, and together we assemble the full matrix. The remaining cells make a good follow-up exercise and exam preparation.
 
-Here you also find a possible '[solution](/content/material/s_11_Solution3.html)', although it is entirely possible to come up with a different assessment.
+Here you also find a possible '[solution](/content/material/s_13_Solution3.html)', although it is entirely possible to come up with a different assessment.
 
 ## 📚 Mandatory Reading
 

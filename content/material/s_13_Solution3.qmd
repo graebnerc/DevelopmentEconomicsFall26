@@ -1,6 +1,6 @@
 ---
 title: "Example solution: One Fact, Four Lenses"
-subtitle: "Session 11: Finance and Development"
+subtitle: "Optional session: Finance and Development"
 format:
   html: default
   pdf: default

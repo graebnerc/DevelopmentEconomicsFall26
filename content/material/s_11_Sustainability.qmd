@@ -1,6 +1,6 @@
 ---
-title: "🗓️ Session 10: Sustainable Development, Environmental Limits, and Degrowth"
-date: "2026-11-27"
+title: "🗓️ Session 11: Sustainable Development, Environmental Limits, and Degrowth"
+date: "2026-12-04"
 date-modified: last-modified
 ---
 

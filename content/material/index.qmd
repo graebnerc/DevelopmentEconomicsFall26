@@ -24,7 +24,9 @@ title: "Material overview"
 |    7    | [Marxist Theories of Development](/content/material/s_07_Marxism.qmd)                                     |
 |    8    | [Dependency Theory](/content/material/s_08_Dependency.qmd)                                           |
 |    9    | [Technology Gaps, Innovation Systems, and Economic Complexity](/content/material/s_09_Technology.qmd) |
-|   10    | [Sustainable Development, Environmental Limits, and Degrowth](/content/material/s_10_Sustainability.qmd)         |
+|   10    | [Catching Up or Falling Behind? Import Substitution, Export-Led Growth, and Innovation Systems in Practice](/content/material/s_10_CatchingUp.qmd) |
+|   11    | [Sustainable Development, Environmental Limits, and Degrowth](/content/material/s_11_Sustainability.qmd)         |
 |   12    | [Summary and Open Questions](/content/material/s_12_Summary.qmd)                                     |
+| optional | [Finance and Development: Investment, Inclusion, and Vulnerability](/content/material/s_13_Finance.qmd) |
 
 
