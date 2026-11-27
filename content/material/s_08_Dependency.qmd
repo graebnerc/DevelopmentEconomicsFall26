@@ -15,12 +15,23 @@ The common theme is that development and underdevelopment are not separate condi
 
 ## 🖥️ Lecture Slides
 
-<!-- slides: pending -->
-*The slides will be made available here after the lecture.*
+<!-- slides: DevEcon26_L08_GlobalPolEcon.html -->
+```{=html}
+<div class="container" style="position: relative;overflow: hidden;width: 100%;padding-top: 56.25%;">
+<iframe src="slides/DevEcon26_L08_GlobalPolEcon.html" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;" allowfullscreen loading="lazy"></iframe>
+</div>
+```
 
-### Additional information on the different theories of unequal exchange
+[Open the slides in a separate tab](slides/DevEcon26_L08_GlobalPolEcon.html){.btn .btn-primary target="_blank"}
 
-::: {.callout-note icon=false collapse="true"}
+::: {.callout-tip collapse="true"}
+## Would you rather have a PDF?
+Open the slides, click the ☰ button in the **top right** corner, and choose
+**Tools → PDF Export Mode**. Then print the page (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>P</kbd>)
+and save it as a PDF.
+:::
+<!-- /slides -->
+
 ## Emmanuel's Unequal Exchange: Wage Differentials with Equal Productivity
 
 ### The Setup

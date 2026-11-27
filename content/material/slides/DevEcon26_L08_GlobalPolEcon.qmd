@@ -29,7 +29,7 @@ format:
     history: false
 ---
 
-## Imperialism as the starting point
+## Monopoly capitalism and the engine of imperialism
 
 <!-- =========================================================================
      DevEcon26 L08 — The Global Political Economy of Development.
@@ -47,6 +47,60 @@ format:
      does not animate between unrelated neighbours; list items are matched
      by their text, boxes by data-id.
      ========================================================================= -->
+
+<!-- Moved from L07 (6 Nov 2026): that lecture ended with "Capitalism
+     going Global", so L08 opens with the rest of Lenin. -->
+
+<!-- The table builds row by row: label with Marx's cell, then Lenin's cell. -->
+
+::: {.bigtable .rowbuild style="margin-top: 0.4em; font-size: 1.12em;"}
+|                            |    Marx’s Competitive Capitalism    |     Lenin’s Monopoly Capitalism      |
+|:---------|:---------------:|:---------------:|
+| **Market structure**       | [Many competing firms]{.fragment}   | [Concentration & Centralization → Cartels, trusts, oligopolies]{.fragment} |
+| **Dominant capital**       | [Industrial capital]{.fragment}     | [Finance capital (‘bank-industry fusion’)]{.fragment} |
+| **International exchange** | [Commodity export]{.fragment}       | [Capital export]{.fragment}          |
+| **Role of the state**      | [Referee of competition]{.fragment} | [Active agent of capital expansion]{.fragment} |
+| **Class conflict**         | [National: Capital vs. Labor]{.fragment} | [Also Global: Imperialists vs. Colonized nations]{.fragment} |
+| **Tendency**               | [Towards crises and revolution]{.fragment} | [Towards colonial division]{.fragment} |
+| **Stage in history**       | [Dynamic, expanding]{.fragment}     | [Parasitic, moribund, transitional]{.fragment} |
+:::
+
+::: {.source}
+Lenin [-@lenin1916], ch. VII.
+:::
+
+## The labor aristocracy & the geographic shift
+
+<!-- Build: the bullets, then Core, then Periphery (DOM order). -->
+
+- Why no revolution in capitalist centers?
+  - **Superprofits** from colonized regions → capitalists bribe a
+    privileged stratum of domestic workers as the **labor aristocracy**
+  - Class struggle **displaced geographically** → explains focus on
+    anti-colonial struggles in contemporary Marxism
+
+- Lenin shifted the main unit of analysis: **nation state** → **global
+  system**
+
+::: {.flow style="margin-top: 1.2em; font-size: 1.3em;"}
+[Core[Oppressor]{.fsub .grey}]{.fbox .wide .fragment} [&emsp;&emsp;&emsp;&emsp;]{} [Periphery[Oppressed]{.fsub .grey}]{.fbox .wide .fragment}
+:::
+
+::: {.source}
+Lenin [-@lenin1916], ch. VIII.
+:::
+
+::: {.notes}
+**Class struggle displaced geographically.** Superprofits buy social peace in the
+core, so revolutionary pressure there weakens. The sharpest conflict moves to the
+colonies, where exploitation is most direct. Hence the core's industrial working
+class is no longer the only agent of change: anti-colonial movements become
+central. This is why later Marxists (e.g. Fanon, Cabral, the dependency theorists
+next week) put them at the heart of their analysis. How large the labor
+aristocracy really is remains contested.
+:::
+
+## Imperialism as the starting point
 
 <!-- Build: the two bullets (Marx beside them), then the cartoon, then the
      quote with Senghaas. -->
@@ -78,7 +132,9 @@ system, they are **complementary developments**.”
 [Senghaas (1974, p. 18)]{.qby}
 :::
 
+::: {style="flex: none;"}
 ![](assets/portrait-senghaas.jpg){.portrait style="width: 170px; height: 170px; margin: 0;" fig-alt="Dieter Senghaas"}
+:::
 :::
 :::
 
@@ -98,19 +154,19 @@ Images: sources to be added.
 
 ## Roadmap: Mechanisms of uneven development
 
-<!-- Build: the three mechanisms in the order the lecture takes them
-     (colonialism, World Systems, unequal exchange), each with its arrow;
-     then the common theme they point to. -->
+<!-- Build: the common theme first; then the three mechanisms in the
+     order the lecture takes them (colonialism, World Systems, unequal
+     exchange), each with its arrow. -->
 
 ```{=html}
 <div class="roadmap" style="height: 560px;">
-  <div class="rbox fragment" data-fragment-index="1" style="left: 470px; top: 20px; width: 460px; height: 120px;">Colonial dimension of primitive accumulation</div>
-  <div class="rarr fragment" data-fragment-index="1" style="left: 670px; top: 150px;">⬇</div>
-  <div class="rbox theme fragment" data-fragment-index="4" style="left: 100px; top: 245px; width: 1200px; height: 90px;">Common theme: development and underdevelopment structurally linked.</div>
-  <div class="rarr fragment" data-fragment-index="3" style="left: 380px; top: 345px;">⬆</div>
-  <div class="rbox fragment" data-fragment-index="3" style="left: 200px; top: 440px; width: 460px; height: 110px;">Unequal exchange</div>
-  <div class="rarr fragment" data-fragment-index="2" style="left: 960px; top: 345px;">⬆</div>
-  <div class="rbox fragment" data-fragment-index="2" style="left: 780px; top: 440px; width: 460px; height: 110px;">World Systems Theory</div>
+  <div class="rbox fragment" data-fragment-index="2" style="left: 470px; top: 20px; width: 460px; height: 120px;">Colonial dimension of primitive accumulation</div>
+  <div class="rarr fragment" data-fragment-index="2" style="left: 670px; top: 150px;">⬇</div>
+  <div class="rbox theme fragment" data-fragment-index="1" style="left: 100px; top: 245px; width: 1200px; height: 90px;">Common theme: development and underdevelopment structurally linked.</div>
+  <div class="rarr fragment" data-fragment-index="4" style="left: 380px; top: 345px;">⬆</div>
+  <div class="rbox fragment" data-fragment-index="4" style="left: 200px; top: 440px; width: 460px; height: 110px;">Unequal exchange</div>
+  <div class="rarr fragment" data-fragment-index="3" style="left: 960px; top: 345px;">⬆</div>
+  <div class="rbox fragment" data-fragment-index="3" style="left: 780px; top: 440px; width: 460px; height: 110px;">World Systems Theory</div>
 </div>
 ```
 
@@ -170,6 +226,39 @@ Why colonialism was structurally necessary
 :::
 :::
 
+::: {.notes}
+**Abbreviations**
+
+- **Primitive accumulation**: Marx's term for the *non-market* origin of
+  capital: producers separated from their means of subsistence by force
+  (enclosures, expropriation, plunder) → capital on one side, wage
+  labourers on the other
+- **$c$ = constant capital**: means of production (machines, buildings, raw
+  materials); passes its value on to the product but creates no new value
+- **$v$ = variable capital**: wages, i.e. capital spent on labour power; the
+  only source of surplus value $s$
+- **$c/v$ = (organic) composition of capital**: how capital-intensive
+  production is
+- **Rate of profit**: $r = s / (c + v)$
+
+**Mechanisms (the three columns)**
+
+- **Overproduction / realisation problem**: workers are paid less than the
+  value they produce → domestic demand cannot buy back the whole output →
+  surplus must be sold abroad. Colonies = captive markets: Indian textile
+  production undercut and taxed, British cloth imported duty-free
+- **Falling rate of profit**: competition forces mechanisation → $c/v$ rises;
+  since only $v$ creates surplus value, $r$ tends to fall. Colonies have
+  labour-intensive production (low $c/v$) → higher $r$ → capital is exported
+  there and profits flow home. Indian railways: built with British capital,
+  returns guaranteed out of Indian taxes; plantations similar
+- **Raw materials / cheap $c$**: cheaper inputs lower $c$ in the denominator
+  and so raise $r$. Cotton from slave plantations in the US South, later
+  India and Egypt, fed the Lancashire mills
+- Both boxes: colonialism is an external injection of wealth *and* a way to
+  postpone the internal contradictions, hence "developed BY colonizing"
+:::
+
 ## Colonialism and primitive accumulation {.dense auto-animate="true" auto-animate-id="colonial"}
 
 <!-- The bullets and boxes stay (auto-animate matches the list items by
@@ -213,7 +302,8 @@ Quote: Marx (1976, p. 918)
 ## World Systems Theory {auto-animate="true" auto-animate-id="wst"}
 
 <!-- Build: Core, Semi-Periphery, Periphery; then the flows between each
-     pair (the arrows draw themselves, their labels follow); then the
+     pair, one direction per click (the arrows draw themselves, their
+     labels follow); then the
      surplus value that runs back to the core. The three boxes carry
      data-ids and stay in place on the next two slides. -->
 
@@ -224,10 +314,13 @@ Capitalism as a global system
 ```{=html}
 <div class="wst" style="height: 640px;">
   <svg viewBox="0 0 1400 640" width="1400" height="640" style="position: absolute; left: 0; top: 0; overflow: visible;" aria-hidden="true">
-    <g class="fragment draw" data-fragment-index="4"><path pathLength="1" d="M324 170 L251 234" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M244 241 L251 224 L261 236 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M258 255 L331 191" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M338 184 L331 201 L321 189 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M533 204 L485 272" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M479 280 L482 262 L495 272 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M448 285 L499 215" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M505 207 L502 225 L489 215 Z" fill="#6FA8D0" stroke="none"/></g>
-    <g class="fragment draw" data-fragment-index="5"><path pathLength="1" d="M807 276 L759 208" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M753 200 L769 208 L756 218 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M778 196 L829 264" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M835 272 L819 264 L832 254 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M1026 181 L1099 246" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M1106 253 L1089 248 L1099 236 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M1086 272 L1016 208" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M1009 201 L1026 206 L1015 218 Z" fill="#1A1A1A" stroke="none"/></g>
-    <g class="fragment draw" data-fragment-index="6"><path pathLength="1" d="M761 343 L637 343" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M627 343 L643 335 L643 351 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M628 366 L751 366" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M761 366 L745 374 L745 358 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M633 444 L751 444" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M761 444 L745 452 L745 436 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M761 466 L643 466" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M633 466 L649 458 L649 474 Z" fill="#6FA8D0" stroke="none"/></g>
-    <g class="fragment draw" data-fragment-index="7"><path pathLength="1" d="M33 285 Q136 94 357 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M371 36 L354 51 L349 31 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M1365 285 Q1274 94 1041 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M1027 36 L1049 31 L1044 50 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M928 518 Q694 629 474 526" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M461 520 L483 519 L475 538 Z" fill="#DF5541" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="4"><path pathLength="1" d="M324 170 L251 234" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M244 241 L251 224 L261 236 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M533 204 L485 272" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M479 280 L482 262 L495 272 Z" fill="#6FA8D0" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="5"><path pathLength="1" d="M258 255 L331 191" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M338 184 L331 201 L321 189 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M448 285 L499 215" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M505 207 L502 225 L489 215 Z" fill="#6FA8D0" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="6"><path pathLength="1" d="M778 196 L829 264" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M835 272 L819 264 L832 254 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M1026 181 L1099 246" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M1106 253 L1089 248 L1099 236 Z" fill="#1A1A1A" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="7"><path pathLength="1" d="M807 276 L759 208" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M753 200 L769 208 L756 218 Z" fill="#6FA8D0" stroke="none"/><path pathLength="1" d="M1086 272 L1016 208" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M1009 201 L1026 206 L1015 218 Z" fill="#1A1A1A" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="8"><path pathLength="1" d="M628 366 L751 366" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M761 366 L745 374 L745 358 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M633 444 L751 444" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M761 444 L745 452 L745 436 Z" fill="#6FA8D0" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="9"><path pathLength="1" d="M761 343 L637 343" stroke="#1A1A1A" stroke-width="2.5" fill="none"/><path class="head" d="M627 343 L643 335 L643 351 Z" fill="#1A1A1A" stroke="none"/><path pathLength="1" d="M761 466 L643 466" stroke="#6FA8D0" stroke-width="2.5" fill="none"/><path class="head" d="M633 466 L649 458 L649 474 Z" fill="#6FA8D0" stroke="none"/></g>
+    <g class="fragment draw" data-fragment-index="10"><path pathLength="1" d="M33 285 Q136 94 357 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M371 36 L354 51 L349 31 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M1365 285 Q1274 94 1041 39" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M1027 36 L1049 31 L1044 50 Z" fill="#DF5541" stroke="none"/><path pathLength="1" d="M928 518 Q694 629 474 526" stroke="#DF5541" stroke-width="3.5" fill="none"/><path class="head" d="M461 520 L483 519 L475 538 Z" fill="#DF5541" stroke="none"/></g>
   </svg>
   <div class="wbox w-core fragment" data-fragment-index="1" data-id="wst-core" style="left: 400px; top: 8px; width: 615px; height: 170px;">
     <div class="wtitle">Core</div>
@@ -242,20 +335,20 @@ Capitalism as a global system
     <ul class="wlist"><li>Low skill, labor intensive production</li><li>Weak/dependent states</li><li>Most surplus extracted / repatriated</li></ul>
   </div>
   <div class="wlab fragment late" data-fragment-index="4" style="left: 157px; top: 163px; width: 120px; height: 48px; color: #00395B; ">High-tech<br>goods</div>
-  <div class="wlab fragment late" data-fragment-index="4" style="left: 269px; top: 233px; width: 120px; height: 48px; color: #00395B; ">Mid-tech<br>goods</div>
-  <div class="wlab fragment late" data-fragment-index="4" style="left: 335px; top: 188px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
+  <div class="wlab fragment late" data-fragment-index="5" style="left: 269px; top: 233px; width: 120px; height: 48px; color: #00395B; ">Mid-tech<br>goods</div>
+  <div class="wlab fragment late" data-fragment-index="5" style="left: 335px; top: 188px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
   <div class="wlab fragment late" data-fragment-index="4" style="left: 499px; top: 238px; width: 120px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
-  <div class="wlab fragment late" data-fragment-index="5" style="left: 803px; top: 186px; width: 120px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
-  <div class="wlab fragment late" data-fragment-index="5" style="left: 600px; top: 206px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
-  <div class="wlab fragment late" data-fragment-index="5" style="left: 1058px; top: 175px; width: 200px; height: 48px; color: #00395B; ">High-tech goods</div>
-  <div class="wlab fragment late" data-fragment-index="5" style="left: 870px; top: 231px; width: 200px; height: 48px; color: #00395B; ">Raw materials,<br>simple products</div>
-  <div class="wlab fragment late" data-fragment-index="6" style="left: 599px; top: 284px; width: 190px; height: 48px; color: #00395B; ">Raw materials,<br>simple products</div>
-  <div class="wlab fragment late" data-fragment-index="6" style="left: 605px; top: 364px; width: 200px; height: 48px; color: #00395B; ">Mid-tech goods</div>
-  <div class="wlab fragment late" data-fragment-index="6" style="left: 617px; top: 402px; width: 160px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
-  <div class="wlab fragment late" data-fragment-index="6" style="left: 612px; top: 473px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
-  <div class="wlab fragment late" data-fragment-index="7" style="left: 26px; top: 63px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
-  <div class="wlab fragment late" data-fragment-index="7" style="left: 1218px; top: 70px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
-  <div class="wlab fragment late" data-fragment-index="7" style="left: 601px; top: 578px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="6" style="left: 803px; top: 186px; width: 120px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
+  <div class="wlab fragment late" data-fragment-index="7" style="left: 600px; top: 206px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
+  <div class="wlab fragment late" data-fragment-index="6" style="left: 1058px; top: 175px; width: 200px; height: 48px; color: #00395B; ">High-tech goods</div>
+  <div class="wlab fragment late" data-fragment-index="7" style="left: 870px; top: 231px; width: 200px; height: 48px; color: #00395B; ">Raw materials,<br>simple products</div>
+  <div class="wlab fragment late" data-fragment-index="9" style="left: 599px; top: 284px; width: 190px; height: 48px; color: #00395B; ">Raw materials,<br>simple products</div>
+  <div class="wlab fragment late" data-fragment-index="8" style="left: 605px; top: 364px; width: 200px; height: 48px; color: #00395B; ">Mid-tech goods</div>
+  <div class="wlab fragment late" data-fragment-index="8" style="left: 617px; top: 402px; width: 160px; height: 48px; color: #6FA8D0; ">FDI, loans</div>
+  <div class="wlab fragment late" data-fragment-index="9" style="left: 612px; top: 473px; width: 170px; height: 48px; color: #6FA8D0; ">Debt service,<br>capital flight</div>
+  <div class="wlab fragment late" data-fragment-index="10" style="left: 26px; top: 63px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="10" style="left: 1218px; top: 70px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
+  <div class="wlab fragment late" data-fragment-index="10" style="left: 601px; top: 578px; width: 180px; height: 48px; color: #DF5541; font-weight: 700; ">Surplus value</div>
 </div>
 ```
 
@@ -402,6 +495,24 @@ Key difference to Global Standard Institutions
 </div>
 ```
 
+::: {.notes}
+**Emmanuel's example, step by step**
+
+- **Core**: wage \$20/hour; 100 hours of labour produce one machine
+- **Periphery**: wage \$2/hour; 100 hours produce 1 t of coffee → *same*
+  productivity in both places (Emmanuel's key assumption)
+- **Machine to periphery**: price \$2,000 (= 100 h × \$20), embodies 100
+  hours (simplified: price = wage cost, other costs and profit left out)
+- **Coffee to core**: 1 t costs only \$200 (= 100 h × \$2), so the periphery
+  must ship 10 t = 1,000 hours of labour to pay for the one machine
+- **Net transfer**: 1,000 h given, 100 h received → 900 hours of labour
+  flow to the core, although both trade "at market prices"
+- **Why**: capital is mobile and equalises profit rates internationally,
+  labour is not → wage gaps persist and are built into prices. The
+  *wage differential* alone causes the transfer, not productivity
+- Implication (see table later): raise periphery wages
+:::
+
 ## Unequal exchange {auto-animate="true" auto-animate-id="ue"}
 
 <!-- On entry the wage boxes grow into the two production profiles. Build:
@@ -498,6 +609,26 @@ Key difference to Global Standard Institutions
 - *See next topic*
 :::
 :::
+:::
+
+::: {.notes}
+**The people**
+
+- **Samir Amin** (1931–2018): Egyptian-French Marxist economist, worked
+  mostly in Dakar (UN IDEP, Third World Forum). *Accumulation on a World
+  Scale* (1970), *Unequal Development* (1973), *Delinking* (1985).
+  Delinking ≠ autarky: subordinate external relations to the needs of
+  internal development
+- **Andre Gunder Frank** (1929–2005): born in Berlin, trained in economics
+  at Chicago, worked in Chile and Brazil in the 1960s. Coined the
+  "development of underdevelopment" (1966); *Capitalism and
+  Underdevelopment in Latin America* (1967). Later moved towards World
+  Systems analysis
+- **ECLA** (Spanish: CEPAL): UN Economic Commission for Latin America,
+  founded 1948 in Santiago de Chile (ECLAC since adding the Caribbean).
+  Under **Raúl Prebisch** (Argentine, executive secretary 1950–63, then
+  first head of UNCTAD) it developed structuralism and import-substituting
+  industrialisation; also **Celso Furtado** (Brazil)
 :::
 
 ## Dependency Theory {.divider background-color="#00395B"}
@@ -600,6 +731,17 @@ Images: sources to be added.
 - Present your **preliminary results** in class afterwards
 
 - Do the remaining exercises and follow-up questions for further training
+
+::: {.source}
+Case descriptions and questions: course webpage → Session 8 →
+[Exercise 2](https://developmenteconomics-fall26.netlify.app/content/material/s_08_Exercise2.html)
+:::
+
+::: {.notes}
+- Background for each case (facts and figures) is in the case boxes on the
+  Exercise 2 page; the questions follow below them on the same page
+- Solution guide (s_08_Solution2) only after class
+:::
 
 ## Summary and conclusion {.divider background-color="#00395B"}
 

@@ -482,7 +482,7 @@ $r = \dfrac{s}{c+v}$ &nbsp; or &nbsp; $r = \dfrac{s/v}{c/v + 1}$
 
 ::: {.column width="42%"}
 ::: {.sidepic}
-![](assets/rana-plaza.jpg){style="width: 400px; margin: 0 auto;" fig-alt="Aerial view of the collapsed Rana Plaza building in Savar, Bangladesh, surrounded by crowds of rescuers"}
+![](assets/rana-plaza-collapse.jpg){style="width: 400px; margin: 0 auto;" fig-alt="Black-and-white aerial view of the collapsed Rana Plaza building in Savar, Bangladesh, with excavators in the rubble and large crowds around it"}
 
 The Rana Plaza building in Bangladesh<br>April 24, 2013
 :::
@@ -493,7 +493,8 @@ The Rana Plaza building in Bangladesh<br>April 24, 2013
 :::
 
 ::: {.source}
-Photo: source to be added.
+Photo: © Amnesty International, via
+[amnesty.ca](https://amnesty.ca/human-rights-news/rana-plaza-disaster-no-laws/).
 :::
 
 ## From Marx to Lenin: How capitalism goes global {.divider background-color="#00395B"}
@@ -542,57 +543,6 @@ Photo: Viktor Bulla, 1921, public domain, via
 cropped.
 :::
 
-## Monopoly capitalism and the engine of imperialism
-
-<!-- The table builds row by row: label with Marx's cell, then Lenin's cell. -->
-
-::: {.bigtable .rowbuild style="margin-top: 0.4em; font-size: 1.12em;"}
-|                            |    Marx’s Competitive Capitalism    |     Lenin’s Monopoly Capitalism      |
-|:---------|:---------------:|:---------------:|
-| **Market structure**       | [Many competing firms]{.fragment}   | [Concentration & Centralization → Cartels, trusts, oligopolies]{.fragment} |
-| **Dominant capital**       | [Industrial capital]{.fragment}     | [Finance capital (‘bank-industry fusion’)]{.fragment} |
-| **International exchange** | [Commodity export]{.fragment}       | [Capital export]{.fragment}          |
-| **Role of the state**      | [Referee of competition]{.fragment} | [Active agent of capital expansion]{.fragment} |
-| **Class conflict**         | [National: Capital vs. Labor]{.fragment} | [Also Global: Imperialists vs. Colonized nations]{.fragment} |
-| **Tendency**               | [Towards crises and revolution]{.fragment} | [Towards colonial division]{.fragment} |
-| **Stage in history**       | [Dynamic, expanding]{.fragment}     | [Parasitic, moribund, transitional]{.fragment} |
-:::
-
-::: {.source}
-Lenin [-@lenin1916], ch. VII.
-:::
-
-## The labor aristocracy & the geographic shift
-
-<!-- Build: the bullets, then Core, then Periphery (DOM order). -->
-
-- Why no revolution in capitalist centers?
-  - **Superprofits** from colonized regions → capitalists bribe a
-    privileged stratum of domestic workers as the **labor aristocracy**
-  - Class struggle **displaced geographically** → explains focus on
-    anti-colonial struggles in contemporary Marxism
-
-- Lenin shifted the main unit of analysis: **nation state** → **global
-  system**
-
-::: {.flow style="margin-top: 1.2em; font-size: 1.3em;"}
-[Core[Oppressor]{.fsub .grey}]{.fbox .wide .fragment} [&emsp;&emsp;&emsp;&emsp;]{} [Periphery[Oppressed]{.fsub .grey}]{.fbox .wide .fragment}
-:::
-
-::: {.source}
-Lenin [-@lenin1916], ch. VIII.
-:::
-
-::: {.notes}
-**Class struggle displaced geographically.** Superprofits buy social peace in the
-core, so revolutionary pressure there weakens. The sharpest conflict moves to the
-colonies, where exploitation is most direct. Hence the core's industrial working
-class is no longer the only agent of change: anti-colonial movements become
-central. This is why later Marxists (e.g. Fanon, Cabral, the dependency theorists
-next week) put them at the heart of their analysis. How large the labor
-aristocracy really is remains contested.
-:::
-
 ## Summary and conclusion {.divider background-color="#00395B"}
 
 ::: {.secnum}
@@ -621,8 +571,9 @@ aristocracy really is remains contested.
   Introduction or ch. 2; Lenin [-@lenin1916], ch. VII — the mandatory
   readings for this session
 
-- **Exercise 1** (Marxism vs. NIE): follow-up questions and a possible
-  solution — course website → session 7
+- **Exercise 1** (Marxism vs. NIE): check the possible solution on the
+  course website (→ session 7) and post your questions in the **Moodle**
+  forum by **Wednesday, 11 November**
 
 - **Next week:** The global political economy of development — readings on
   the session 8 page

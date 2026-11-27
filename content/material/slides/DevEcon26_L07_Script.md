@@ -133,6 +133,9 @@ Not part of the website; a lecturer's file.
 
 **Monopoly capitalism and the engine of imperialism** (B14)
 
+*Moved to the start of L08 on 6 Nov 2026; the lecture ended with "Capitalism
+going Global". The note below now belongs to that deck.*
+
 > The table follows Lenin (1916), ch. VII, the mandatory reading. The
 > bribery argument on the next slide is from ch. VIII, "Parasitism and
 > decay of capitalism".

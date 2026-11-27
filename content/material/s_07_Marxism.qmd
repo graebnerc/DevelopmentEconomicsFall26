@@ -17,8 +17,21 @@ Unlike Sessions 4 (growth models) and 5 (institutional economics), which largely
 
 ## 🖥️ Lecture Slides
 
-<!-- slides: pending -->
-*The slides will be made available here after the lecture.*
+<!-- slides: DevEcon26_L07_Marxism.html -->
+```{=html}
+<div class="container" style="position: relative;overflow: hidden;width: 100%;padding-top: 56.25%;">
+<iframe src="slides/DevEcon26_L07_Marxism.html" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;" allowfullscreen loading="lazy"></iframe>
+</div>
+```
+
+[Open the slides in a separate tab](slides/DevEcon26_L07_Marxism.html){.btn .btn-primary target="_blank"}
+
+::: {.callout-tip collapse="true"}
+## Would you rather have a PDF?
+Open the slides, click the ☰ button in the **top right** corner, and choose
+**Tools → PDF Export Mode**. Then print the page (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>P</kbd>)
+and save it as a PDF.
+:::
 <!-- /slides -->
 
 ## 🎯 Interactive and follow-up exercises
@@ -28,6 +41,74 @@ Unlike Sessions 4 (growth models) and 5 (institutional economics), which largely
 The exercise contains elements to be done in class, as well as follow-up elements, which can help you to deepen the topics of this lecture.
 
 Here you also find a possible '[solution](content/material/s_07_Solution1.html)', although it is entirely possible to come up with a different assessment.
+
+## ❓ Questions from the lecture
+
+::: {.callout-note collapse="true"}
+## The labour theory of value, explained with a Gucci watch
+
+**The idea in brief.** For Marx, the *value* of a commodity is the
+*socially necessary* labour time it takes to produce it: the time needed
+"under the conditions of production normal for a given society", with
+average skill and intensity [@marx1976, p. 129]. Two parts make it up:
+the value of the materials and machinery used up, which is only passed on
+($c$), and the new value added by living labour. The workers get part of
+that new value back as wages ($v$); the rest is surplus value ($s$), the
+source of profit. Three things the theory does **not** claim:
+
+- *Any* labour counts. A watchmaker who takes twice as long as normal does
+  not make a more valuable watch: only the socially necessary time counts.
+- Every price equals its value. Prices fluctuate around values with supply
+  and demand [@marx1865, sec. VI]. The theory explains where value and
+  profit come from in the economy as a whole, not the price tag of each
+  item.
+- It applies to everything that has a price. Marx's case is goods that can
+  be reproduced under competition, not things like land, art or brands.
+
+**The Gucci watch.** Take two quartz watches made from similar parts in
+similar factories: a no-name watch that sells for about 50 EUR, and a Gucci
+watch that sells for 1,200 EUR. The numbers are made up for illustration.
+
+| | No-name watch | Gucci watch |
+|:--|--:|--:|
+| Parts and machine wear passed on ($c$) | 30 EUR | 30 EUR |
+| Wages ($v$) | 10 EUR | 10 EUR |
+| Surplus value ($s$) | 10 EUR | 10 EUR |
+| **Value** ($c + v + s$) | **50 EUR** | **50 EUR** |
+| **Price** | **≈ 50 EUR** | **1,200 EUR** |
+
+1. **Same labour, same value.** Production takes the same socially
+   necessary labour, so both watches have roughly the same value. The logo
+   adds no labour time.
+2. **The gap of 1,150 EUR is a monopoly price.** Only Gucci can sell
+   Gucci watches, so the price is set by what Marx calls the buyers'
+   "eagerness to buy and ability to pay", not by the value of the product
+   [@marx1981, ch. 46]. The brand works like a piece of land with an
+   exclusive location: it earns a *rent*.
+3. **The rent is redistributed, not created.** The buyer pays the extra
+   1,150 EUR out of income, which ultimately comes from wages or from
+   surplus value produced elsewhere in the economy. Gucci's owners capture
+   that money, but society as a whole is not richer by 1,150 EUR worth of
+   value. What one side gains, others give up.
+4. **What about design and marketing?** Many Marxists treat advertising and
+   sales work as costs of circulation, which are needed to *sell* the watch
+   but add no value to it (Marx, *Capital* II, ch. 6). This is debated,
+   especially for design work.
+
+So the luxury watch does not refute the labour theory of value. It shows the
+distinction the theory relies on: **value** is produced in production, while
+**price** also reflects market power, which moves value from one pocket to
+another.
+
+A mainstream economist would explain the same price gap differently: the
+watch is worth 1,200 EUR because buyers are willing to pay that much, for
+example for the status it signals. The two theories answer different
+questions. Mainstream theory asks why this price, while Marx asks where the
+income that pays it comes from.
+
+**To read more:** Marx [-@marx1865], sections VI–IX, is the most accessible
+introduction, written as a lecture for workers.
+:::
 
 ## 📚 Mandatory Reading
 
