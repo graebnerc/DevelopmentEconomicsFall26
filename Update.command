@@ -50,7 +50,7 @@ find_sources() {
   find . \
     \( -name .git -o -name _site -o -name _freeze -o -name .quarto \
        -o -name renv -o -name .Rproj.user -o -name INBOX -o -name NOTES \
-       -o -name node_modules -o -name "_keynote" \) -prune -o \
+       -o -name node_modules -o -name "_keynote" -o -name exams \) -prune -o \
     -type f \( -name "*.qmd" -o -name "*.md" -o -name "*.yml" -o -name "*.yaml" \
        -o -name "*.pdf" -o -name "*.csv" -o -name "*.xlsx" -o -name "*.xls" \
        -o -name "*.dta" -o -name "*.rds" -o -name "*.bib" -o -name "*.csl" \

@@ -66,3 +66,6 @@ venv.bak/
 /site
 **/*.quarto_ipynb
 _TakeHome
+# Final exams (questions, keys, Moodle files): never in the public repository
+exams/
+L11-slide-review.md
