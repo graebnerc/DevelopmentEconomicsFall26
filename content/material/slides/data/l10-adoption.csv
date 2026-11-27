@@ -1,0 +1,444 @@
+entity,year,share
+Automobile,1915,10
+Automobile,1916,12
+Automobile,1917,17
+Automobile,1918,19
+Automobile,1919,23
+Automobile,1920,28
+Automobile,1921,31
+Automobile,1922,34
+Automobile,1923,39
+Automobile,1924,44
+Automobile,1925,49
+Automobile,1926,54
+Automobile,1927,56
+Automobile,1928,58
+Automobile,1929,58.5
+Automobile,1930,59
+Automobile,1931,56
+Automobile,1932,53
+Automobile,1933,50
+Automobile,1934,51
+Automobile,1935,52
+Automobile,1936,54
+Automobile,1937,55
+Automobile,1938,54
+Automobile,1939,54
+Automobile,1940,55
+Automobile,1941,57
+Automobile,1942,53
+Automobile,1943,49
+Automobile,1944,47
+Automobile,1945,46
+Automobile,1946,48
+Automobile,1947,51
+Automobile,1948,53
+Automobile,1949,55
+Automobile,1950,58
+Automobile,1951,60
+Automobile,1952,60
+Automobile,1953,62
+Automobile,1954,65
+Automobile,1955,68
+Automobile,1956,72
+Automobile,1957,74
+Automobile,1958,71
+Automobile,1959,73
+Automobile,1960,75
+Automobile,1961,76
+Automobile,1962,75
+Automobile,1963,79
+Automobile,1964,79
+Automobile,1965,79
+Automobile,1966,79
+Automobile,1967,78
+Automobile,1968,78.5
+Automobile,1969,79
+Automobile,1970,80
+Automobile,1971,80
+Automobile,1972,81
+Automobile,1973,82
+Automobile,1974,83
+Automobile,1975,83
+Automobile,1976,84
+Automobile,1977,85
+Automobile,1978,85
+Automobile,1979,85
+Automobile,1980,86
+Automobile,1981,86
+Automobile,1982,86
+Automobile,1983,86.5
+Automobile,1984,87
+Automobile,1985,88
+Automobile,1986,88
+Automobile,1987,89
+Automobile,1988,89.5
+Automobile,1989,90
+Automobile,1990,91
+Automobile,1991,91
+Automobile,1992,91
+Automobile,1993,92
+Automobile,1994,91
+Automobile,1995,91
+Automobile,1996,92
+Automobile,1997,92
+Automobile,1998,92
+Automobile,1999,91
+Automobile,2000,92
+Automobile,2001,92
+Automobile,2002,91
+Automobile,2003,91
+Automobile,2004,91
+Automobile,2005,91
+Dishwasher,1922,1.1
+Dishwasher,1923,1
+Dishwasher,1924,1.8
+Dishwasher,1931,0.6
+Dishwasher,1948,1.2
+Dishwasher,1949,1.5
+Dishwasher,1950,2
+Dishwasher,1951,2.6
+Dishwasher,1952,3
+Dishwasher,1953,3.2
+Dishwasher,1954,3.5
+Dishwasher,1955,4
+Dishwasher,1956,4.6
+Dishwasher,1957,5.2
+Dishwasher,1958,5.8
+Dishwasher,1959,6.3
+Dishwasher,1960,7.1
+Dishwasher,1961,7.9
+Dishwasher,1962,8.9
+Dishwasher,1963,9
+Dishwasher,1964,11.8
+Dishwasher,1965,13.5
+Dishwasher,1966,15.7
+Dishwasher,1967,18.1
+Dishwasher,1968,20.8
+Dishwasher,1969,23.7
+Dishwasher,1970,26.5
+Dishwasher,1971,29.6
+Dishwasher,1972,32
+Dishwasher,1973,34.3
+Dishwasher,1974,36.6
+Dishwasher,1975,38.3
+Dishwasher,1976,39.6
+Dishwasher,1978,41.9
+Dishwasher,1992,49.3
+Dishwasher,1998,56
+Dishwasher,2003,62.3
+Dishwasher,2005,64
+Dishwasher,2010,69.4
+Dishwasher,2011,69.3
+Flush toilet,1860,1
+Flush toilet,1880,7
+Flush toilet,1890,13
+Flush toilet,1900,15
+Flush toilet,1920,20
+Flush toilet,1931,51
+Flush toilet,1940,60
+Flush toilet,1950,71
+Flush toilet,1960,87
+Flush toilet,1970,96
+Flush toilet,1980,98
+Flush toilet,1989,100
+Household refrigerator,1931,10
+Household refrigerator,1932,14
+Household refrigerator,1933,17
+Household refrigerator,1934,20
+Household refrigerator,1935,24
+Household refrigerator,1936,27
+Household refrigerator,1937,33
+Household refrigerator,1938,38
+Household refrigerator,1939,43
+Household refrigerator,1940,44
+Household refrigerator,1941,47
+Household refrigerator,1942,50
+Household refrigerator,1943,52
+Household refrigerator,1944,55
+Household refrigerator,1945,56
+Household refrigerator,1946,62
+Household refrigerator,1947,67
+Household refrigerator,1948,71
+Household refrigerator,1949,76
+Household refrigerator,1950,80
+Household refrigerator,1951,83
+Household refrigerator,1952,86
+Household refrigerator,1953,88
+Household refrigerator,1954,91
+Household refrigerator,1955,93
+Household refrigerator,1956,95
+Household refrigerator,1957,96
+Household refrigerator,1958,97
+Household refrigerator,1959,97.4
+Household refrigerator,1960,97.8
+Household refrigerator,1961,98.2
+Household refrigerator,1962,98.6
+Household refrigerator,1963,99
+Household refrigerator,1964,99
+Household refrigerator,1965,99
+Household refrigerator,1966,99
+Household refrigerator,1967,99
+Household refrigerator,1968,99
+Household refrigerator,1969,99
+Household refrigerator,1970,99
+Household refrigerator,1971,99
+Household refrigerator,1972,99
+Household refrigerator,1973,99
+Household refrigerator,1974,99
+Household refrigerator,1975,99
+Household refrigerator,1976,99
+Household refrigerator,1977,99
+Household refrigerator,1978,99
+Household refrigerator,1979,99
+Household refrigerator,1980,99
+Household refrigerator,1981,99
+Household refrigerator,1982,99
+Household refrigerator,1983,99
+Household refrigerator,1984,99
+Household refrigerator,1985,99
+Household refrigerator,1986,99
+Household refrigerator,1987,99
+Household refrigerator,1988,99
+Household refrigerator,1989,99
+Household refrigerator,1990,99
+Household refrigerator,1991,99
+Household refrigerator,1992,99
+Household refrigerator,1993,99
+Household refrigerator,1994,99
+Household refrigerator,1995,99
+Household refrigerator,1996,99
+Household refrigerator,1997,99
+Household refrigerator,1998,99
+Household refrigerator,1999,99
+Household refrigerator,2000,99
+Household refrigerator,2001,99
+Household refrigerator,2002,99
+Household refrigerator,2003,99
+Household refrigerator,2004,99
+Household refrigerator,2005,99
+Household refrigerator,2010,99.3
+Household refrigerator,2011,99.2
+Household refrigerator,2012,99
+Household refrigerator,2013,98.8
+Household refrigerator,2014,98.6
+Household refrigerator,2015,98.4
+Household refrigerator,2016,98.2
+Household refrigerator,2017,98
+Microwave,1975,3
+Microwave,1980,7
+Microwave,1982,20
+Microwave,1983,34
+Microwave,1986,60
+Microwave,1992,82.2
+Microwave,1998,90.7
+Microwave,2003,95.9
+Microwave,2005,96.4
+Microwave,2010,97.1
+Microwave,2011,96.8
+Microwave,2012,96
+Microwave,2013,95.2
+Microwave,2014,94.4
+Microwave,2015,93.6
+Microwave,2016,92.8
+Microwave,2017,92
+Radial tires,1972,0.5
+Radial tires,1973,4.5
+Radial tires,1974,16
+Radial tires,1975,42.5
+Radial tires,1976,64
+Radial tires,1977,81
+Radial tires,1978,82
+Radial tires,1979,87
+Radial tires,1980,91
+Radial tires,1981,95.5
+Radial tires,1982,98.5
+Radial tires,1983,100
+Radial tires,1984,100
+Stove,1900,10
+Stove,1901,10.5
+Stove,1902,11
+Stove,1903,11.5
+Stove,1904,12
+Stove,1905,12
+Stove,1906,13
+Stove,1907,14
+Stove,1908,14.5
+Stove,1909,15
+Stove,1910,16
+Stove,1911,16.5
+Stove,1912,17
+Stove,1913,17
+Stove,1914,17
+Stove,1915,18
+Stove,1916,18.33
+Stove,1917,18.67
+Stove,1918,19
+Stove,1919,19.5
+Stove,1920,20
+Stove,1921,22
+Stove,1922,23
+Stove,1923,24
+Stove,1924,25
+Stove,1925,27.5
+Stove,1926,30
+Stove,1927,32
+Stove,1928,34
+Stove,1929,35
+Stove,1930,36
+Stove,1931,37
+Stove,1932,37
+Stove,1933,37.5
+Stove,1934,38
+Stove,1935,40
+Stove,1936,45
+Stove,1937,50
+Stove,1938,50
+Stove,1939,50
+Stove,1940,53
+Stove,1941,55
+Stove,1942,57
+Stove,1943,58
+Stove,1944,59
+Stove,1945,59
+Stove,1946,61
+Stove,1947,64
+Stove,1948,67
+Stove,1949,70
+Stove,1950,74
+Stove,1951,77
+Stove,1952,80
+Stove,1953,84
+Stove,1954,85.5
+Stove,1955,87
+Stove,1956,88.5
+Stove,1957,90
+Stove,1958,93
+Stove,1959,94
+Stove,1960,95
+Stove,1961,95.5
+Stove,1962,96
+Stove,1963,96
+Stove,1964,96.5
+Stove,1965,97
+Stove,1966,97.33
+Stove,1967,97.67
+Stove,1968,98
+Stove,1969,98
+Stove,1970,98.33
+Stove,1971,98.67
+Stove,1972,99
+Stove,1973,99
+Stove,1974,99
+Stove,1975,99
+Stove,1976,99
+Stove,1977,99
+Stove,1978,99
+Stove,1979,99
+Stove,1980,99
+Stove,1981,99
+Stove,1982,99
+Stove,1983,99
+Stove,1984,99
+Stove,1985,99
+Stove,1986,99
+Stove,1987,99
+Stove,1988,99
+Stove,1989,99
+Stove,1990,99
+Stove,1991,99
+Stove,1992,99
+Stove,1993,99
+Stove,1994,99
+Stove,1995,99
+Stove,1996,99
+Stove,1997,99
+Stove,1998,99
+Stove,1999,99
+Stove,2000,99
+Stove,2001,99
+Stove,2002,99
+Stove,2003,99
+Stove,2004,99
+Stove,2005,99
+Stove,2010,98.6
+Stove,2011,98.6
+Washing machine,1930,10
+Washing machine,1931,12
+Washing machine,1932,13
+Washing machine,1933,15
+Washing machine,1934,17
+Washing machine,1935,19
+Washing machine,1936,20
+Washing machine,1937,22
+Washing machine,1938,24
+Washing machine,1939,25
+Washing machine,1940,24
+Washing machine,1941,22
+Washing machine,1942,20
+Washing machine,1943,19
+Washing machine,1944,18
+Washing machine,1945,17
+Washing machine,1946,15
+Washing machine,1947,16
+Washing machine,1948,16
+Washing machine,1949,17
+Washing machine,1950,18
+Washing machine,1951,19
+Washing machine,1952,20
+Washing machine,1953,22
+Washing machine,1954,26
+Washing machine,1955,29
+Washing machine,1956,32
+Washing machine,1957,35
+Washing machine,1958,37
+Washing machine,1959,38
+Washing machine,1960,41
+Washing machine,1961,43
+Washing machine,1962,45
+Washing machine,1963,47
+Washing machine,1964,49
+Washing machine,1965,50
+Washing machine,1966,52
+Washing machine,1967,53
+Washing machine,1968,55
+Washing machine,1969,58
+Washing machine,1970,59
+Washing machine,1971,61
+Washing machine,1972,64
+Washing machine,1973,66
+Washing machine,1974,68
+Washing machine,1975,70
+Washing machine,1976,71
+Washing machine,1977,72
+Washing machine,1978,73
+Washing machine,1979,73
+Washing machine,1980,72
+Washing machine,1981,71
+Washing machine,1982,69
+Washing machine,1983,69
+Washing machine,1984,71
+Washing machine,1985,71
+Washing machine,1986,72
+Washing machine,1987,73
+Washing machine,1988,74
+Washing machine,1989,76
+Washing machine,1990,76
+Washing machine,1991,77
+Washing machine,1992,77
+Washing machine,1993,77
+Washing machine,1994,77
+Washing machine,1995,77
+Washing machine,1996,77
+Washing machine,1997,77
+Washing machine,1998,78
+Washing machine,1999,78
+Washing machine,2000,78
+Washing machine,2001,79
+Washing machine,2002,80
+Washing machine,2003,81
+Washing machine,2004,81
+Washing machine,2005,81
+Washing machine,2006,81
+Washing machine,2007,80
+Washing machine,2008,79

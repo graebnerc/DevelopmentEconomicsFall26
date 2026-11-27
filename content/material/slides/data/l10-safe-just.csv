@@ -1,0 +1,92 @@
+country,iso3,transgressed,achieved,income,pop
+Albania,ALB,4,3,Upper middle income,2731293
+Angola,AGO,1,0,Lower middle income,28157798
+Argentina,ARG,6,7,Upper middle income,43477012
+Armenia,ARM,3,3,Upper middle income,3004600
+Australia,AUS,6,10,High income,23815995
+Austria,AUT,6,11,High income,8642699
+Bangladesh,BGD,0,1,Lower middle income,159383179
+Belgium,BEL,6,10,High income,11274196
+Bolivia,BOL,4,1,Lower middle income,11014705
+Botswana,BWA,4,1,Upper middle income,2203273
+Brazil,BRA,5,6,Upper middle income,201675532
+Bulgaria,BGR,5,4,High income,6984225
+Burkina Faso,BFA,1,1,Low income,18777487
+Cameroon,CMR,1,1,Lower middle income,22763414
+Canada,CAN,6,9,High income,35704498
+Central African Republic,CAF,1,0,Low income,4629320
+Chile,CHL,6,7,High income,18047625
+China,CHN,4,4,Upper middle income,1379860000
+Colombia,COL,4,5,Upper middle income,46969940
+Costa Rica,CRI,3,6,High income,4818038
+Cote d'Ivoire,CIV,0,2,Lower middle income,25246342
+Croatia,HRV,5,7,High income,4151725
+Denmark,DNK,6,10,High income,5683483
+Dominican Republic,DOM,0,1,Upper middle income,10434829
+Ecuador,ECU,4,4,Upper middle income,16266225
+"Egypt, Arab Rep.",EGY,1,2,Lower middle income,99597342
+El Salvador,SLV,2,1,Upper middle income,6183676
+Estonia,EST,6,8,High income,1315407
+Finland,FIN,6,10,High income,5479531
+France,FRA,6,10,High income,66548272
+"Gambia, The",GMB,0,0,Low income,2224529
+Germany,DEU,5,11,High income,81686611
+Ghana,GHA,2,1,Lower middle income,28696068
+Greece,GRC,6,5,High income,10820883
+Guatemala,GTM,2,1,Upper middle income,15971743
+Guinea,GIN,1,1,Lower middle income,11767070
+Honduras,HND,0,2,Lower middle income,9237305
+Hungary,HUN,5,8,High income,9797755
+India,IND,2,1,Lower middle income,1328024498
+Indonesia,IDN,2,3,Upper middle income,261799249
+"Iran, Islamic Rep.",IRN,5,3,Upper middle income,82619362
+Ireland,IRL,6,8,High income,4701957
+Italy,ITA,5,8,High income,60229605
+Jordan,JOR,3,3,Upper middle income,9544729
+Kazakhstan,KAZ,6,6,Upper middle income,18084169
+Kenya,KEN,0,0,Lower middle income,47088526
+"Korea, Rep.",KOR,5,8,High income,51014947
+Kyrgyz Republic,KGZ,4,2,Lower middle income,6040036
+Lao PDR,LAO,3,1,Lower middle income,6801645
+Latvia,LVA,6,4,High income,1977527
+Lesotho,LSO,2,0,Lower middle income,2104611
+Lithuania,LTU,6,6,High income,2911109
+Malawi,MWI,0,0,Low income,17085587
+Mali,MLI,1,1,Low income,18593022
+Mauritania,MRT,2,1,Lower middle income,3965959
+Mauritius,MUS,3,4,Upper middle income,1262879
+Mexico,MEX,5,5,Upper middle income,121072306
+Mongolia,MNG,6,2,Upper middle income,3026864
+Morocco,MAR,3,3,Lower middle income,34607588
+Mozambique,MOZ,0,1,Low income,26547572
+Nepal,NPL,1,1,Lower middle income,27823629
+Netherlands,NLD,6,10,High income,16939923
+Nicaragua,NIC,3,1,Lower middle income,6149417
+Niger,NER,2,1,Low income,19939498
+Nigeria,NGA,0,1,Lower middle income,190671878
+Norway,NOR,6,11,High income,5188607
+Pakistan,PAK,2,1,Lower middle income,217290883
+Panama,PAN,6,4,High income,3960035
+Paraguay,PRY,5,3,Upper middle income,6159103
+Peru,PER,5,3,Upper middle income,30457600
+Philippines,PHL,2,1,Upper middle income,105312992
+Portugal,PRT,5,7,High income,10358076
+Russian Federation,RUS,6,6,High income,144640716
+Rwanda,RWA,0,1,Low income,11640022
+Senegal,SEN,0,0,Lower middle income,14593331
+Slovenia,SVN,6,9,High income,2063531
+South Africa,ZAF,5,2,Upper middle income,56723537
+Spain,ESP,5,8,High income,46422303
+Sri Lanka,LKA,1,3,Upper middle income,20970000
+Sweden,SWE,6,10,High income,9799186
+Switzerland,CHE,5,11,High income,8282396
+Tajikistan,TJK,0,1,Lower middle income,8643840
+Tanzania,TZA,1,1,Lower middle income,52020962
+Thailand,THA,5,6,Upper middle income,70540795
+Tunisia,TUN,3,3,Lower middle income,11402264
+Turkey,TUR,5,3,Upper middle income,78218479
+Uganda,UGA,1,1,Low income,37531446
+Ukraine,UKR,6,5,Upper middle income,45784896
+United Kingdom,GBR,5,9,High income,65087000
+United States,USA,6,9,High income,321815121
+Uruguay,URY,5,7,High income,3368017

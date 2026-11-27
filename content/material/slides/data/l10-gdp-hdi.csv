@@ -1,0 +1,187 @@
+entity,code,year,hdi,gdppc,owid_region
+Afghanistan,AFG,2023,0.496,1983.8126,Asia
+Albania,ALB,2023,0.81,20501.646,Europe
+Algeria,DZA,2023,0.763,15159.324,Africa
+Andorra,AND,2023,0.913,64631.297,Europe
+Angola,AGO,2023,0.616,8597.539,Africa
+Antigua and Barbuda,ATG,2023,0.851,28712.396,North America
+Argentina,ARG,2023,0.865,27230.396,South America
+Armenia,ARM,2023,0.811,19402.752,Asia
+Australia,AUS,2023,0.958,60684.96,Oceania
+Austria,AUT,2023,0.93,64536.207,Europe
+Azerbaijan,AZE,2023,0.789,21310.738,Asia
+Bahamas,BHS,2023,0.82,35221.27,North America
+Bahrain,BHR,2023,0.899,57819.906,Asia
+Bangladesh,BGD,2023,0.685,8242.398,Asia
+Barbados,BRB,2023,0.811,20865.016,North America
+Belarus,BLR,2023,0.824,27782.438,Europe
+Belgium,BEL,2023,0.951,63042.01,Europe
+Belize,BLZ,2023,0.721,12371.009,North America
+Benin,BEN,2023,0.515,3721.2126,Africa
+Bhutan,BTN,2023,0.698,14610.296,Asia
+Bolivia,BOL,2023,0.733,11616.157,South America
+Bosnia and Herzegovina,BIH,2023,0.804,19804.918,Europe
+Botswana,BWA,2023,0.731,18932.48,Africa
+Brazil,BRA,2023,0.786,19079.812,South America
+Brunei,BRN,2023,0.837,76616.7,Asia
+Bulgaria,BGR,2023,0.845,33073.68,Europe
+Burkina Faso,BFA,2023,0.459,2486.2068,Africa
+Burundi,BDI,2023,0.439,1033.0094,Africa
+Cambodia,KHM,2023,0.606,6695.292,Asia
+Cameroon,CMR,2023,0.588,4875.251,Africa
+Canada,CAN,2023,0.939,58088.38,North America
+Cape Verde,CPV,2023,0.668,9228.461,Africa
+Central African Republic,CAF,2023,0.414,1132.6764,Africa
+Chad,TCD,2023,0.416,2433.5332,Africa
+Chile,CHL,2023,0.878,29600.418,South America
+China,CHN,2023,0.797,22687.252,Asia
+Colombia,COL,2023,0.788,18406.625,South America
+Comoros,COM,2023,0.603,3508.1587,Africa
+Congo,COG,2023,0.649,6172.2876,Africa
+Costa Rica,CRI,2023,0.833,26378.541,North America
+Cote d'Ivoire,CIV,2023,0.582,6520.899,Africa
+Croatia,HRV,2023,0.889,41320.258,Europe
+Cyprus,CYP,2023,0.913,51674.902,Europe
+Czechia,CZE,2023,0.915,47558.41,Europe
+Democratic Republic of Congo,COD,2023,0.522,1559.338,Africa
+Denmark,DNK,2023,0.962,68993.91,Europe
+Djibouti,DJI,2023,0.513,6510.6787,Africa
+Dominica,DMA,2023,0.761,18278.225,North America
+Dominican Republic,DOM,2023,0.776,23282.49,North America
+East Timor,TLS,2023,0.634,4331.078,Asia
+Ecuador,ECU,2023,0.777,14321.165,South America
+Egypt,EGY,2023,0.754,16691.387,Africa
+El Salvador,SLV,2023,0.678,11404.334,North America
+Equatorial Guinea,GNQ,2023,0.674,15302.151,Africa
+Estonia,EST,2023,0.905,41284.773,Europe
+Eswatini,SWZ,2023,0.695,10181.504,Africa
+Ethiopia,ETH,2023,0.497,2757.9592,Africa
+Fiji,FJI,2023,0.731,13194.805,Oceania
+Finland,FIN,2023,0.948,56051.77,Europe
+France,FRA,2023,0.92,54296.723,Europe
+Gabon,GAB,2023,0.733,18701.422,Africa
+Gambia,GMB,2023,0.524,2963.5986,Africa
+Georgia,GEO,2023,0.844,22590.53,Asia
+Germany,DEU,2023,0.959,63140.195,Europe
+Ghana,GHA,2023,0.628,6808.5376,Africa
+Greece,GRC,2023,0.908,36700.51,Europe
+Grenada,GRD,2023,0.791,17093.156,North America
+Guatemala,GTM,2023,0.662,12380.371,North America
+Guinea,GIN,2023,0.5,3904.824,Africa
+Guinea-Bissau,GNB,2023,0.514,2660.8145,Africa
+Guyana,GUY,2023,0.776,49312.36,South America
+Haiti,HTI,2023,0.554,2939.1238,North America
+Honduras,HND,2023,0.645,6467.88,North America
+Hong Kong,HKG,2023,0.955,64387.664,Asia
+Hungary,HUN,2023,0.87,40333.254,Europe
+Iceland,ISL,2023,0.972,69268.125,Europe
+India,IND,2023,0.685,8870.55,Asia
+Indonesia,IDN,2023,0.728,13889.949,Asia
+Iran,IRN,2023,0.799,17044.816,Asia
+Iraq,IRQ,2023,0.695,13202.323,Asia
+Ireland,IRL,2023,0.949,117659.73,Europe
+Israel,ISR,2023,0.919,47671.246,Asia
+Italy,ITA,2023,0.915,52842.63,Europe
+Jamaica,JAM,2023,0.72,11398.8125,North America
+Japan,JPN,2023,0.925,47387.22,Asia
+Jordan,JOR,2023,0.754,10308.782,Asia
+Kazakhstan,KAZ,2023,0.837,34703.234,Asia
+Kenya,KEN,2023,0.628,5691.825,Africa
+Kiribati,KIR,2023,0.644,3175.0247,Oceania
+Kuwait,KWT,2023,0.852,47790.19,Asia
+Kyrgyzstan,KGZ,2023,0.72,6575.7754,Asia
+Laos,LAO,2023,0.617,8372.156,Asia
+Latvia,LVA,2023,0.889,37277.723,Europe
+Lebanon,LBN,2023,0.752,11330.269,Asia
+Lesotho,LSO,2023,0.55,2592.457,Africa
+Liberia,LBR,2023,0.51,1616.9237,Africa
+Libya,LBY,2023,0.721,12476.598,Africa
+Lithuania,LTU,2023,0.895,46333.902,Europe
+Luxembourg,LUX,2023,0.922,130048.92,Europe
+Madagascar,MDG,2023,0.487,1629.6055,Africa
+Malawi,MWI,2023,0.517,1649.2987,Africa
+Malaysia,MYS,2023,0.819,32857.668,Asia
+Maldives,MDV,2023,0.766,22333.047,Asia
+Mali,MLI,2023,0.419,2861.4805,Africa
+Malta,MLT,2023,0.924,60459.766,Europe
+Marshall Islands,MHL,2023,0.733,6774.7827,Oceania
+Mauritania,MRT,2023,0.563,6276.475,Africa
+Mauritius,MUS,2023,0.806,26471.035,Africa
+Mexico,MEX,2023,0.789,21864.924,North America
+Micronesia (country),FSM,2023,0.615,3841.2712,Oceania
+Moldova,MDA,2023,0.785,15980.566,Europe
+Mongolia,MNG,2023,0.747,16222.864,Asia
+Montenegro,MNE,2023,0.862,27243.404,Europe
+Morocco,MAR,2023,0.71,8915.352,Africa
+Mozambique,MOZ,2023,0.493,1512.6672,Africa
+Myanmar,MMR,2023,0.609,5364.138,Asia
+Namibia,NAM,2023,0.665,10126.236,Africa
+Nauru,NRU,2023,0.703,11858.519,Oceania
+Nepal,NPL,2023,0.622,4861.2305,Asia
+Netherlands,NLD,2023,0.955,70198.95,Europe
+New Zealand,NZL,2023,0.938,49592.586,Oceania
+Nicaragua,NIC,2023,0.706,7496.531,North America
+Niger,NER,2023,0.419,1712.9703,Africa
+Nigeria,NGA,2023,0.56,7843.004,Africa
+North Macedonia,MKD,2023,0.815,23455.223,Europe
+Norway,NOR,2023,0.97,94364.96,Europe
+Oman,OMN,2023,0.858,37793.617,Asia
+Pakistan,PAK,2023,0.544,5418.7695,Asia
+Palau,PLW,2023,0.786,16487.154,Oceania
+Palestine,PSE,2023,0.674,5562.4243,Asia
+Panama,PAN,2023,0.839,35872.973,North America
+Papua New Guinea,PNG,2023,0.576,4206.3784,Oceania
+Paraguay,PRY,2023,0.756,15831.585,South America
+Peru,PER,2023,0.794,15342.274,South America
+Philippines,PHL,2023,0.72,9898.533,Asia
+Poland,POL,2023,0.906,43672.766,Europe
+Portugal,PRT,2023,0.89,41768.258,Europe
+Qatar,QAT,2023,0.886,116159.14,Asia
+Romania,ROU,2023,0.845,40116.688,Europe
+Russia,RUS,2023,0.832,39881.45,Europe
+Rwanda,RWA,2023,0.578,3168.0308,Africa
+Saint Kitts and Nevis,KNA,2023,0.84,30616.578,North America
+Saint Lucia,LCA,2023,0.748,23636.027,North America
+Saint Vincent and the Grenadines,VCT,2023,0.798,17858.244,North America
+Samoa,WSM,2023,0.708,7384.6914,Oceania
+San Marino,SMR,2023,0.915,70951.79,Europe
+Sao Tome and Principe,STP,2023,0.637,5541.302,Africa
+Saudi Arabia,SAU,2023,0.9,64481.844,Asia
+Senegal,SEN,2023,0.53,4304.7617,Africa
+Serbia,SRB,2023,0.833,25735.133,Europe
+Seychelles,SYC,2023,0.848,28713.668,Africa
+Sierra Leone,SLE,2023,0.467,3034.946,Africa
+Singapore,SGP,2023,0.946,130296.84,Asia
+Slovakia,SVK,2023,0.88,39501.95,Europe
+Slovenia,SVN,2023,0.931,47986.418,Europe
+Solomon Islands,SLB,2023,0.584,2339.8748,Oceania
+Somalia,SOM,2023,0.404,1401.6473,Africa
+South Africa,ZAF,2023,0.741,13695.376,Africa
+South Korea,KOR,2023,0.937,54029.344,Asia
+Spain,ESP,2023,0.918,47322.594,Europe
+Sri Lanka,LKA,2023,0.776,13065.07,Asia
+Sudan,SDN,2023,0.511,2181.079,Africa
+Suriname,SUR,2023,0.722,19020.867,South America
+Sweden,SWE,2023,0.959,62122.51,Europe
+Switzerland,CHE,2023,0.97,85383.36,Europe
+Tajikistan,TJK,2023,0.691,4472.324,Asia
+Tanzania,TZA,2023,0.555,3620.7935,Africa
+Thailand,THA,2023,0.798,21245.271,Asia
+Togo,TGO,2023,0.571,3215.823,Africa
+Tonga,TON,2023,0.769,7031.3203,Oceania
+Trinidad and Tobago,TTO,2023,0.807,31196.604,North America
+Tunisia,TUN,2023,0.746,12650.962,Africa
+Turkey,TUR,2023,0.853,35069.17,Asia
+Turkmenistan,TKM,2023,0.764,17685.86,Asia
+Tuvalu,TUV,2023,0.689,5315.163,Oceania
+Uganda,UGA,2023,0.582,2791.0557,Africa
+Ukraine,UKR,2023,0.779,15916.958,Europe
+United Arab Emirates,ARE,2023,0.94,70239.836,Asia
+United Kingdom,GBR,2023,0.946,53423.42,Europe
+United States,USA,2023,0.938,74351.67,North America
+Uruguay,URY,2023,0.862,31100.969,South America
+Uzbekistan,UZB,2023,0.74,10514.096,Asia
+Vanuatu,VUT,2023,0.621,3782.8264,Oceania
+Vietnam,VNM,2023,0.766,13534.8,Asia
+Zambia,ZMB,2023,0.595,3673.4841,Africa
+Zimbabwe,ZWE,2023,0.598,5218.0454,Africa

@@ -1056,6 +1056,7 @@ body:has(section.divider.present) .slide-logo { display: none !important; }
 .reveal .wst { position: relative; width: 1400px; margin: 0 auto; }
 .reveal .wst .wbox {
   position: absolute;
+  box-sizing: border-box;
   border-radius: 14px;
   color: #FFFFFF;
   padding: 0.3em 0.9em;
@@ -1323,6 +1324,39 @@ $lens-dep:  #B5701B;
 .reveal .reading.dep  { border-color: $lens-dep; }
 .reveal .reading .rhead { display: block; font-weight: 700; margin-bottom: 0.3em; }
 .reveal .slides section .reading ul > li { font-size: 0.95em; margin-bottom: 0.35em; }
+
+// ---- added for L10 (development and the environment) ------------------------
+// Deck-agnostic like the blocks above; nothing below changes how the earlier
+// decks render.
+
+// A colour key for the World Bank income groups under a row of charts whose
+// own legends are switched off: [High income]{.k1} … [Low income]{.k4}.
+.reveal .incomekey p {
+  display: flex;
+  justify-content: center;
+  gap: 1.8em;
+  margin: 0.1em 0 0 0;
+  font-size: 0.62em;
+  color: $euf-blue;
+}
+.reveal .incomekey span::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  height: 0.8em;
+  margin-right: 0.45em;
+  vertical-align: -0.05em;
+}
+.reveal .incomekey .k1::before { background: #1A6FAF; }
+.reveal .incomekey .k2::before { background: #5AAE61; }
+.reveal .incomekey .k3::before { background: #D9A72E; }
+.reveal .incomekey .k4::before { background: #C0392B; }
+
+// Label box + description box per row (L10, "Three channels").
+.reveal .channels .flow p { justify-content: flex-start; gap: 1.4em; margin: 0.55em 0; }
+.reveal .channels .fbox { font-size: 1.05em; padding: 0.55em 0.8em; border-radius: 6px; }
+.reveal .channels .fbox.solid { width: 330px; }
+.reveal .channels .fbox:not(.solid) { flex: 1; font-weight: 400; }
 
 // Names that move on a click (L09, product space by country; after
 // EcolEcon26 L05): stacked top right on entry, one click carries each name
