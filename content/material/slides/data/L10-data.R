@@ -94,9 +94,12 @@ CO2_ISOS <- c("USA", "CHN", "IND", "DEU", "GBR", "FRA", "BRA", "ZAF",
 co2_cols <- owid |>
   filter(iso_code %in% CO2_ISOS) |>
   select(iso3 = iso_code, year, co2, co2_per_capita, cumulative_co2)
-CO2_YEAR <- co2_cols |>
-  filter(!is.na(co2), !is.na(co2_per_capita), !is.na(cumulative_co2)) |>
-  count(year) |> filter(n == length(CO2_ISOS)) |> pull(year) |> max()
+# Fixed at 2024 (review, Dec 2026): the latest year in the OWID file can be a
+# preliminary Global Carbon Project estimate.
+CO2_YEAR <- 2024
+stopifnot(co2_cols |>
+  filter(year == CO2_YEAR, !is.na(co2), !is.na(co2_per_capita), !is.na(cumulative_co2)) |>
+  nrow() == length(CO2_ISOS))
 co2m <- co2_cols |>
   filter(year == CO2_YEAR) |>
   left_join(income_of, by = "iso3") |>
