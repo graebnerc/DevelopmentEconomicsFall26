@@ -6,14 +6,28 @@ date-modified: last-modified
 
 ## Abstract
 
-This session completes [session 9](/content/material/s_09_Technology.qmd) and applies its tools (technological capabilities, national innovation systems, and economic complexity) to a historical case. It contrasts South Korea and Brazil: in 1960 Brazil was about twice as rich as South Korea and more industrialized. South Korea overtook it in the early 1980s through deliberate, sequential moves through the product space, while Brazil, after decades of import-substituting upgrading, fell back towards the commodity periphery after 2000. The session closes with a critical discussion of the NIS approach — its Eurocentric assumptions, its weak theory of the state, and its neglect of the global power constraints that dependency theory foregrounds.
+This session completes [session 9](/content/material/s_09_Technology.qmd) and applies its tools (technological capabilities, national innovation systems, and economic complexity) to a historical case. It contrasts South Korea and Brazil: in 1960 Brazil was about twice as rich as South Korea and more industrialized. South Korea overtook it in the early 1980s through deliberate, sequential moves through the product space, while Brazil, after decades of import-substituting upgrading, fell back towards the commodity periphery after 2000. A critical discussion of the NIS approach — its Eurocentric assumptions, its weak theory of the state, and its neglect of the global power constraints that dependency theory foregrounds — is in the appendix of the slides, as reading.
 
 On the way, we compare the two great strategies of late industrialization: **import-substituting industrialization** in Latin America, which built an industrial base behind protection but ran into the limits of small home markets and a chronic shortage of foreign exchange, and **export-oriented industrialization** in East Asia, where support for firms was tied to their export performance.
 
 ## 🖥️ Lecture Slides
 
-<!-- slides: pending -->
-*The slides will be made available here after the lecture.*
+<!-- slides: DevEcon26_L10_CatchingUp.html -->
+```{=html}
+<div class="container" style="position: relative;overflow: hidden;width: 100%;padding-top: 56.25%;">
+<iframe src="slides/DevEcon26_L10_CatchingUp.html" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;" allowfullscreen loading="lazy"></iframe>
+</div>
+```
+
+[Open the slides in a separate tab](slides/DevEcon26_L10_CatchingUp.html){.btn .btn-primary target="_blank"}
+
+::: {.callout-tip collapse="true"}
+## Would you rather have a PDF?
+Open the slides, click the ☰ button in the **top right** corner, and choose
+**Tools → PDF Export Mode**. Then print the page (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>P</kbd>)
+and save it as a PDF.
+:::
+<!-- /slides -->
 
 ## 📚 Mandatory Reading
 

@@ -261,8 +261,11 @@ Today: does this explain why South Korea caught up and Brazil fell back?
 
 ::: {.nonincremental}
 1. Case study: East Asia vs. Latin America
-2. Possible critiques
-3. Summary
+2. Summary
+:::
+
+::: {.muted style="margin-top: 0.6em; font-size: 1.05em;"}
+Appendix, for reading: typical critiques of national innovation systems
 :::
 
 ## Case Study: South Korea & Brazil {.divider background-color="#00395B"}
@@ -554,7 +557,7 @@ Why it succeeded
 - **Contested**: ‘market-friendly’ policies (World Bank 1993) vs. ‘getting prices wrong’ (Amsden) vs. mere accumulation (Krugman 1994)
 
 ::: {.arrow .xl .fragment style="font-size: 1.15em;"}
-Exporting boosted capability building, under exceptional conditions (→ critiques)
+Exporting boosted capability building, under exceptional conditions (→ appendix)
 :::
 
 ::: {.source}
@@ -795,14 +798,64 @@ Exports as a proxy for production: Saltarelli et al. [-@saltarelliExportProbeDom
 - **NIE:** points to state capacity and persistent institutions; but
   Korea's developmental state was authoritarian, "extractive" in AJR's
   terms, which sits badly with NIE; technology stays a black box
-- **Bridge to the critiques:** combine them: capabilities (technology gap)
+- **Bridge to the critiques** (appendix, reading): combine them: capabilities (technology gap)
   \+ external power (dependency) + state capacity (NIE)
 :::
 
-## Critical discussion {.divider background-color="#00395B"}
+## Summary and outlook {.divider background-color="#00395B"}
 
 ::: {.secnum}
 02
+:::
+
+## Summary
+
+<!-- PDF 39 -->
+
+- Comprehensive view on **capability accumulation** and its development
+  implications
+
+- Similar conclusions as dependency theory, but different mechanisms at
+  center stage
+
+- Economic **complexity** and the **product space** as a contemporary
+  framework
+
+- Four potential weaknesses (appendix):
+  - Eurocentrism, weak theory of the state (capacity) and political economy
+    aspects, lack of socio-historical specificity
+
+- In all: **important complement** to the other three frameworks so far
+
+## Before next week
+
+<!-- As in L05–L08. -->
+
+- **Read** the session 9 readings if you have not yet: Dosi, Grazzi and
+  Moschella [-@dosiGrazziMoschella2015] and Hidalgo [-@hidalgo2021]
+
+- **Read** the appendix of these slides: four typical critiques of the
+  innovation-systems approach
+
+- **Further reading** on today's case: Amsden [-@amsden1989] on Korea,
+  Bruton [-@bruton1998] on import substitution
+
+- **Next week:** Sustainable development, environmental limits, and
+  degrowth — readings on the session 11 page
+
+::: {.keybox .fragment}
+Next: development within planetary boundaries. Can every country catch
+up, and should it?
+:::
+
+## Appendix: Critical discussion {.divider background-color="#00395B"}
+
+<!-- Appendix since the first run (27 Nov 2026): the session ended with the
+     case study ("No paradigm is perfect"), so the four critiques are reading
+     material. -->
+
+::: {.secnum}
+A
 :::
 
 ## Typical critiques of national innovation systems {.roadmapslide}
@@ -908,49 +961,6 @@ Chang [-@chang2002].
 
 The existing literature appears sloppy when it comes to generalizing
 insights from specific socio-historical situations.
-:::
-
-## Summary and outlook {.divider background-color="#00395B"}
-
-::: {.secnum}
-03
-:::
-
-## Summary
-
-<!-- PDF 39 -->
-
-- Comprehensive view on **capability accumulation** and its development
-  implications
-
-- Similar conclusions as dependency theory, but different mechanisms at
-  center stage
-
-- Economic **complexity** and the **product space** as a contemporary
-  framework
-
-- Four potential weaknesses:
-  - Eurocentrism, weak theory of the state (capacity) and political economy
-    aspects, lack of socio-historical specificity
-
-- In all: **important complement** to the other three frameworks so far
-
-## Before next week
-
-<!-- As in L05–L08. -->
-
-- **Read** the session 9 readings if you have not yet: Dosi, Grazzi and
-  Moschella [-@dosiGrazziMoschella2015] and Hidalgo [-@hidalgo2021]
-
-- **Further reading** on today's case: Amsden [-@amsden1989] on Korea,
-  Bruton [-@bruton1998] on import substitution
-
-- **Next week:** Sustainable development, environmental limits, and
-  degrowth — readings on the session 11 page
-
-::: {.keybox .fragment}
-Next: development within planetary boundaries. Can every country catch
-up, and should it?
 :::
 
 ## References {.smaller .scrollable}
