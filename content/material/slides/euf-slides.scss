@@ -1395,3 +1395,12 @@ $lens-dep:  #B5701B;
 .reveal svg.stylised-ps .far-cap,
 .reveal svg.stylised-ps .path-cap { fill: $euf-red; }
 .reveal svg.stylised-ps .ps-path { stroke: $euf-red; stroke-width: 5; stroke-linejoin: round; }
+
+// A table row that lights up on a click (L11, Warlenius table): put an
+// empty []{.fragment .hlcue} into any cell of the row, inside {.hlrow}.
+.reveal .hlrow tbody tr td { transition: background-color 0.3s; }
+.reveal .hlrow tbody tr:has(.hlcue.visible) td {
+  background: #FCE3DE;
+  color: $euf-red;
+  font-weight: 700;
+}

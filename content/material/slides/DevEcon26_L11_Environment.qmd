@@ -175,7 +175,7 @@ fig_rank <- function() {
                        limits = c(0.45, 3.55), position = "top") +
     labs(x = NULL, y = "Rank (1 = largest emitter in the set)") +
     theme_l10(17) +
-    theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+    theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
           axis.text.x = element_text(colour = euf_blue, face = "bold", size = 16))
 }
 
@@ -219,7 +219,7 @@ fig_hdi <- function() {
 }
 
 # ---- decoupling types --------------------------------------------------------
-fig_types <- function() {
+fig_types <- function(which = c("T", "C", "G")) {
   ttl <- c("No decoupling\nMaterial use and GDP, T\u00fcrkiye",
            "Relative decoupling\nGHG emissions and GDP, China",
            "Absolute decoupling\nGHG emissions and GDP, Germany")
@@ -233,8 +233,10 @@ fig_types <- function() {
   d <- d |> inner_join(end_y, by = "country") |> filter(year <= m) |>
     group_by(country, series) |>
     mutate(index = 100 * value / value[year == 2000]) |> ungroup() |>
-    mutate(panel = factor(ttl[substr(country, 1, 1)], ttl),
-           series = if_else(series == "GDP", "GDP", "Environmental pressure"))
+    mutate(key = substr(country, 1, 1),
+           panel = factor(ttl[key], ttl),
+           series = if_else(series == "GDP", "GDP", "Environmental pressure")) |>
+    filter(key %in% which)
   end <- d |> group_by(panel, series) |> slice_max(year, n = 1) |> ungroup() |>
     mutate(lab = sprintf("%s %+.0f%%",
                          if_else(series == "GDP", "GDP",
@@ -248,9 +250,7 @@ fig_types <- function() {
     facet_wrap(~ panel, scales = "free_y") +
     scale_colour_manual(values = c("GDP" = euf_mid, "Environmental pressure" = euf_red)) +
     scale_x_continuous(breaks = c(2000, 2010, 2020), limits = c(2000, 2034)) +
-    labs(x = NULL, y = "Index, 2000 = 100",
-         caption = paste("Production-based. DMC = domestic material consumption, GHG = greenhouse gases without land use.",
-                         "GDP: World Bank, constant 2015 US$; DMC: UN IRP; GHG: Jones et al. via Our World in Data.")) +
+    labs(x = NULL, y = NULL) +
     theme_l10(16) +
     theme(panel.spacing = unit(2, "lines"))
 }
@@ -407,12 +407,12 @@ fig_rebound <- function() {
   ggplot(d, aes(year, index, colour = series)) +
     geom_hline(yintercept = 100, colour = euf_gray, linewidth = 0.4, linetype = "dotted") +
     geom_line(linewidth = 1.5) +
-    geom_text(data = lab, aes(label = lab), hjust = 0, nudge_x = 0.5, size = 4.8,
+    geom_text(data = lab, aes(label = lab), hjust = 0, nudge_x = 0.5, size = 4.2,
               fontface = "bold") +
     scale_colour_manual(values = c("Living space per person" = euf_red,
                                    "Heat demand per square meter" = euf_green,
                                    "Heat demand per person" = euf_blue)) +
-    scale_x_continuous(breaks = seq(1990, 2020, 10), limits = c(1990, max(d$year) + 18)) +
+    scale_x_continuous(breaks = seq(1990, 2020, 10), limits = c(1990, max(d$year) + 30)) +
     labs(title = "Heating in German housing", x = NULL, y = "Index, 1990 = 100",
          caption = "Data: Destatis, AGEB, as compiled for Gr\u00e4bner-Radkowitsch, Lage & Wiese (2024).") +
     theme_l10(17)
@@ -444,18 +444,18 @@ fig_adopt <- function() {
 ::: {.columns style="align-items: center;"}
 ::: {.column width="74%"}
 ::: {.quotebody style="font-size: 1.05em; font-style: italic;"}
-However, let us not flatter ourselves too much with our [human victories
-over nature]{style="color: #8FBBD9;"}. For every such victory, [nature takes
-revenge on us]{style="color: #8FBBD9;"}.
+Let us not, however, flatter ourselves overmuch on account of our [human
+victories over nature]{style="color: #8FBBD9;"}. For each such victory
+[nature takes its revenge on us]{style="color: #8FBBD9;"}.
 
-In the first place, each victory has the consequences we have counted on,
-but in the second and third place it has quite [different, unforeseen
-effects]{style="color: #8FBBD9;"}, which only too often cancel out those
-first consequences.”
+Each victory, it is true, in the first place brings about the results we
+expected, but in the second and third places it has quite [different,
+unforeseen effects]{style="color: #8FBBD9;"} which only too often cancel the
+first.”
 :::
 
 ::: {.attribution style="font-weight: 400; font-size: 0.6em;"}
-Friedrich Engels, Dialektik der Natur, own translation.
+Friedrich Engels, Dialectics of Nature [-@engels1954, p. 180]
 :::
 :::
 
@@ -530,6 +530,10 @@ poverty.”
 :::
 :::
 
+::: {.source style="color: #FFFFFF; margin-top: 1.4em;"}
+Hickel [-@hickelblog2020]; Roser [-@roser2021].
+:::
+
 ## Development and the Environment {.roadmapslide}
 
 <!-- PDF 5 -->
@@ -537,10 +541,9 @@ poverty.”
 ::: {.nonincremental}
 1. The Development-Environment Nexus
 2. Environmentalism of the Poor
-3. What the data does (not) tell us
-4. The Doughnut Economics Framework
-5. Growth, Green Growth, and Degrowth
-6. Discussion, synthesis, and outlook
+3. The Doughnut Economics Framework
+4. Growth, Green Growth, and Degrowth
+5. Discussion, synthesis, and outlook
 :::
 
 ## The Development-Environment Nexus {.divider background-color="#00395B"}
@@ -567,9 +570,7 @@ poverty.”
 </div>
 ```
 
-::: {.keybox .fragment fragment-index=3 style="font-size: 1.0em; width: 90%; margin-top: 0.8em;"}
-**Key insight**
-
+::: {.keybox .fragment fragment-index=3 style="font-size: 1.25em; width: 90%; margin-top: 0.8em;"}
 The relationship is **not one-directional**, and is contingent on
 **development level**, **geography**, and **historical context**.
 :::
@@ -592,7 +593,7 @@ The relationship is **not one-directional**, and is contingent on
 :::
 :::
 
-::: {.keybox .fragment style="font-size: 0.95em; width: 92%;"}
+::: {.keybox .fragment style="font-size: 1.1em; width: 92%;"}
 The channels can work in **opposite directions**; the net result is an
 empirical and political question – not a fixed law.
 :::
@@ -623,7 +624,7 @@ fig_vuln()
 :::
 :::
 
-::: {.keybox .fragment style="font-size: 1.0em; width: 92%; margin-top: 0.4em;"}
+::: {.keybox .fragment style="font-size: 1.25em; width: 92%; margin-top: 0.4em; padding: 0.7em 1.2em;"}
 **Bottom line:** poorer people more affected and with fewer resources to adapt
 :::
 
@@ -635,7 +636,11 @@ fig_vuln()
 
 ## Three types of environmentalism
 
-<!-- PDF 11. Build: the three boxes one by one; the bullets. -->
+<!-- PDF 11, with PDF 12 folded in as the last bullet (review, Dec 2026):
+     the dominant framing is struck through on a click, then the EoP
+     replaces it. The content of PDF 12 is in DevEcon26_L11_Script.md.
+     Build: the three boxes one by one; the bullets; the strikethrough; the
+     EoP. -->
 
 ::: {.columns}
 ::: {.column width="76%"}
@@ -660,6 +665,8 @@ fig_vuln()
 - Losses often defy cost-benefit calculations and compensation
   - Sacred land, health, culture → incommensurable value structures
 - Wealthy countries and companies accumulated an ecological debt to the poor
+- [“Development vs. environment”[]{.strike .fragment}]{.strikeable}
+  [→ The Environmentalism of the Poor]{.fragment}
 :::
 
 ::: {.column width="24%"}
@@ -673,35 +680,769 @@ fig_vuln()
 
 ::: {.source}
 Martínez-Alier [-@martinezalier2002]; Anguelovski and Martínez-Alier [-@anguelovski2014].
+Photo: [UAB](https://www.uab.cat/web/sala-de-premsa-icta-uab/detall-noticia/joan-martinez-alier-to-receive-the-bina-agarwal-prize-for-ecological-economics-1345819915004.html?cid=1345819915004&d=Touch&detid=1345815821168&pagename=ICTA%2FPage%2FTemplatePageNoticiaWebDetalle_WAI).
 :::
 
-## The EoP challenges the key framing
-
-<!-- PDF 12. Build: the dominant framing; the EoP box. -->
-
-::: {.cap .line .c-gray style="text-align: center; padding: 0.6em 1.4em; margin-top: 0.6em;"}
-[The dominant framing: development vs. environment]{.caphead}
-
-“We must not depress the economy with environmental regulations.”<br>
-“We must – in the interest of the poor – prioritize social goals, such as
-poverty reduction, over environmental protection.”
-:::
-
-::: {.cap .line .c-green .fragment style="padding: 0.6em 1.4em; margin-top: 1.0em;"}
-[The Environmentalism of the Poor]{.caphead style="text-align: center; display: block;"}
-
-::: {.nonincremental}
-- Degraded environment = degraded livelihood → protection & poverty reduction
-  complementary
-- Southern movements often arise from resource conflicts, not post-materialism
-- Don’t ask: “how much growth” → “Whose growth and at whose environmental cost?”
-:::
-:::
-
-## What the data does (not) tell us {.divider background-color="#00395B"}
+## The Doughnut Framework {.divider background-color="#00395B"}
 
 ::: {.secnum}
 03
+:::
+
+## Vantage point: the planetary boundary framework
+
+<!-- PDF 23. Updated: six of nine boundaries (Richardson et al. 2023, the
+     wheel) → seven of nine since the Planetary Health Check 2025, which adds
+     ocean acidification. Build: the bullets; the gap. -->
+
+::: {.columns}
+::: {.column width="58%"}
+- Nine Earth-system processes critical for maintaining **Holocene-like
+  conditions**
+- Imply a **“safe operating space”** — within it, civilization developed
+  over 10,000 years
+- **7 of 9 boundaries** already transgressed
+  - 2023: six; 2025: ocean acidification added
+  - Holocene → **Anthropocene**: humanity as geological force
+
+::: {.keybox .fragment style="font-size: 0.95em; width: 96%; margin-top: 0.8em;"}
+**The gap**
+
+Defines planetary boundaries, remains silent on social justice and human needs.
+:::
+:::
+
+::: {.column width="42%"}
+![](assets/paper-richardson2023.png){style="width: 100%; margin: 0;" fig-alt="Title of Richardson et al. (2023): Earth beyond six of nine planetary boundaries"}
+
+![](assets/chart-planetary-boundaries.png){style="width: 70%; margin: 0.2em auto 0; display: block;" fig-alt="The planetary boundaries wheel of Richardson et al. (2023): six of nine boundaries transgressed"}
+:::
+:::
+
+::: {.source}
+Richardson et al. [-@richardson2023]; Sakschewski et al. [-@sakschewski2025].
+:::
+
+## Kate Raworth and the doughnut
+
+<!-- PDF 24. Build: the bullets; book and portrait; the doughnut. -->
+
+::: {.columns}
+::: {.column width="56%"}
+- Goal: complement ecological ceiling with social foundations
+- One tool in a broader vision for economics
+
+::: {.imgrow .fragment style="justify-content: flex-start; margin-top: 1.2em;"}
+::: {.pic}
+![](assets/book-raworth-doughnut.jpg){style="height: 300px;" fig-alt="Cover of Doughnut Economics by Kate Raworth"}
+:::
+
+::: {.pic}
+![](assets/portrait-raworth.jpg){style="height: 300px;" fig-alt="Kate Raworth"}
+:::
+:::
+:::
+
+::: {.column width="44%"}
+::: {.fragment}
+![](assets/chart-doughnut-world.png){style="width: 100%; margin: 0;" fig-alt="The doughnut of social and planetary boundaries for the world: overshoot of the ecological ceiling in climate change, biodiversity, land conversion, nutrient and chemical pollution, freshwater; shortfalls in the social foundation"}
+:::
+:::
+:::
+
+::: {.source}
+Raworth [-@raworth2017]; figure: Fanning and Raworth [-@fanning2025].
+Photo: [kateraworth.com](https://www.kateraworth.com/about/).
+:::
+
+## Climate inequality through the Doughnut lens
+
+<!-- PDF 25, redrawn from Fanning et al. (2022), 2015 values (the PDF: the
+     2011 doughnuts of O'Neill et al. 2018). Build: Germany; Haiti. -->
+
+::: {.figrow}
+::: {}
+```{r}
+#| label: dn-deu
+#| fig-width: 6.6
+#| fig-height: 6.0
+fig_doughnut("DEU", "Germany")
+```
+:::
+
+::: {.fragment}
+```{r}
+#| label: dn-hti
+#| fig-width: 6.6
+#| fig-height: 6.0
+fig_doughnut("HTI", "Haiti")
+```
+:::
+:::
+
+::: {.source}
+Inside: social indicators, blue up to the social foundation, red the
+shortfall, grey no data (EN energy, DQ democratic quality, ED education, EM
+employment, EQ equality, IN income poverty, LE life expectancy, LS life
+satisfaction, NU nutrition, SA sanitation, SS social support). Outside: biophysical indicators beyond the
+ecological ceiling in red (cut at 3.2 × the boundary). Green ring: safe and
+just space. Data: Fanning et al. [-@fanning2022], 2015.
+:::
+
+## Climate inequality through the Doughnut lens
+
+<!-- PDF 26 -->
+
+![](assets/chart-doughnut-clusters.png){style="width: 74%; margin: 0.4em auto 0; display: block;" fig-alt="Three doughnuts of Fanning and Raworth (2025): the poorest 40 percent of countries fall short on the social foundation but stay largely within the ecological ceiling; the middle 40 percent overshoot climate change; the richest 20 percent overshoot climate change massively and several other boundaries"}
+
+::: {.source}
+Fanning and Raworth [-@fanning2025]. Left to right: poorest 40%, middle 40%,
+richest 20% of countries.
+:::
+
+## The dilemma: no country is in the safe and just space
+
+<!-- PDF 27, chart redrawn from Fanning et al. (2022), 2011-2015 (the PDF:
+     O'Neill et al. 2018, 2011). Build: the chart stands; the bullets one by
+     one. -->
+
+::: {.columns style="align-items: center;"}
+::: {.column width="54%"}
+```{r}
+#| label: safe
+#| fig-width: 7.6
+#| fig-height: 6.4
+fig_safe()
+```
+:::
+
+::: {.column width="46%"}
+- [High-income]{style="color: #1A6FAF;"} countries:
+  - Meet most social thresholds
+  - Overshoot ecological ceilings
+- [Low-income]{style="color: #C0392B;"} countries:
+  - Comply with ecological ceilings
+  - Fall short on the social foundation
+- The [safe space]{style="color: #3E8E41;"} remains empty
+:::
+:::
+
+## Strengths and limitations
+
+<!-- PDF 28. Build: strengths; weaknesses; the box. -->
+
+::: {.grid2 style="width: 88%; margin: 0.8em auto 0;"}
+::: {.cap .line .c-green .fragment}
+[Strengths]{.caphead}
+
+::: {.nonincremental}
+- Intuitive visualization of social and ecological dimensions
+- Conceptual link between earth and social science
+- Highlights multi-dimensionality
+:::
+:::
+
+::: {.cap .line .c-red .fragment}
+[Weaknesses]{.caphead}
+
+::: {.nonincremental}
+- Obscures dependencies
+- Focus is on absolute, not cumulative emissions
+- Risks of de-politicization
+- Dynamics less visible
+- No immediate tool for predictions
+:::
+:::
+:::
+
+::: {.keybox .fragment style="font-size: 1.05em;"}
+**A useful and increasingly institutionalized tool – but not a silver bullet!**
+:::
+
+::: {.source}
+Critiques: Anvaari (2025), Milanovic [-@milanovic2018].
+:::
+
+## Growth, Green Growth, and Degrowth {.divider background-color="#00395B"}
+
+::: {.secnum}
+04
+:::
+
+## The ambivalence of growth
+
+<!-- PDF 19, left chart redrawn (HDI 2023); the carbon budget of the WIR
+     2022 kept as an image. Build: the scatter; the carbon budget. -->
+
+::: {.columns style="align-items: flex-start;"}
+::: {.column width="52%"}
+::: {.fragment}
+```{r}
+#| label: gdp-hdi
+#| fig-width: 7.4
+#| fig-height: 5.9
+fig_hdi() + labs(title = "GDP and human development correlate strongly")
+```
+:::
+:::
+
+::: {.column width="48%"}
+::: {.fragment}
+![](assets/chart-wir-carbon-budget.png){style="width: 100%; margin-top: 0.4em;" fig-alt="Historical emissions 1850-2020 by region, 2450 billion tonnes of CO2, against the remaining carbon budget: 300 billion tonnes to stay below 1.5 degrees, 900 billion to stay below 2 degrees"}
+:::
+:::
+:::
+
+::: {.source}
+Right: Chancel et al. [-@chancel2022], Figure 6.2.
+:::
+
+## The core debate
+
+<!-- PDF 30. Build: the bullet; green growth; degrowth; the box. -->
+
+- Green growth and degrowth as two extreme positions in a continuous debate
+
+::: {.grid2 style="width: 86%; margin: 0.3em auto 0; font-size: 0.92em;"}
+::: {.cap .fragment style="border-color: #69AACD;"}
+[Green growth]{.caphead style="color: #5E9FCB;"}
+
+::: {.nonincremental}
+- Growth **compatible** with environmental constraints
+- Focus on green **technological change**
+- Assumption: sufficient **decoupling** feasible
+:::
+:::
+
+::: {.cap .line .c-green .fragment}
+[Degrowth]{.caphead}
+
+::: {.nonincremental}
+- **Targeted reduction** of throughput (not uniform, ≠ recession)
+- Focus on **sufficiency**, reparations, redistribution
+- Strong **anti-capitalist** tendencies, also a cultural critique
+:::
+:::
+:::
+
+::: {.keybox .fragment style="font-size: 1.0em; width: 96%; margin-top: 0.8em; padding: 0.6em 1.2em;"}
+Both accept the need for green transformations, but differ in **ideology**
+and **scale**.
+:::
+
+::: {.source}
+Hickel [-@hickel2020a]; Schmelzer [-@schmelzer2023].
+:::
+
+## Growth and the issue of decoupling
+
+<!-- Review, Dec 2026: the old slides 19 (decoupling types, PDF 20) and 20
+     (NEW, "Decoupling: a descriptive concept") merged into one, and moved
+     with "Global vs. national decoupling" (PDF 21) behind "The core debate".
+     The two boxes (contingent vs. biophysical mechanisms) are gone; that
+     contrast is now only in the session page callout. Türkiye replaces the
+     PDF's Indonesia: with current data Indonesia's material use grows more
+     slowly than GDP. Build: the two definition bullets; the three charts one
+     by one; the descriptive-concept bullet with its sub-bullet. -->
+
+- **Decoupling:** breaking the link between environmental pressure and GDP
+  - **Relative:** pressure grows, but slower than GDP · **absolute:** pressure
+    falls while GDP grows
+
+::: {.figrow style="margin: -0.2em 0 -0.2em 0;"}
+::: {.fragment}
+```{r}
+#| label: dec-types-1
+#| fig-width: 4.6
+#| fig-height: 3.5
+fig_types("T")
+```
+:::
+
+::: {.fragment}
+```{r}
+#| label: dec-types-2
+#| fig-width: 4.6
+#| fig-height: 3.5
+fig_types("C")
+```
+:::
+
+::: {.fragment}
+```{r}
+#| label: dec-types-3
+#| fig-width: 4.6
+#| fig-height: 3.5
+fig_types("G")
+```
+:::
+:::
+
+- A **descriptive** concept: about co-movement, not about causes
+  - Correlation ≠ causation (→ Session 6)
+
+::: {.source}
+Index, 2000 = 100, production-based. DMC = domestic material consumption,
+GHG = greenhouse gases without land use. GDP: World Bank, constant 2015 US$;
+DMC: UN IRP; GHG: Jones et al. via Our World in Data. Definitions: OECD
+[-@oecd2002].
+:::
+
+## Global vs. national decoupling
+
+<!-- PDF 21, both charts redrawn. Build: the world; the countries; the
+     bullet. -->
+
+::: {.columns style="align-items: flex-start;"}
+::: {.column width="44%"}
+```{r}
+#| label: world
+#| fig-width: 6.2
+#| fig-height: 5.4
+fig_world() + labs(subtitle = "Strong correlation between GDP and resource use")
+```
+:::
+
+::: {.column width="56%"}
+::: {.fragment}
+```{r}
+#| label: dec-cb
+#| fig-width: 7.8
+#| fig-height: 5.4
+fig_deccb()
+```
+:::
+:::
+:::
+
+- Important to look at **footprints** to take into account externalization
+
+## A case study debate: the role of decoupling
+
+<!-- PDF 31. Build: the four papers; the bullets. -->
+
+::: {.grid2 .nonincremental style="gap: 0.4em 1.4em; width: 74%; margin: 0 auto;"}
+![](assets/paper-hickel2020.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Hickel and Kallis (2020): Is Green Growth Possible?"}
+
+![](assets/paper-warlenius2023.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Warlenius (2023): The limits to degrowth"}
+
+![](assets/paper-jackson2024.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Jackson, Hickel and Kallis (2024): Confronting the dilemma of growth"}
+
+![](assets/paper-warlenius2025.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Warlenius (2025): Decoupling pessimism and the dilemma of growth"}
+:::
+
+- The debate illustrates several key tensions not open to empirical scrutiny:
+  - Is technological or political change faster and more effective?
+  - How contingent is the link between economic activity and pollution?
+
+## The IPAT identity
+
+<!-- PDF 32. Build: the equation and the table stand; the bullets. -->
+
+::: {style="text-align: center; font-size: 2.6em; font-weight: 700; margin: 0.1em 0 0.3em 0;"}
+[I]{style="color: #00395B;"} = [P]{style="color: #69AACD;"} × [A]{style="color: #5AAE61;"} × [T]{style="color: #DF5541;"}
+:::
+
+::: {.columns style="align-items: center;"}
+::: {.column width="42%"}
+::: {.bigtable .nonincremental style="font-size: 0.85em;"}
+| Symbol | Meaning | Example |
+|:---:|:---:|:---:|
+| [**I**]{style="color: #00395B; font-size: 1.4em;"} | Env. impact | CO2 emissions |
+| [**P**]{style="color: #69AACD; font-size: 1.4em;"} | Population | World population |
+| [**A**]{style="color: #5AAE61; font-size: 1.4em;"} | Affluence | GDP per capita |
+| [**T**]{style="color: #DF5541; font-size: 1.4em;"} | Technology | Impact per \$ output |
+:::
+:::
+
+::: {.column width="58%"}
+- Mathematical identity: true by definition (tautology)
+  - Green growth: reduce [T]{style="color: #DF5541;"}
+  - Degrowth: reduce [A]{style="color: #5AAE61;"}
+- **Caution: static equation for dynamic relationships**
+  - [A]{style="color: #5AAE61;"} and [T]{style="color: #DF5541;"} might be
+    interdependent
+  - Relationships might be non-linear
+  - Many driving factors not included (institutions, cultural patterns, …)
+:::
+:::
+
+::: {.source}
+Ehrlich and Holdren [-@ehrlich1971].
+:::
+
+## Lower T, lower I? The rebound effect
+
+<!-- NEW, from EcolEcon L08b (where it was a recap; here introduced). Build:
+     the bullets; the chart comes with "larger flats" (cue1); the arrow. -->
+
+::: {.columns style="align-items: center;"}
+::: {.column width="46%"}
+- Efficiency gains → less impact per unit, but more units?
+- **Direct rebound:** cheaper use → more use
+  - Efficient heating → larger flats[]{.cue1}
+- **Indirect rebound:** money saved → more activity elsewhere
+- Known since Jevons (1865): more efficient steam engines → more coal burnt
+:::
+
+::: {.column width="54%"}
+::: {.oncue1}
+```{r}
+#| label: rebound
+#| fig-width: 7.6
+#| fig-height: 5.0
+fig_rebound()
+```
+:::
+:::
+:::
+
+::: {.arrow .fragment}
+[T]{style="color: #DF5541;"} and [A]{style="color: #5AAE61;"} are not
+independent: absolute decoupling even harder
+:::
+
+::: {.source}
+Jevons [-@jevons1865]; Gräbner-Radkowitsch, Lage and Wiese [-@graebnerradkowitsch2024].
+:::
+
+## Hickel & Kallis (2020) argue with IPAT
+
+<!-- PDF 33. Build: the three boxes one by one; the bullets. -->
+
+::: {style="display: flex; gap: 2.2em; justify-content: center; margin: 1.4em 0 1.6em 0;"}
+::: {.fbox .fragment style="border: 2px solid #E8A13A; color: #D9822B; min-width: 300px;"}
+**Max. feasible decoupling**<br>4% per year
+:::
+
+::: {.fbox .fragment style="border: 2px solid #69AACD; min-width: 300px;"}
+**1.5 °C requires**<br>≈10% per year
+:::
+
+::: {.fbox .solid .fragment style="min-width: 300px;"}
+[Remaining gap → cut A]{style="color: #FFFFFF; font-weight: 700;"}
+:::
+:::
+
+- **Key evidence**: historical decoupling rates
+- **Conclusion**: Global North must degrow, Global South can grow moderately
+
+::: {.source}
+Hickel and Kallis [-@hickel2020].
+:::
+
+## Warlenius (2023): the implications of HK20
+
+<!-- PDF 34. Corrected: the PDF had "GDP must shrink ≈4% per year"; with
+     emissions −10% and decoupling 4% per year it is 6.25% (0.90 / 0.96),
+     which is also what gives "86% smaller after 30 years". The calculation
+     line is NEW. Build: the question; the chain box by box; the calculation;
+     the assumptions. -->
+
+- If decoupling is capped at 4% and targets need ~10% emission reduction,
+  **how much GDP contraction is actually required?**
+
+::: {style="display: flex; gap: 0.8em; justify-content: center; align-items: center; margin: 1.0em 0 0.6em 0;"}
+::: {.fbox .fragment style="border: 2px solid #69AACD; min-width: 250px;"}
+**1.5 °C requires**<br>≈10% per year
+:::
+
+[+]{.fragment style="font-size: 2em; color: #6F6F6F;"}
+
+::: {.fbox .fragment style="border: 2px solid #E8A13A; color: #D9822B; min-width: 250px;"}
+**Max. decoupling**<br>4% per year
+:::
+
+[➡]{.fragment style="font-size: 1.6em; color: #6F6F6F;"}
+
+::: {.fbox .fragment style="border: 2px solid #5AAE61; color: #3E8E41; min-width: 250px;"}
+**GDP must shrink**<br>≈6.25% per year
+:::
+
+[➡]{.fragment style="font-size: 1.6em; color: #6F6F6F;"}
+
+::: {.fbox .solid .fragment style="min-width: 250px;"}
+[After 30 years:<br>86% smaller]{style="color: #FFFFFF; font-weight: 700;"}
+:::
+:::
+
+::: {.fragment style="text-align: center; font-size: 0.95em; margin: 0.4em 0 0.8em 0;"}
+$1 + g_A = \dfrac{1 + g_I}{1 + g_T} = \dfrac{0.90}{0.96} = 0.9375$ ·
+after 30 years: $0.9375^{30} = 0.14$
+:::
+
+::: {.cap .line .c-gray .fragment style="padding: 0.5em 1.2em;"}
+[Assumptions]{.caphead}
+
+[A]{style="color: #5AAE61;"} and [T]{style="color: #DF5541;"} independent ·
+Contraction is instant, no political economy issues · global incomes converge
+:::
+
+::: {.source}
+Warlenius [-@warlenius2023]. $g$: annual growth rate; $P$ held constant.
+:::
+
+## Warlenius (2023): the question
+
+<!-- PDF 35. Build (review, Dec 2026): the table stands; one click
+     highlights the least developed countries; the quote; the bullets. -->
+
+::: {.columns style="align-items: flex-start; gap: 2.4em;"}
+::: {.column width="40%"}
+::: {.bigtable .hlrow .nonincremental style="font-size: 0.8em; margin-top: 0.4em;"}
+| Country | GDP pc | After 30 years |
+|:---|---:|---:|
+| USA | 69,287 | −98% |
+| Germany | 51,204 | −97% |
+| EU | 38,234 | −96% |
+| China | 12,556 | −89% |
+| Brazil | 7,519 | −82% |
+| India | 2,277 | −39% |
+| Kenya | 2,007 | −31% |
+| Least developed[]{.fragment .hlcue} | 1,177 | +17% |
+:::
+:::
+
+::: {.column width="58%"}
+::: {.iquote .mark .wide .fragment style="max-width: 100%; font-size: 0.9em; font-style: italic;"}
+\[a fixed decoupling rate\] pushes the observer to either give up on
+ambitious climate targets, on development and fairness goals — or to assume
+that developed countries would crash their economies.”
+:::
+
+- It is not about giving up climate efforts
+- But if decoupling is fixed, he sees little hope → too much degrowth
+  required
+- Rather: put all efforts on pushing decoupling
+- Implications for degrowth/green growth dichotomy?
+:::
+:::
+
+::: {.source}
+Warlenius [-@warlenius2023], Table 3: GDP per capita 2021 (US$), change
+after 30 years under 1.5 °C with 4% decoupling and converging incomes.
+:::
+
+## Degrowth and the Global South
+
+<!-- NEW. Promoted from the speaker notes of EcolEcon L08b; links back to
+     L08 (dependency). Build: the promise; the problem; the box. -->
+
+::: {.grid2 style="margin-top: 0.2em; font-size: 0.9em;"}
+::: {.cap .fragment}
+[The promise]{.caphead}
+
+::: {.nonincremental}
+- Degrowth is meant for **high-income countries**
+- Frees ecological space where growth is still needed
+- Plus: debt cancellation, an end to unequal exchange
+:::
+:::
+
+::: {.cap .line .c-red .fragment}
+[The problem]{.caphead}
+
+::: {.nonincremental}
+- The South **depends on Northern demand** (→ Session 8)
+  - About a ninth of incomes and profits in the South depend on trade with
+    the North, mostly via intermediate goods
+- Unilateral Northern degrowth → balance-of-payments crises in the South
+- Tensions with Southern environmental justice movements
+:::
+:::
+:::
+
+::: {.keybox .fragment style="font-size: 1.0em; width: 92%; margin-top: 0.7em; padding: 0.6em 1.2em;"}
+Degrowth in the North is a **development question** for the South: delinking?
+transfers? different specialization?
+:::
+
+::: {.source}
+Hickel [-@hickel2020a]; Hickel et al. [-@hickel2022]; Gräbner-Radkowitsch and
+Strunk [-@graebnerradkowitsch2023; -@graebnerradkowitsch2026]; Leoni, Jackson
+and Jackson [-@leoni2026]; Ricci [-@ricci2025]; Rodríguez-Labajos et al.
+[-@rodriguezlabajos2019].
+:::
+
+## The remainder in two quotes {.quote background-color="#00395B"}
+
+<!-- PDF 36. Build: the first quote stands; the second. -->
+
+::: {.quotebody style="font-size: 0.95em;"}
+\[…\] the most striking formulation in JHK’s comment is that ‘Most
+postgrowth scholars readily accept the need for high levels of decoupling’
+\[…\] [This statement is fully compatible with the core definition of green
+growth.]{style="color: #8FBBD9;"} \[…\] This is surprising, as degrowth and
+green growth are commonly positioned as opposites in discussions on a
+sustainable future.”
+:::
+
+::: {.quotebody .fragment style="font-size: 0.95em; margin-top: 1.2em;"}
+Our differences revolve around [the question of
+capitalism]{style="color: #8FBBD9;"}: can it be expected to stop growing, and
+is it likely to disappear within short? If the answer to both is no, [strong
+decoupling is our best chance]{style="color: #8FBBD9;"} to avoid runaway
+climate change.”
+:::
+
+::: {.attribution style="font-weight: 400;"}
+Warlenius [-@warlenius2025]
+:::
+
+## Discussion {.divider background-color="#00395B"}
+
+::: {.secnum}
+05
+:::
+
+## Where would you position yourself?
+
+<!-- NEW, from EcolEcon L08b: the three positions frame the discussion on
+     the next slide. Build: the three boxes one by one. -->
+
+::: {.grid3 style="margin-top: 0.4em;"}
+::: {.cap .fragment}
+[Green growth optimism]{.caphead}
+
+::: {.small .nonincremental}
+- Warlenius’ calculation: degrowth unrealistic
+- Much higher decoupling rates than 4% achievable
+- Innovation requires economic resources: degrowth counterproductive
+- Focus: massive investment in green technologies
+:::
+:::
+
+::: {.cap .fragment}
+[Green growth pragmatism]{.caphead}
+
+::: {.small .nonincremental}
+- Some decoupling possible, but not at required speed and scale
+- Portfolio: efficiency gains + some demand reduction (sufficiency)
+- Selective degrowth in high-impact sectors, growth in low-impact services
+:::
+:::
+
+::: {.cap .fragment}
+[Degrowth necessity]{.caphead}
+
+::: {.small .nonincremental}
+- Growth incompatible with climate targets
+- Innovation and efficiency have limits
+- Political feasibility of degrowth and technological optimism both
+  uncertain
+- Better planned degrowth than risking collapse
+:::
+:::
+:::
+
+## Joint discussion
+
+<!-- PDF 38; the 7-minute timer (2 think + 5 talk) is NEW. Build: the
+     question; the three prompts; the format. -->
+
+::: {.keybox style="font-size: 1.05em; width: 90%; margin-top: 0.4em;"}
+Based on what you have heard today: is economic growth primarily the
+**problem**, the **solution**, or **neither** — for the development–environment
+nexus?
+:::
+
+::: {.columns style="align-items: center; margin-top: 0.6em;"}
+::: {.column width="80%"}
+1. What is the most important argument for you? Which fact would change your
+   mind?
+2. Does your answer depend on the country considered?
+3. What is your most pressing open question?
+:::
+
+::: {.column width="20%"}
+::: {#discussion-timer .timer seconds="420" starton="interaction"}
+:::
+:::
+:::
+
+::: {.flow .fragment style="margin-top: 0.6em;"}
+[Think 2 minutes on your own]{.fbox} [Talk 5 minutes with your neighbors]{.fbox} [Short wrap-up in the plenary]{.fbox}
+:::
+
+## My personal hope: new technologies can spread fast
+
+<!-- NEW, OPTIONAL, from EcolEcon L08b: the instructor's own stance, shown
+     only after the students have positioned themselves. Build: the
+     infrastructure curves; the two arrows. -->
+
+::: {.columns style="align-items: flex-start;"}
+::: {.column width="50%"}
+```{r}
+#| label: adoption
+#| fig-width: 7.2
+#| fig-height: 5.0
+fig_adopt()
+```
+:::
+
+::: {.column width="50%"}
+::: {.fragment}
+![](assets/chart-adoption-infrastructure.png){style="width: 100%; margin: 0;" fig-alt="S-curves of adoption in percent, 1760 to 2000: canals, railways, telegraphs, oil pipelines, roads, shipping port infrastructure, electric power, gas for heating and central heating in the US and UK"}
+:::
+:::
+:::
+
+::: {.arrow .fragment style="font-size: 1.1em; margin-top: 0.4em;"}
+New technologies spread within 20–30 years → fast decoupling not absurd
+:::
+
+::: {.arrow .fragment style="font-size: 1.1em; margin-top: 0.3em;"}
+But so far, new energy sources came **in addition** to old ones, not instead
+:::
+
+::: {.source}
+Right: Systemiq [-@systemiq2023], Figure 1, based on Sovacool [-@sovacool2016]
+and others. Counter-argument: York and Bell [-@york2019].
+:::
+
+## Synthesis and outlook {.divider background-color="#00395B"}
+
+::: {.secnum}
+06
+:::
+
+## Summary & outlook
+
+<!-- PDF 40 -->
+
+- **Development and environment nexus**: structural but contingent
+  relationship
+- **Environmentalism of the Poor**: environmental protection and poverty
+  reduction are complementary, not substitutive
+- The **data** cannot resolve political debates, the past does not determine
+  the future
+  - Absolute decoupling feasible for emissions, but fragile for materials
+- The **doughnut** as an appealing but potentially depoliticizing
+  visualization
+- The **degrowth debate** cannot be settled by data alone
+  - Fundamental question: malleability of decoupling processes and
+    desirability of capitalism
+
+## Before next week
+
+<!-- NEW, as in L05–L09. -->
+
+- **Read** Fanning and Raworth [-@fanning2025] and Hickel [-@hickel2020a] —
+  the mandatory readings for this session, if you have not yet
+- **Optional:** the debate itself, Hickel and Kallis [-@hickel2020] and
+  Warlenius [-@warlenius2023]
+- **Next week:** Summary and open questions — the last session of the
+  course; bring your open questions from all sessions
+
+## Appendix {.divider background-color="#00395B"}
+
+<!-- Review, Dec 2026: the rest of the old part 03 ("What the data does
+     (not) tell us": the CO2 measures, the rankings, the COP task, resource
+     extraction) and the two-y-axes slide (NEW) moved here; "The ambivalence
+     of growth" moved to the start of the degrowth part. -->
+
+::: {.secnum}
+A
 :::
 
 ## The value-ladenness of observations again
@@ -839,84 +1580,6 @@ with World Bank income groups (current classification). Data: UN IRP Global
 Material Flows Database; population: World Bank WDI.
 :::
 
-## The ambivalence of growth
-
-<!-- PDF 19, left chart redrawn (HDI 2023); the carbon budget of the WIR
-     2022 kept as an image. Build: the scatter; the carbon budget. -->
-
-::: {.columns style="align-items: flex-start;"}
-::: {.column width="52%"}
-::: {.fragment}
-```{r}
-#| label: gdp-hdi
-#| fig-width: 7.4
-#| fig-height: 5.9
-fig_hdi() + labs(title = "GDP and human development correlate strongly")
-```
-:::
-:::
-
-::: {.column width="48%"}
-::: {.fragment}
-![](assets/chart-wir-carbon-budget.png){style="width: 100%; margin-top: 0.4em;" fig-alt="Historical emissions 1850-2020 by region, 2450 billion tonnes of CO2, against the remaining carbon budget: 300 billion tonnes to stay below 1.5 degrees, 900 billion to stay below 2 degrees"}
-:::
-:::
-:::
-
-::: {.source}
-Right: Chancel et al. [-@chancel2022], Figure 6.2.
-:::
-
-## Growth and the issue of decoupling
-
-<!-- PDF 20, chart redrawn. Indonesia (the PDF's "permanent coupling") is
-     replaced by Türkiye: with current data Indonesia's material use grows
-     more slowly than GDP. -->
-
-```{r}
-#| label: dec-types
-#| fig-width: 14
-#| fig-height: 5.6
-fig_types()
-```
-
-## Decoupling: a descriptive concept
-
-<!-- NEW, from EcolEcon L08b ("Defining decoupling", "two views on causal
-     mechanisms"), compressed into one slide. The causal side refers back to
-     L06 (endogeneity). Build: the definitions; the two boxes one by one; the
-     arrow. -->
-
-- **Decoupling:** breaking the link between environmental pressure and GDP
-  - **Relative:** pressure grows, but slower than GDP · **absolute:** pressure
-    falls while GDP grows
-- A **descriptive** concept: about co-movement, not about causes
-  - Correlation ≠ causation (→ Session 6)
-
-::: {.grid2 style="margin: 0.5em 0 0 0;"}
-::: {.cap .fragment}
-[Green growth]{.caphead}
-
-Causal mechanisms behind the coupling are **historically contingent**:
-changeable through innovation and policy
-
-→ Decouple and keep growing
-:::
-
-::: {.cap .fragment}
-[Degrowth]{.caphead}
-
-Causal mechanisms are constrained by **biophysical laws** and
-thermodynamic limits
-
-→ Address growth itself
-:::
-:::
-
-::: {.source}
-Definitions: OECD [-@oecd2002]; positions: Hickel and Kallis [-@hickel2020].
-:::
-
 ## The same data, three stories: two y-axes
 
 <!-- NEW, from EcolEcon L08b. Same data in all three panels, only the right
@@ -963,672 +1626,6 @@ the same data in all three panels. Middle: right axis reversed. Right: right
 axis from 0 to 6,000 Mt. Data: World Bank (constant 2015 US$); Jones et al.
 via Our World in Data.
 :::
-
-## Global vs. national decoupling
-
-<!-- PDF 21, both charts redrawn. Build: the world; the countries; the
-     bullet. -->
-
-::: {.columns style="align-items: flex-start;"}
-::: {.column width="44%"}
-```{r}
-#| label: world
-#| fig-width: 6.2
-#| fig-height: 5.4
-fig_world() + labs(subtitle = "Strong correlation between GDP and resource use")
-```
-:::
-
-::: {.column width="56%"}
-::: {.fragment}
-```{r}
-#| label: dec-cb
-#| fig-width: 7.8
-#| fig-height: 5.4
-fig_deccb()
-```
-:::
-:::
-:::
-
-- Important to look at **footprints** to take into account externalization
-
-## The Doughnut Framework {.divider background-color="#00395B"}
-
-::: {.secnum}
-04
-:::
-
-## Vantage point: the planetary boundary framework
-
-<!-- PDF 23. Updated: six of nine boundaries (Richardson et al. 2023, the
-     wheel) → seven of nine since the Planetary Health Check 2025, which adds
-     ocean acidification. Build: the bullets; the gap. -->
-
-::: {.columns}
-::: {.column width="58%"}
-- Nine Earth-system processes critical for maintaining **Holocene-like
-  conditions**
-- Imply a **“safe operating space”** — within it, civilization developed
-  over 10,000 years
-- **7 of 9 boundaries** already transgressed
-  - 2023: six; 2025: ocean acidification added
-  - Holocene → **Anthropocene**: humanity as geological force
-
-::: {.keybox .fragment style="font-size: 0.95em; width: 96%; margin-top: 0.8em;"}
-**The gap**
-
-Defines planetary boundaries, remains silent on social justice and human needs.
-:::
-:::
-
-::: {.column width="42%"}
-![](assets/paper-richardson2023.png){style="width: 100%; margin: 0;" fig-alt="Title of Richardson et al. (2023): Earth beyond six of nine planetary boundaries"}
-
-![](assets/chart-planetary-boundaries.png){style="width: 70%; margin: 0.2em auto 0; display: block;" fig-alt="The planetary boundaries wheel of Richardson et al. (2023): six of nine boundaries transgressed"}
-:::
-:::
-
-::: {.source}
-Richardson et al. [-@richardson2023]; Sakschewski et al. [-@sakschewski2025].
-:::
-
-## Kate Raworth
-
-<!-- PDF 24. Build: the bullets; book and portrait; the doughnut. -->
-
-::: {.columns}
-::: {.column width="56%"}
-- Goal: complement ecological ceiling with social foundations
-- One tool in a broader vision for economics
-
-::: {.imgrow .fragment style="justify-content: flex-start; margin-top: 1.2em;"}
-::: {.pic}
-![](assets/book-raworth-doughnut.jpg){style="height: 300px;" fig-alt="Cover of Doughnut Economics by Kate Raworth"}
-:::
-
-::: {.pic}
-![](assets/portrait-raworth.jpg){style="height: 300px;" fig-alt="Kate Raworth"}
-:::
-:::
-:::
-
-::: {.column width="44%"}
-::: {.fragment}
-![](assets/chart-doughnut-world.png){style="width: 100%; margin: 0;" fig-alt="The doughnut of social and planetary boundaries for the world: overshoot of the ecological ceiling in climate change, biodiversity, land conversion, nutrient and chemical pollution, freshwater; shortfalls in the social foundation"}
-:::
-:::
-:::
-
-::: {.source}
-Raworth [-@raworth2017]; figure: Fanning and Raworth [-@fanning2025].
-:::
-
-## Climate inequality through the Doughnut lens
-
-<!-- PDF 25, redrawn from Fanning et al. (2022), 2015 values (the PDF: the
-     2011 doughnuts of O'Neill et al. 2018). Build: Germany; Haiti. -->
-
-::: {.figrow}
-::: {}
-```{r}
-#| label: dn-deu
-#| fig-width: 6.6
-#| fig-height: 6.0
-fig_doughnut("DEU", "Germany")
-```
-:::
-
-::: {.fragment}
-```{r}
-#| label: dn-hti
-#| fig-width: 6.6
-#| fig-height: 6.0
-fig_doughnut("HTI", "Haiti")
-```
-:::
-:::
-
-::: {.source}
-Inside: social indicators, blue up to the social foundation, red the
-shortfall, grey no data (EN energy, DQ democratic quality, ED education, EM
-employment, EQ equality, IN income poverty, LE life expectancy, LS life
-satisfaction, NU nutrition, SA sanitation, SS social support). Outside: biophysical indicators beyond the
-ecological ceiling in red (cut at 3.2 × the boundary). Green ring: safe and
-just space. Data: Fanning et al. [-@fanning2022], 2015.
-:::
-
-## Climate inequality through the Doughnut lens
-
-<!-- PDF 26 -->
-
-![](assets/chart-doughnut-clusters.png){style="width: 74%; margin: 0.4em auto 0; display: block;" fig-alt="Three doughnuts of Fanning and Raworth (2025): the poorest 40 percent of countries fall short on the social foundation but stay largely within the ecological ceiling; the middle 40 percent overshoot climate change; the richest 20 percent overshoot climate change massively and several other boundaries"}
-
-::: {.source}
-Fanning and Raworth [-@fanning2025]. Left to right: poorest 40%, middle 40%,
-richest 20% of countries.
-:::
-
-## The dilemma: no country is in the safe and just space
-
-<!-- PDF 27, chart redrawn from Fanning et al. (2022), 2011-2015 (the PDF:
-     O'Neill et al. 2018, 2011). Build: the chart stands; the bullets one by
-     one. -->
-
-::: {.columns style="align-items: center;"}
-::: {.column width="54%"}
-```{r}
-#| label: safe
-#| fig-width: 7.6
-#| fig-height: 6.4
-fig_safe()
-```
-:::
-
-::: {.column width="46%"}
-- [High-income]{style="color: #1A6FAF;"} countries:
-  - Meet most social thresholds
-  - Overshoot ecological ceilings
-- [Low-income]{style="color: #C0392B;"} countries:
-  - Comply with ecological ceilings
-  - Fall short on the social foundation
-- The [safe space]{style="color: #3E8E41;"} remains empty
-:::
-:::
-
-## Strengths and limitations
-
-<!-- PDF 28. Build: strengths; weaknesses; the box. -->
-
-::: {.grid2 style="width: 88%; margin: 0.8em auto 0;"}
-::: {.cap .line .c-green .fragment}
-[Strengths]{.caphead}
-
-::: {.nonincremental}
-- Intuitive visualization of social and ecological dimensions
-- Conceptual link between earth and social science
-- Highlights multi-dimensionality
-:::
-:::
-
-::: {.cap .line .c-red .fragment}
-[Weaknesses]{.caphead}
-
-::: {.nonincremental}
-- Obscures dependencies
-- Focus is on absolute, not cumulative emissions
-- Risks of de-politicization
-- Dynamics less visible
-- No immediate tool for predictions
-:::
-:::
-:::
-
-::: {.keybox .fragment style="font-size: 1.05em;"}
-**A useful and increasingly institutionalized tool – but not a silver bullet!**
-:::
-
-::: {.source}
-Critiques: Anvaari (2025), Milanovic [-@milanovic2018].
-:::
-
-## Growth, Green Growth, and Degrowth {.divider background-color="#00395B"}
-
-::: {.secnum}
-05
-:::
-
-## The core debate
-
-<!-- PDF 30. Build: the bullet; green growth; degrowth; the box. -->
-
-- Green growth and degrowth as two extreme positions in a continuous debate
-
-::: {.grid2 style="width: 86%; margin: 0.3em auto 0; font-size: 0.92em;"}
-::: {.cap .fragment style="border-color: #69AACD;"}
-[Green growth]{.caphead style="color: #5E9FCB;"}
-
-::: {.nonincremental}
-- Growth **compatible** with environmental constraints
-- Focus on green **technological change**
-- Assumption: sufficient **decoupling** feasible
-:::
-:::
-
-::: {.cap .line .c-green .fragment}
-[Degrowth]{.caphead}
-
-::: {.nonincremental}
-- **Targeted reduction** of throughput (not uniform, ≠ recession)
-- Focus on **sufficiency**, reparations, redistribution
-- Strong **anti-capitalist** tendencies, also a cultural critique
-:::
-:::
-:::
-
-::: {.keybox .fragment style="font-size: 1.0em; width: 96%; margin-top: 0.8em; padding: 0.6em 1.2em;"}
-Both accept the need for green transformations, but differ in **ideology**
-and **scale**.
-:::
-
-::: {.source}
-Hickel [-@hickel2020a]; Schmelzer [-@schmelzer2023].
-:::
-
-## A case study debate: the role of decoupling
-
-<!-- PDF 31. Build: the four papers; the bullets. -->
-
-::: {.grid2 .nonincremental style="gap: 0.4em 1.4em; width: 74%; margin: 0 auto;"}
-![](assets/paper-hickel2020.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Hickel and Kallis (2020): Is Green Growth Possible?"}
-
-![](assets/paper-warlenius2023.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Warlenius (2023): The limits to degrowth"}
-
-![](assets/paper-jackson2024.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Jackson, Hickel and Kallis (2024): Confronting the dilemma of growth"}
-
-![](assets/paper-warlenius2025.png){style="width: 100%; margin: 0; border: 1px solid #D5D5D5;" fig-alt="Title of Warlenius (2025): Decoupling pessimism and the dilemma of growth"}
-:::
-
-- The debate illustrates several key tensions not open to empirical scrutiny:
-  - Is technological or political change faster and more effective?
-  - How contingent is the link between economic activity and pollution?
-
-## The IPAT identity
-
-<!-- PDF 32. Build: the equation and the table stand; the bullets. -->
-
-::: {style="text-align: center; font-size: 2.6em; font-weight: 700; margin: 0.1em 0 0.3em 0;"}
-[I]{style="color: #00395B;"} = [P]{style="color: #69AACD;"} × [A]{style="color: #5AAE61;"} × [T]{style="color: #DF5541;"}
-:::
-
-::: {.columns style="align-items: center;"}
-::: {.column width="42%"}
-::: {.bigtable .nonincremental style="font-size: 0.85em;"}
-| Symbol | Meaning | Example |
-|:---:|:---:|:---:|
-| [**I**]{style="color: #00395B; font-size: 1.4em;"} | Env. impact | CO2 emissions |
-| [**P**]{style="color: #69AACD; font-size: 1.4em;"} | Population | World population |
-| [**A**]{style="color: #5AAE61; font-size: 1.4em;"} | Affluence | GDP per capita |
-| [**T**]{style="color: #DF5541; font-size: 1.4em;"} | Technology | Impact per \$ output |
-:::
-:::
-
-::: {.column width="58%"}
-- Mathematical identity: true by definition (tautology)
-  - Green growth: reduce [T]{style="color: #DF5541;"}
-  - Degrowth: reduce [A]{style="color: #5AAE61;"}
-- **Caution: static equation for dynamic relationships**
-  - [A]{style="color: #5AAE61;"} and [T]{style="color: #DF5541;"} might be
-    interdependent
-  - Relationships might be non-linear
-:::
-:::
-
-::: {.source}
-Ehrlich and Holdren [-@ehrlich1971].
-:::
-
-## Lower T, lower I? The rebound effect
-
-<!-- NEW, from EcolEcon L08b (where it was a recap; here introduced). Build:
-     the bullets; the chart; the arrow. -->
-
-::: {.columns style="align-items: center;"}
-::: {.column width="46%"}
-- Efficiency gains → less impact per unit, but more units?
-- **Direct rebound:** cheaper use → more use
-  - Efficient heating → larger flats
-- **Indirect rebound:** money saved → more activity elsewhere
-- Known since Jevons (1865): more efficient steam engines → more coal burnt
-:::
-
-::: {.column width="54%"}
-::: {.fragment}
-```{r}
-#| label: rebound
-#| fig-width: 7.6
-#| fig-height: 5.0
-fig_rebound()
-```
-:::
-:::
-:::
-
-::: {.arrow .fragment}
-[T]{style="color: #DF5541;"} and [A]{style="color: #5AAE61;"} are not
-independent: absolute decoupling even harder
-:::
-
-::: {.source}
-Jevons [-@jevons1865]; Gräbner-Radkowitsch, Lage and Wiese [-@graebnerradkowitsch2024].
-:::
-
-## Hickel & Kallis (2020) argue with IPAT
-
-<!-- PDF 33. Build: the three boxes one by one; the bullets. -->
-
-::: {style="display: flex; gap: 2.2em; justify-content: center; margin: 1.4em 0 1.6em 0;"}
-::: {.fbox .fragment style="border: 2px solid #E8A13A; color: #D9822B; min-width: 300px;"}
-**Max. feasible decoupling**<br>4% per year
-:::
-
-::: {.fbox .fragment style="border: 2px solid #69AACD; min-width: 300px;"}
-**1.5 °C requires**<br>≈10% per year
-:::
-
-::: {.fbox .solid .fragment style="min-width: 300px;"}
-[Remaining gap → cut A]{style="color: #FFFFFF; font-weight: 700;"}
-:::
-:::
-
-- **Key evidence**: historical decoupling rates
-- **Conclusion**: Global North must degrow, Global South can grow moderately
-
-::: {.source}
-Hickel and Kallis [-@hickel2020].
-:::
-
-## Warlenius (2023): the implications of HK20
-
-<!-- PDF 34. Corrected: the PDF had "GDP must shrink ≈4% per year"; with
-     emissions −10% and decoupling 4% per year it is 6.25% (0.90 / 0.96),
-     which is also what gives "86% smaller after 30 years". The calculation
-     line is NEW. Build: the question; the chain box by box; the calculation;
-     the assumptions. -->
-
-- If decoupling is capped at 4% and targets need ~10% emission reduction,
-  **how much GDP contraction is actually required?**
-
-::: {style="display: flex; gap: 0.8em; justify-content: center; align-items: center; margin: 1.0em 0 0.6em 0;"}
-::: {.fbox .fragment style="border: 2px solid #69AACD; min-width: 250px;"}
-**1.5 °C requires**<br>≈10% per year
-:::
-
-[+]{.fragment style="font-size: 2em; color: #6F6F6F;"}
-
-::: {.fbox .fragment style="border: 2px solid #E8A13A; color: #D9822B; min-width: 250px;"}
-**Max. decoupling**<br>4% per year
-:::
-
-[➡]{.fragment style="font-size: 1.6em; color: #6F6F6F;"}
-
-::: {.fbox .fragment style="border: 2px solid #5AAE61; color: #3E8E41; min-width: 250px;"}
-**GDP must shrink**<br>≈6.25% per year
-:::
-
-[➡]{.fragment style="font-size: 1.6em; color: #6F6F6F;"}
-
-::: {.fbox .solid .fragment style="min-width: 250px;"}
-[After 30 years:<br>86% smaller]{style="color: #FFFFFF; font-weight: 700;"}
-:::
-:::
-
-::: {.fragment style="text-align: center; font-size: 0.95em; margin: 0.4em 0 0.8em 0;"}
-$1 + g_A = \dfrac{1 + g_I}{1 + g_T} = \dfrac{0.90}{0.96} = 0.9375$ ·
-after 30 years: $0.9375^{30} = 0.14$
-:::
-
-::: {.cap .line .c-gray .fragment style="padding: 0.5em 1.2em;"}
-[Assumptions]{.caphead}
-
-[A]{style="color: #5AAE61;"} and [T]{style="color: #DF5541;"} independent ·
-Contraction is instant, no political economy issues · global incomes converge
-:::
-
-::: {.source}
-Warlenius [-@warlenius2023]. $g$: annual growth rate; $P$ held constant.
-:::
-
-## Warlenius (2023): the question
-
-<!-- PDF 35. Build: the table row by row; the quote; the bullets. -->
-
-::: {.columns style="align-items: flex-start;"}
-::: {.column width="40%"}
-::: {.bigtable .rowbuild .headlate style="font-size: 0.8em; margin-top: 0.4em;"}
-| Country | GDP pc | After 30 years |
-|:---|---:|---:|
-| USA | [69,287]{.fragment} | [−98%]{.fragment} |
-| Germany | [51,204]{.fragment} | [−97%]{.fragment} |
-| EU | [38,234]{.fragment} | [−96%]{.fragment} |
-| China | [12,556]{.fragment} | [−89%]{.fragment} |
-| Brazil | [7,519]{.fragment} | [−82%]{.fragment} |
-| India | [2,277]{.fragment} | [−39%]{.fragment} |
-| Kenya | [2,007]{.fragment} | [−31%]{.fragment} |
-| Least developed | [1,177]{.fragment} | [+17%]{.fragment} |
-:::
-:::
-
-::: {.column width="60%"}
-::: {.iquote .mark .wide .fragment style="max-width: 100%; font-size: 0.9em; font-style: italic;"}
-\[a fixed decoupling rate\] pushes the observer to either give up on
-ambitious climate targets, on development and fairness goals — or to assume
-that developed countries would crash their economies.”
-:::
-
-- It is not about giving up climate efforts
-- But if decoupling is fixed, he sees little hope → too much degrowth
-  required
-- Rather: put all efforts on pushing decoupling
-- Implications for degrowth/green growth dichotomy?
-:::
-:::
-
-::: {.source}
-Warlenius [-@warlenius2023], Table 3: GDP per capita 2021 (US$), change
-after 30 years under 1.5 °C with 4% decoupling and converging incomes.
-:::
-
-## Degrowth and the Global South
-
-<!-- NEW. Promoted from the speaker notes of EcolEcon L08b; links back to
-     L08 (dependency). Build: the promise; the problem; the box. -->
-
-::: {.grid2 style="margin-top: 0.2em; font-size: 0.9em;"}
-::: {.cap .fragment}
-[The promise]{.caphead}
-
-::: {.nonincremental}
-- Degrowth is meant for **high-income countries**
-- Frees ecological space where growth is still needed
-- Plus: debt cancellation, an end to unequal exchange
-:::
-:::
-
-::: {.cap .line .c-red .fragment}
-[The problem]{.caphead}
-
-::: {.nonincremental}
-- The South **depends on Northern demand** (→ Session 8)
-  - About a ninth of incomes and profits in the South depend on trade with
-    the North, mostly via intermediate goods
-- Unilateral Northern degrowth → balance-of-payments crises in the South
-- Tensions with Southern environmental justice movements
-:::
-:::
-:::
-
-::: {.keybox .fragment style="font-size: 1.0em; width: 92%; margin-top: 0.7em; padding: 0.6em 1.2em;"}
-Degrowth in the North is a **development question** for the South: delinking?
-transfers? different specialization?
-:::
-
-::: {.source}
-Hickel [-@hickel2020a]; Hickel et al. [-@hickel2022]; Gräbner-Radkowitsch and
-Strunk [-@graebnerradkowitsch2023; -@graebnerradkowitsch2026]; Leoni, Jackson
-and Jackson [-@leoni2026]; Ricci [-@ricci2025]; Rodríguez-Labajos et al.
-[-@rodriguezlabajos2019].
-:::
-
-## The remainder in two quotes {.quote background-color="#00395B"}
-
-<!-- PDF 36. Build: the first quote stands; the second. -->
-
-::: {.quotebody style="font-size: 0.95em;"}
-\[…\] the most striking formulation in JHK’s comment is that ‘Most
-postgrowth scholars readily accept the need for high levels of decoupling’
-\[…\] [This statement is fully compatible with the core definition of green
-growth.]{style="color: #8FBBD9;"} \[…\] This is surprising, as degrowth and
-green growth are commonly positioned as opposites in discussions on a
-sustainable future.”
-:::
-
-::: {.quotebody .fragment style="font-size: 0.95em; margin-top: 1.2em;"}
-Our differences revolve around [the question of
-capitalism]{style="color: #8FBBD9;"}: can it be expected to stop growing, and
-is it likely to disappear within short? If the answer to both is no, [strong
-decoupling is our best chance]{style="color: #8FBBD9;"} to avoid runaway
-climate change.”
-:::
-
-::: {.attribution style="font-weight: 400;"}
-Warlenius [-@warlenius2025]
-:::
-
-## Discussion {.divider background-color="#00395B"}
-
-::: {.secnum}
-06
-:::
-
-## Where would you position yourself?
-
-<!-- NEW, from EcolEcon L08b: the three positions frame the discussion on
-     the next slide. Build: the three boxes one by one. -->
-
-::: {.grid3 style="margin-top: 0.4em;"}
-::: {.cap .fragment}
-[Green growth optimism]{.caphead}
-
-::: {.small .nonincremental}
-- Warlenius’ calculation: degrowth unrealistic
-- Much higher decoupling rates than 4% achievable
-- Innovation requires economic resources: degrowth counterproductive
-- Focus: massive investment in green technologies
-:::
-:::
-
-::: {.cap .fragment}
-[Green growth pragmatism]{.caphead}
-
-::: {.small .nonincremental}
-- Some decoupling possible, but not at required speed and scale
-- Portfolio: efficiency gains + some demand reduction (sufficiency)
-- Selective degrowth in high-impact sectors, growth in low-impact services
-:::
-:::
-
-::: {.cap .fragment}
-[Degrowth necessity]{.caphead}
-
-::: {.small .nonincremental}
-- Growth incompatible with climate targets
-- Innovation and efficiency have limits
-- Political feasibility of degrowth and technological optimism both
-  uncertain
-- Better planned degrowth than risking collapse
-:::
-:::
-:::
-
-## Joint discussion
-
-<!-- PDF 38; the 7-minute timer (2 think + 5 talk) is NEW. Build: the
-     question; the three prompts; the format. -->
-
-::: {.keybox style="font-size: 1.05em; width: 90%; margin-top: 0.4em;"}
-Based on what you have heard today: is economic growth primarily the
-**problem**, the **solution**, or **neither** — for the development–environment
-nexus?
-:::
-
-::: {.columns style="align-items: center; margin-top: 0.6em;"}
-::: {.column width="80%"}
-1. What is the most important argument for you? Which fact would change your
-   mind?
-2. Does your answer depend on the country considered?
-3. What is your most pressing open question?
-:::
-
-::: {.column width="20%"}
-::: {#discussion-timer .timer seconds="420" starton="interaction"}
-:::
-:::
-:::
-
-::: {.flow .fragment style="margin-top: 0.6em;"}
-[Think 2 minutes on your own]{.fbox} [Talk 5 minutes with your neighbors]{.fbox} [Short wrap-up in the plenary]{.fbox}
-:::
-
-## My personal hope: new technologies can spread fast
-
-<!-- NEW, OPTIONAL, from EcolEcon L08b: the instructor's own stance, shown
-     only after the students have positioned themselves. Build: the
-     infrastructure curves; the two arrows. -->
-
-::: {.columns style="align-items: flex-start;"}
-::: {.column width="50%"}
-```{r}
-#| label: adoption
-#| fig-width: 7.2
-#| fig-height: 5.0
-fig_adopt()
-```
-:::
-
-::: {.column width="50%"}
-::: {.fragment}
-![](assets/chart-adoption-infrastructure.png){style="width: 100%; margin: 0;" fig-alt="S-curves of adoption in percent, 1760 to 2000: canals, railways, telegraphs, oil pipelines, roads, shipping port infrastructure, electric power, gas for heating and central heating in the US and UK"}
-:::
-:::
-:::
-
-::: {.arrow .fragment style="font-size: 1.1em; margin-top: 0.4em;"}
-New technologies spread within 20–30 years → fast decoupling not absurd
-:::
-
-::: {.arrow .fragment style="font-size: 1.1em; margin-top: 0.3em;"}
-But so far, new energy sources came **in addition** to old ones, not instead
-:::
-
-::: {.source}
-Right: Systemiq [-@systemiq2023], Figure 1, based on Sovacool [-@sovacool2016]
-and others. Counter-argument: York and Bell [-@york2019].
-:::
-
-## Synthesis and outlook {.divider background-color="#00395B"}
-
-::: {.secnum}
-07
-:::
-
-## Summary & outlook
-
-<!-- PDF 40 -->
-
-- **Development and environment nexus**: structural but contingent
-  relationship
-- **Environmentalism of the Poor**: environmental protection and poverty
-  reduction are complementary, not substitutive
-- The **data** cannot resolve political debates, the past does not determine
-  the future
-  - Absolute decoupling feasible for emissions, but fragile for materials
-- The **doughnut** as an appealing but potentially depoliticizing
-  visualization
-- The **degrowth debate** cannot be settled by data alone
-  - Fundamental question: malleability of decoupling processes and
-    desirability of capitalism
-
-## Before next week
-
-<!-- NEW, as in L05–L09. -->
-
-- **Read** Fanning and Raworth [-@fanning2025] and Hickel [-@hickel2020a] —
-  the mandatory readings for this session, if you have not yet
-- **Optional:** the debate itself, Hickel and Kallis [-@hickel2020] and
-  Warlenius [-@warlenius2023]
-- **Next week:** Summary and open questions — the last session of the
-  course; bring your open questions from all sessions
 
 ## References {.smaller .scrollable}
 
