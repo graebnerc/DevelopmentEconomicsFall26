@@ -67,7 +67,7 @@ Not part of the website; a lecturer's file.
 >   drilling. The failure is the informatics policy: the 1984 law reserved
 >   the computer market for domestic firms until 1992, without the export
 >   discipline or the scale that Korea and Taiwan had (Critique 4 in the
->   session 10 deck mentions it).
+>   appendix of the session 10 deck mentions it).
 > - The point for the diagram: Brazil had strong *islands*, but the parts
 >   did not form a coherent system. That is the first question on slide
 >   16 ("Is the system coherent?").
