@@ -683,6 +683,26 @@ Martínez-Alier [-@martinezalier2002]; Anguelovski and Martínez-Alier [-@anguel
 Photo: [UAB](https://www.uab.cat/web/sala-de-premsa-icta-uab/detall-noticia/joan-martinez-alier-to-receive-the-bina-agarwal-prize-for-ecological-economics-1345819915004.html?cid=1345819915004&d=Touch&detid=1345815821168&pagename=ICTA%2FPage%2FTemplatePageNoticiaWebDetalle_WAI).
 :::
 
+::: {.notes}
+**Cult of wilderness**
+
+- Protect "pristine" nature *from* people: national parks, reserves
+- Nature valued for itself and for its beauty (Muir, Leopold)
+- No quarrel with growth: it fences off areas instead
+- Risk: displaces local and indigenous users ("fortress conservation")
+
+**Gospel of eco-efficiency**
+
+- Nature as a resource ("natural capital") to be used efficiently
+- Sustainable development, ecological modernization, green technology,
+  market instruments (eco-taxes, permits)
+- Promise of win-win: growth and environment reconciled
+- Dominant in policy; voice of engineers and economists
+
+**Environmentalism of the poor:** environment as livelihood; conflicts over
+who bears the costs.
+:::
+
 ## The Doughnut Framework {.divider background-color="#00395B"}
 
 ::: {.secnum}
@@ -691,10 +711,6 @@ Photo: [UAB](https://www.uab.cat/web/sala-de-premsa-icta-uab/detall-noticia/joan
 
 ## Vantage point: the planetary boundary framework
 
-<!-- PDF 23. Updated: six of nine boundaries (Richardson et al. 2023, the
-     wheel) → seven of nine since the Planetary Health Check 2025, which adds
-     ocean acidification. Build: the bullets; the gap. -->
-
 ::: {.columns}
 ::: {.column width="58%"}
 - Nine Earth-system processes critical for maintaining **Holocene-like
@@ -702,7 +718,7 @@ Photo: [UAB](https://www.uab.cat/web/sala-de-premsa-icta-uab/detall-noticia/joan
 - Imply a **“safe operating space”** — within it, civilization developed
   over 10,000 years
 - **7 of 9 boundaries** already transgressed
-  - 2023: six; 2025: ocean acidification added
+  - Since 2025: ocean acidification as well
   - Holocene → **Anthropocene**: humanity as geological force
 
 ::: {.keybox .fragment style="font-size: 0.95em; width: 96%; margin-top: 0.8em;"}
@@ -725,14 +741,15 @@ Richardson et al. [-@richardson2023]; Sakschewski et al. [-@sakschewski2025].
 
 ## Kate Raworth and the doughnut
 
-<!-- PDF 24. Build: the bullets; book and portrait; the doughnut. -->
+<!-- PDF 24. Build (Dec 2026): book and portrait stand on entry; the
+     bullets; the doughnut. -->
 
 ::: {.columns}
 ::: {.column width="56%"}
 - Goal: complement ecological ceiling with social foundations
 - One tool in a broader vision for economics
 
-::: {.imgrow .fragment style="justify-content: flex-start; margin-top: 1.2em;"}
+::: {.imgrow style="justify-content: flex-start; margin-top: 1.2em;"}
 ::: {.pic}
 ![](assets/book-raworth-doughnut.jpg){style="height: 300px;" fig-alt="Cover of Doughnut Economics by Kate Raworth"}
 :::

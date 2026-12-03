@@ -80,6 +80,11 @@ Time-series data for the period 2000-2022 is available through the supplementary
 - Fanning et al. [-@fanning2022]
   - Extends O'Neill et al. [-@oneill2018] to analyse historical dynamics (1992–2015):
     countries transgress biophysical boundaries faster than they achieve social thresholds.
+- Gräbner-Radkowitsch and Petersen [-@graebnerradkowitsch2026donut] (in German)
+  - Reconstructs where the doughnut comes from and how it is used — as a normative
+    goal, a monitoring tool and a communication frame, including in municipalities —
+    and discusses three weak spots: an illusion of objectivity in setting the
+    boundaries, blindness to power, and silence on concrete transformation paths.
 - Anvaari (2025): [The Doughnut and the Divide](https://developingeconomics.org/2025/08/05/the-doughnut-and-the-divide-can-norway-confront-its-imperial-mode-of-living/)
   - A critical comment on the doughnut concept from a decolonial Marxist perspective.
 - Milanovic [-@milanovic2018]
